@@ -142,14 +142,6 @@ special_project = {
  picture = GFX_pf_art_morin_departure_small event_scope = ship_event
  requirements = { shipclass_science_ship = 1 leader = scientist }
  triggered_requirement = { text = PF_B_REQUIRE_MORIN count = 1 trigger = { exists = leader leader = { has_leader_flag = pf_morin } } }
- triggered_requirement = { text = PF_B09_REQUIRE_WRECK count = 1 trigger = {
-  owner = { has_country_flag = pf_b09_wreck_ready }
-  fromfrom = { solar_system = { any_system_ambient_object = { is_ambient_object_type = pf_tunnel_derelict } } }
- } }
- abort_trigger = {
- owner = { has_country_flag = pf_b09_wreck_bound }
- NOT = { fromfrom = { is_ambient_object_type = pf_tunnel_derelict } }
-}
  on_success = { owner = {
   set_country_flag = pf_b09_done country_event = { id = Phrolova_event.9852 }
   set_country_flag = pf_b10_done
