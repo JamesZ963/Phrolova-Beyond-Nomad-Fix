@@ -1,0 +1,105 @@
+pf_descent_situation = {
+    situation_log_category = pf_beyond_journal
+    category = negative
+    initial_progress = 0
+    start_value = 0
+    picture = GFX_pf_c_far_shore_watch
+    desc = {
+        trigger = { owner = { has_country_flag = pf_descent_engaged } }
+        text = pf_descent_situation_projection_desc
+    }
+    desc = {
+        trigger = {
+            owner = { NOT = { has_country_flag = pf_descent_engaged } }
+            situation_progress <= 0
+        }
+        text = pf_descent_situation_quiet_desc
+    }
+    desc = {
+        trigger = {
+            owner = { NOT = { has_country_flag = pf_descent_engaged } }
+            situation_progress > 0
+        }
+        text = pf_descent_situation_desc
+    }
+    # Keep the original maximum so an in-progress save can translate its old progress in place.
+    stages = {
+        pf_descent_signal = { end = 181 icon = GFX_pf_defense_fleet }
+    }
+    on_start = { set_situation_flag = pf_descent_single_cycle }
+    on_monthly = { events = { pf_descent.23 } }
+    monthly_progress = {
+        base = 0
+        modifier = {
+            add = 3
+            desc = pf_descent_situation_monthly_change_tooltip
+            has_situation_flag = pf_descent_single_cycle
+            owner = {
+                NOR = { has_country_flag = pf_descent_due has_country_flag = pf_descent_engaged }
+                check_variable = { which = pf_descent_wave value < 4 }
+            }
+        }
+    }
+    on_progress_complete = {
+        custom_tooltip = pf_descent_situation_completion_effects
+        hidden_effect = { set_situation_progress = 180 }
+    }
+    approach = {
+        name = pf_descent_emergency_approach
+        custom_tooltip = PF_defense_emergency_effects
+        icon = GFX_pf_defense_fist
+        default = yes
+        on_select = {
+            custom_tooltip = PF_defense_emergency_effects
+            hidden_effect = {
+                owner = {
+                    remove_country_flag = pf_descent_standard
+                    remove_country_flag = pf_descent_full
+                    pf_refresh_local_defense = yes
+                    pf_refresh_starbase_defense = yes
+                }
+            }
+        }
+        ai_weight = { weight = 1 }
+    }
+    approach = {
+        name = pf_descent_standard_approach
+        custom_tooltip = PF_defense_standard_effects
+        icon = GFX_pf_defense_fleet
+        allow = { owner = { has_resource = { type = energy amount >= 100 } has_resource = { type = alloys amount >= 50 } } }
+        resources = { category = situations upkeep = { energy = 100 alloys = 50 } }
+        on_select = {
+            custom_tooltip = PF_defense_standard_effects
+            hidden_effect = {
+                owner = {
+                    remove_country_flag = pf_descent_standard
+                    remove_country_flag = pf_descent_full
+                    set_country_flag = pf_descent_standard
+                    pf_refresh_local_defense = yes
+                    pf_refresh_starbase_defense = yes
+                }
+            }
+        }
+        ai_weight = { weight = 0 }
+    }
+    approach = {
+        name = pf_descent_full_approach
+        custom_tooltip = PF_defense_full_effects
+        icon = GFX_pf_defense_alloys
+        allow = { owner = { has_resource = { type = energy amount >= 300 } has_resource = { type = alloys amount >= 150 } } }
+        resources = { category = situations upkeep = { energy = 300 alloys = 150 } }
+        on_select = {
+            custom_tooltip = PF_defense_full_effects
+            hidden_effect = {
+                owner = {
+                    remove_country_flag = pf_descent_standard
+                    remove_country_flag = pf_descent_full
+                    set_country_flag = pf_descent_full
+                    pf_refresh_local_defense = yes
+                    pf_refresh_starbase_defense = yes
+                }
+            }
+        }
+        ai_weight = { weight = 0 }
+    }
+}

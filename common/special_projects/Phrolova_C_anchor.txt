@@ -1,0 +1,198 @@
+special_project = {
+    situation_log_category = pf_beyond_journal
+    event_chain = pf_c_anchor_journal
+    key = PF_C_ANCHOR_I
+    cost = 0
+    days_to_research = 180
+    tech_department = engineering_technology
+    picture = GFX_pf_c_anchor_engineering
+    event_scope = ship_event
+    remove_when_completed = yes
+    requirements = { shipclass_science_ship = 1 leader = scientist }
+    triggered_requirement = {
+        text = pf_denia_breakdown_anchor_phrolova
+        count = 1
+        trigger = { leader? = { has_leader_flag = Phrolova_scientist } }
+    }
+    abort_trigger = { pf_c_active = no }
+    on_success = {
+        custom_tooltip = pf_denia_breakdown_anchor_finish_1
+        hidden_effect = {
+            owner = {
+                if = {
+                    limit = {
+                        pf_c_anchor_one_available = yes
+                        pf_c_anchor_controls_site = yes
+                        prev = { leader? = { has_leader_flag = Phrolova_scientist } }
+                    }
+                    pf_c_install_anchor = { STAGE = 1 EVENT = 210 }
+                }
+            }
+        }
+    }
+}
+
+special_project = {
+    situation_log_category = pf_beyond_journal
+    event_chain = pf_c_anchor_journal
+    key = PF_C_ANCHOR_II
+    cost = 0
+    days_to_research = 90
+    tech_department = engineering_technology
+    picture = GFX_pf_c_anchor_engineering
+    event_scope = ship_event
+    remove_when_completed = yes
+    requirements = { shipclass_science_ship = 1 leader = scientist }
+    triggered_requirement = {
+        text = pf_denia_breakdown_anchor_phrolova
+        count = 1
+        trigger = { leader? = { has_leader_flag = Phrolova_scientist } }
+    }
+    triggered_requirement = {
+        text = pf_denia_breakdown_anchor_funding_2
+        count = 1
+        trigger = { owner = { pf_c_anchor_funding_available = { STAGE = 2 DARK = 1000 } } }
+    }
+    on_start = {
+        pf_c_start_anchor_funding = { STAGE = 2 DARK = 1000 AVAILABLE = pf_c_anchor_two_available }
+    }
+    abort_trigger = { pf_c_active = no }
+    on_success = {
+        custom_tooltip = pf_denia_breakdown_anchor_finish_2
+        hidden_effect = {
+            owner = {
+                if = {
+                    limit = {
+                        pf_c_anchor_two_available = yes
+                        pf_c_anchor_controls_site = yes
+                        prev = { leader? = { has_leader_flag = Phrolova_scientist } }
+                        pf_c_anchor_funding_available = { STAGE = 2 DARK = 1000 }
+                    }
+                    # Settle projects already started in saves from before the funding fix.
+                    pf_c_fund_anchor_project = { STAGE = 2 DARK = 1000 }
+                    pf_c_install_anchor = { STAGE = 2 EVENT = 220 }
+                }
+            }
+        }
+    }
+}
+
+special_project = {
+    situation_log_category = pf_beyond_journal
+    event_chain = pf_c_anchor_journal
+    key = PF_C_ANCHOR_III
+    cost = 0
+    days_to_research = 90
+    tech_department = engineering_technology
+    picture = GFX_pf_c_anchor_engineering
+    event_scope = ship_event
+    remove_when_completed = yes
+    requirements = { shipclass_science_ship = 1 leader = scientist }
+    triggered_requirement = {
+        text = pf_denia_breakdown_anchor_phrolova
+        count = 1
+        trigger = { leader? = { has_leader_flag = Phrolova_scientist } }
+    }
+    triggered_requirement = {
+        text = pf_denia_breakdown_anchor_funding_3
+        count = 1
+        trigger = { owner = { pf_c_anchor_funding_available = { STAGE = 3 DARK = 3000 } } }
+    }
+    on_start = {
+        pf_c_start_anchor_funding = { STAGE = 3 DARK = 3000 AVAILABLE = pf_c_anchor_three_available }
+    }
+    abort_trigger = { pf_c_active = no }
+    on_success = {
+        custom_tooltip = pf_denia_breakdown_anchor_finish_3
+        hidden_effect = {
+            owner = {
+                if = {
+                    limit = {
+                        pf_c_anchor_three_available = yes
+                        pf_c_anchor_controls_site = yes
+                        prev = { leader? = { has_leader_flag = Phrolova_scientist } }
+                        pf_c_anchor_funding_available = { STAGE = 3 DARK = 3000 }
+                    }
+                    # Settle projects already started in saves from before the funding fix.
+                    pf_c_fund_anchor_project = { STAGE = 3 DARK = 3000 }
+                    pf_c_install_anchor = { STAGE = 3 EVENT = 230 }
+                }
+            }
+        }
+    }
+}
+
+special_project = {
+    situation_log_category = pf_beyond_journal
+    event_chain = pf_c_anchor_journal
+    key = PF_C_ANCHOR_ZERO
+    cost = 0
+    days_to_research = 90
+    tech_department = engineering_technology
+    picture = GFX_pf_c_anchor_engineering
+    event_scope = ship_event
+    remove_when_completed = yes
+    requirements = { shipclass_science_ship = 1 leader = scientist }
+    triggered_requirement = {
+        text = pf_denia_breakdown_anchor_phrolova
+        count = 1
+        trigger = { leader? = { has_leader_flag = Phrolova_scientist } }
+    }
+    triggered_requirement = {
+        text = pf_denia_breakdown_anchor_funding_calibration
+        count = 1
+        trigger = { owner = { pf_c_anchor_funding_available = { STAGE = calibration DARK = 5000 } } }
+    }
+    on_start = {
+        pf_c_start_anchor_funding = { STAGE = calibration DARK = 5000 AVAILABLE = pf_c_anchor_calibration_available }
+    }
+    abort_trigger = { pf_c_active = no }
+    on_success = {
+        custom_tooltip = pf_denia_breakdown_anchor_zero_finish
+        hidden_effect = {
+            owner = {
+                if = {
+                    limit = {
+                        pf_c_anchor_calibration_available = yes
+                        pf_c_anchor_controls_site = yes
+                        prev = { leader? = { has_leader_flag = Phrolova_scientist } }
+                        pf_c_anchor_funding_available = { STAGE = calibration DARK = 5000 }
+                    }
+                    # Settle projects already started in saves from before the funding fix.
+                    pf_c_fund_anchor_project = { STAGE = calibration DARK = 5000 }
+                    pf_c_complete_anchor_calibration = yes
+                }
+            }
+        }
+    }
+}
+
+special_project = {
+    situation_log_category = pf_beyond_journal
+    event_chain = pf_c_anchor_journal
+    key = PF_C_ANCHOR_RECALL
+    cost = 0
+    days_to_research = 1
+    picture = GFX_pf_c_anchor_engineering
+    event_scope = country_event
+    location = no
+    remove_when_completed = yes
+    abort_trigger = { pf_c_shadow_recall_available = no }
+    on_success = {
+        custom_tooltip = pf_denia_breakdown_shadow_recall_effect
+        hidden_effect = {
+            if = {
+                limit = { pf_c_shadow_recall_available = yes }
+                remove_country_flag = pf_c_shadow_launched
+                pf_c_try_first_ship = yes
+                if = {
+                    limit = { has_country_flag = pf_c_shadow_launched }
+                    add_resource = { sr_dark_matter = -1000 }
+                    remove_country_flag = pf_c_shadow_lost
+                    country_event = { id = pf_c.250 }
+                }
+                else = { set_country_flag = pf_c_shadow_launched }
+            }
+        }
+    }
+}

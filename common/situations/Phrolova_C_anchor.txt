@@ -1,0 +1,33 @@
+# Saved-game compatibility definition. Existing instances are cleared on load.
+pf_c_anchor_operations = {
+    situation_log_category = pf_beyond_journal
+    category = neutral
+    permanent = yes
+    show_in_outliner = no
+    initial_progress = 0
+    start_value = 0
+    monthly_progress = { base = 0 }
+    picture = GFX_pf_c_anchor_engineering
+    potential = { always = no }
+
+    stages = {
+        pf_c_anchor_operations_stage_one = { end = 25 icon = GFX_situation_stage_1 }
+        pf_c_anchor_operations_stage_two = { end = 50 icon = GFX_situation_stage_2 }
+        pf_c_anchor_operations_stage_three = { end = 75 icon = GFX_situation_stage_3 }
+        pf_c_anchor_operations_stage_zero = { end = 100 icon = GFX_situation_stage_4 }
+    }
+    approach = {
+        name = pf_denia_breakdown_anchor_operations_follow
+        default = yes
+        icon = GFX_situation_approach_balance_sheet
+        on_select = { custom_tooltip = pf_denia_breakdown_anchor_operations_desc }
+        ai_weight = { weight = 0 }
+    }
+    approach = {
+        name = pf_denia_breakdown_anchor_operations_contact
+        icon = GFX_situation_approach_open_conversation
+        allow = { always = no }
+        on_select = { custom_tooltip = pf_denia_breakdown_anchor_operations_desc }
+        ai_weight = { weight = 0 }
+    }
+}

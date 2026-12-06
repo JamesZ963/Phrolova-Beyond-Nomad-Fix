@@ -1,0 +1,27 @@
+special_project = {
+    situation_log_category = pf_beyond_journal
+    key = PF_C_SHADOW_PROJECT
+    event_chain = pf_c_shadow_project_journal
+    days_to_research = 480
+    tech_department = engineering_technology
+    picture = GFX_pf_c_shadow_project
+    event_scope = country_event
+    location = no
+    requirements = { }
+    abort_trigger = { pf_c_active = no }
+    on_progress_50 = {
+        if = {
+            limit = { pf_c_active = yes NOT = { has_country_flag = pf_c_shadow_midpoint } }
+            set_country_flag = pf_c_shadow_midpoint
+            country_event = { id = pf_c.125 }
+        }
+    }
+    on_success = {
+        if = {
+            limit = { pf_c_active = yes NOT = { has_country_flag = pf_c_shadow_researched } }
+            set_country_flag = pf_c_shadow_researched
+            pf_c_try_first_ship = yes
+            pf_c_refresh_shadow_project_journal = yes
+        }
+    }
+}

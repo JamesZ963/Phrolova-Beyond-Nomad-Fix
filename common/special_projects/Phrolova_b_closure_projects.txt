@@ -5,7 +5,7 @@ special_project = {
  cost = 0 days_to_research = 360 tech_department = engineering_technology
  picture = GFX_pf_art_morin_project_small event_scope = ship_event
  requirements = { shipclass_science_ship = 1 leader = scientist }
- triggered_requirement = { text = PF_B_REQUIRE_MORIN count = 1 trigger = { exists = leader leader = { has_leader_flag = pf_morin } } }
+ triggered_requirement = { text = pf_mornye_require_morin count = 1 trigger = { exists = leader leader = { has_leader_flag = pf_morin } } }
  abort_trigger = { NOT = { fromfrom = { pf_solaris_owner = yes has_planet_flag = pf_solaris@root } } }
  on_success = { owner = {
   set_country_flag = pf_b12_done
@@ -20,7 +20,7 @@ special_project = {
  cost = 0 days_to_research = 180 tech_department = physics_technology
  picture = GFX_pf_art_morin_project_small event_scope = ship_event
  requirements = { shipclass_science_ship = 1 leader = scientist }
- triggered_requirement = { text = PF_B_REQUIRE_MORIN count = 1 trigger = { exists = leader leader = { has_leader_flag = pf_morin } } }
+ triggered_requirement = { text = pf_mornye_require_morin count = 1 trigger = { exists = leader leader = { has_leader_flag = pf_morin } } }
  abort_trigger = { NOT = { fromfrom = { pf_solaris_owner = yes has_planet_flag = pf_solaris@root } } }
  on_success = { owner = {
   set_country_flag = pf_b13_done
@@ -34,7 +34,7 @@ special_project = {
  cost = 0 days_to_research = 180 tech_department = physics_technology
  picture = GFX_pf_art_morin_project_small event_scope = ship_event
  requirements = { shipclass_science_ship = 1 leader = scientist }
- triggered_requirement = { text = PF_B_REQUIRE_MORIN count = 1 trigger = { exists = leader leader = { has_leader_flag = pf_morin } } }
+ triggered_requirement = { text = pf_mornye_require_morin count = 1 trigger = { exists = leader leader = { has_leader_flag = pf_morin } } }
  abort_trigger = { NOT = { fromfrom = { pf_solaris_owner = yes has_planet_flag = pf_solaris@root } } }
  on_success = { owner = {
   set_country_flag = pf_b18_done

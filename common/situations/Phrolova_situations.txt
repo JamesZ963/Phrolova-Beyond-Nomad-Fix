@@ -17,11 +17,14 @@ pf_defense = {
   custom_tooltip = PF_defense_emergency_effects
   default = yes
   on_select = {
-   owner = {
-    remove_country_flag = pf_defense_standard
-    remove_country_flag = pf_defense_full
-    pf_refresh_local_defense = yes
-    pf_refresh_starbase_defense = yes
+   custom_tooltip = PF_defense_emergency_effects
+   hidden_effect = {
+    owner = {
+     remove_country_flag = pf_defense_standard
+     remove_country_flag = pf_defense_full
+     pf_refresh_local_defense = yes
+     pf_refresh_starbase_defense = yes
+    }
    }
   }
   icon = GFX_pf_defense_fist
@@ -53,11 +56,14 @@ pf_defense = {
    }
   }
   on_select = {
-   owner = {
-    remove_country_flag = pf_defense_full
-    set_country_flag = pf_defense_standard
-    pf_refresh_local_defense = yes
-    pf_refresh_starbase_defense = yes
+   custom_tooltip = PF_defense_standard_effects
+   hidden_effect = {
+    owner = {
+     remove_country_flag = pf_defense_full
+     set_country_flag = pf_defense_standard
+     pf_refresh_local_defense = yes
+     pf_refresh_starbase_defense = yes
+    }
    }
   }
   ai_weight = {
@@ -88,11 +94,14 @@ pf_defense = {
    }
   }
   on_select = {
-   owner = {
-    remove_country_flag = pf_defense_standard
-    set_country_flag = pf_defense_full
-    pf_refresh_local_defense = yes
-    pf_refresh_starbase_defense = yes
+   custom_tooltip = PF_defense_full_effects
+   hidden_effect = {
+    owner = {
+     remove_country_flag = pf_defense_standard
+     set_country_flag = pf_defense_full
+     pf_refresh_local_defense = yes
+     pf_refresh_starbase_defense = yes
+    }
    }
   }
   ai_weight = {
