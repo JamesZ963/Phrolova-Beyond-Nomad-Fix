@@ -61,6 +61,14 @@ pf_migrate_restored_features = {
   }
   if = {
    limit = {
+    OR = { has_modifier = pf_flavor_defense_posts has_modifier = pf_flavor_defense_posts_gestalt }
+   }
+   set_planet_flag = pf_array_training_posts
+   remove_modifier = pf_flavor_defense_posts
+   remove_modifier = pf_flavor_defense_posts_gestalt
+  }
+  if = {
+   limit = {
     OR = {
      has_planet_flag = pf_ruin_01_restored
      has_modifier = pf_ruin_01_restored

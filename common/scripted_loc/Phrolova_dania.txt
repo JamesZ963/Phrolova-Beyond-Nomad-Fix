@@ -1,0 +1,36 @@
+defined_text = {
+    name = GetPFDaniaBirthdaySky
+    random = no
+    text = {
+        trigger = { has_country_flag = pf_dania_birthday_away }
+        localization_key = pf_denia_birthday_sky_away
+    }
+    default = pf_denia_birthday_sky_solaris
+}
+
+defined_text = {
+    name = GetPFDaniaSiteGuide
+    random = no
+    text = {
+        trigger = { has_country_flag = pf_dania_site_created }
+        localization_key = pf_denia_guide_site_found
+    }
+    default = pf_denia_guide_site_wait
+}
+
+defined_text = {
+    name = GetPFDaniaBirthdayGuide
+    random = no
+    text = {
+        trigger = {
+            pf_dania_ending_available = yes
+            any_owned_planet = { pf_solaris_owner = yes }
+        }
+        localization_key = pf_denia_guide_birthday_solaris
+    }
+    text = {
+        trigger = { pf_dania_ending_available = yes }
+        localization_key = pf_denia_guide_birthday_away
+    }
+    default = pf_denia_guide_birthday_wait
+}

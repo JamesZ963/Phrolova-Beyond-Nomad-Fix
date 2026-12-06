@@ -15,8 +15,31 @@ r_pf_everstar = {
   add_modifier = { modifier = pf_everstar_active days = 3600 }
   if = {
    limit = { pf30_defender_ambition = yes }
-   custom_tooltip = PF_EVERSTAR_INTEGRITY_TT
-   hidden_effect = { add_resource = { integrity = 2000 } }
+   inline_script = {
+    script = pf_ame/everstar_ambition_rewards
+    LEVEL = crisis_defender_level
+    RESOURCE = integrity
+    TOOLTIP = PF_EVERSTAR_INTEGRITY_TT
+    AMOUNT_1 = 300
+    AMOUNT_2 = 750
+    AMOUNT_3 = 2000
+    AMOUNT_4 = 5500
+    AMOUNT_5 = 11000
+   }
+  }
+  else_if = {
+   limit = { pf_ame_force_of_will = yes }
+   inline_script = {
+    script = pf_ame/everstar_ambition_rewards
+    LEVEL = crisis_force_of_will_level
+    RESOURCE = willpower
+    TOOLTIP = PF_EVERSTAR_WILLPOWER_TT
+    AMOUNT_1 = 200
+    AMOUNT_2 = 400
+    AMOUNT_3 = 800
+    AMOUNT_4 = 1800
+    AMOUNT_5 = 3500
+   }
   }
  
   custom_tooltip = relic_triumph_cooldown

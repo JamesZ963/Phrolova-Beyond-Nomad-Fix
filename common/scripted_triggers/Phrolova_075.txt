@@ -8,6 +8,12 @@ pf075_can_pay_suizhe = { resource_stockpile_compare = { resource = alloys value 
 pf075_has_solaris_buildings = {
  any_owned_planet = { has_planet_flag = pf_solaris has_district = district_pf_unique_1 has_building = building_Phrolova_Nocturne }
 }
+pf075_denia_counts_for_finale = {
+ OR = {
+  has_country_flag = pf075_complete_denia
+  has_country_flag = pf_c_ending_seen
+ }
+}
 pf075_party_eligible = { pf_four_companions = yes has_country_flag = pf075_complete_denia
  any_owned_leader = { has_leader_flag = Phrolova_scientist }
  any_owned_leader = { has_leader_flag = phrolova_denia }

@@ -1,0 +1,397 @@
+pf_dania_initialize = {
+    if = {
+        limit = {
+            pf_dania_in_party = yes
+            NOT = { has_country_flag = pf_dania_v08_started }
+        }
+        remove_country_flag = pf_denia_bond_initialized
+        remove_country_flag = pf_denia_bond_wait
+        remove_country_flag = pf_denia_bond_pending
+        remove_country_flag = pf_denia_bond_1
+        remove_country_flag = pf_denia_bond_2
+        remove_country_flag = pf_denia_bond_3
+        remove_country_flag = pf_cg_denia_memory_seen
+        set_country_flag = pf_dania_v08_started
+        set_timed_country_flag = { flag = pf_denia_bond_wait days = 360 }
+        pf_dania_sync_trait = yes
+    }
+}
+
+pf_dania_sync_trait = {
+    every_owned_leader = {
+        limit = { pf_guard_id_denia = yes }
+        # Drop the former recruit, injury and interim traits from existing saves.
+        remove_trait = trait_pf_dania_unspoken_lie_1
+        remove_trait = trait_pf_dania_unspoken_lie_injured
+        remove_trait = trait_pf_dania_unspoken_lie_2
+        if = {
+            limit = { owner = { pf_dania_recovered = yes } }
+            remove_trait = trait_pf_dania_questioning
+            if = {
+                limit = { NOT = { has_trait = trait_pf_dania_unspoken_lie_3 } }
+                add_trait = { trait = trait_pf_dania_unspoken_lie_3 show_message = no }
+            }
+        }
+        else = {
+            remove_trait = trait_pf_dania_unspoken_lie_3
+            if = {
+                limit = { owner = { has_country_flag = pf_dania_chapter_3 } }
+                if = {
+                    limit = { NOT = { has_trait = trait_pf_dania_questioning } }
+                    add_trait = { trait = trait_pf_dania_questioning show_message = no }
+                }
+            }
+            else = { remove_trait = trait_pf_dania_questioning }
+        }
+    }
+}
+
+pf_dania_confirm_bond = {
+    if = {
+        limit = { $READY$ = yes }
+        remove_country_flag = pf_denia_bond_pending
+        add_resource = { energy = 2000 unity = 500 }
+        set_country_flag = $BOND$
+        $NEXT$ = yes
+    }
+}
+
+pf_dania_after_bond_1 = {
+    set_timed_country_flag = { flag = pf_denia_bond_wait days = 150 }
+}
+
+pf_dania_after_bond_2 = {
+    set_timed_country_flag = { flag = pf_dania_wait_site days = 15 }
+}
+
+pf_dania_after_bond_3 = {
+    set_country_flag = pf075_complete_denia
+    pf075_sync_finale_trait = yes
+    set_country_flag = pf_dania_ending_clock_v2
+    set_timed_country_flag = { flag = pf_dania_wait_ending days = 360 }
+}
+
+pf_dania_monthly = {
+    if = {
+        limit = { pf_dania_in_party = yes }
+        pf_dania_initialize = yes
+        pf_dania_sync_trait = yes
+        pf28_refresh_guide_denia = yes
+        if = {
+            limit = {
+                has_country_flag = pf_denia_bond_3
+                NOT = { has_country_flag = pf_dania_ending_clock_v2 }
+            }
+            set_country_flag = pf_dania_ending_clock_v2
+            if = {
+                limit = { has_country_flag = pf_dania_wait_ending }
+                export_trigger_value_to_variable = {
+                    trigger = timed_flag_days_left
+                    parameters = { flag = pf_dania_wait_ending }
+                    variable = pf_dania_ending_days
+                }
+                change_variable = { which = pf_dania_ending_days value = 180 }
+                remove_country_flag = pf_dania_wait_ending
+                set_timed_country_flag = { flag = pf_dania_wait_ending days = pf_dania_ending_days }
+                clear_variable = pf_dania_ending_days
+            }
+        }
+        if = {
+            limit = { has_country_flag = pf_dania_chapter_3 NOT = { has_technology = tech_pf_dania_stage_shape } }
+            give_technology = { tech = tech_pf_dania_stage_shape message = no }
+        }
+        if = {
+            limit = {
+                NOR = {
+                    has_country_flag = pf_denia_bond_wait
+                    has_country_flag = pf_denia_bond_3
+                    has_country_flag = pf_denia_bond_pending
+                    has_active_event = { Phrolova_event.900 }
+                }
+                OR = {
+                    NOT = { has_country_flag = pf_denia_bond_2 }
+                    has_country_flag = pf_dania_healed
+                }
+            }
+            set_country_flag = pf_denia_bond_pending
+            country_event = { id = Phrolova_event.9713 }
+        }
+        if = {
+            limit = {
+                has_country_flag = pf_denia_bond_2
+                NOR = {
+                    has_country_flag = pf_dania_wait_site
+                    has_country_flag = pf_dania_site_intro
+                    has_active_event = { pf_dania.20 }
+                    has_active_event = { pf_dania.21 }
+                    has_active_event = { pf_dania.22 }
+                    has_active_event = { pf_dania.23 }
+                }
+            }
+            country_event = { id = pf_dania.20 }
+        }
+        if = {
+            limit = {
+                has_country_flag = pf_dania_site_intro
+                NOT = { has_country_flag = pf_dania_site_created }
+            }
+            pf_dania_place_site = yes
+        }
+        if = {
+            limit = {
+                has_country_flag = pf_dania_chapter_3
+                NOR = {
+                    has_country_flag = pf_dania_rehab
+                    has_country_flag = pf_dania_healed
+                    has_active_event = { pf_dania.40 }
+                }
+            }
+            country_event = { id = pf_dania.40 }
+        }
+    }
+    if = {
+        limit = { has_country_flag = pf_denia_bond_2 }
+        if = {
+            limit = { pf_dania_recovered = yes }
+            pf_dania_refresh_governor = yes
+        }
+        pf_dania_maintain_defense = yes
+    }
+}
+
+pf_dania_place_site = {
+    save_event_target_as = pf_dania_site_owner
+    random_owned_planet = {
+        limit = { pf_solaris_owner = yes }
+        solar_system = {
+            if = {
+                limit = {
+                    is_owned_by = event_target:pf_dania_site_owner
+                    any_system_planet = {
+                        pf_dania_site_body_free = yes
+                        OR = { is_planet_class = pc_frozen is_planet_class = pc_asteroid }
+                    }
+                }
+                if = {
+                    limit = { any_system_planet = { is_planet_class = pc_frozen pf_dania_site_body_free = yes } }
+                    random_system_planet = {
+                        limit = { is_planet_class = pc_frozen pf_dania_site_body_free = yes }
+                        pf_dania_create_site = yes
+                    }
+                }
+                else = {
+                    random_system_planet = {
+                        limit = { is_planet_class = pc_asteroid pf_dania_site_body_free = yes }
+                        pf_dania_create_site = yes
+                    }
+                }
+            }
+        }
+    }
+}
+
+pf_dania_create_site = {
+    set_planet_flag = pf_dania_site@event_target:pf_dania_site_owner
+    set_surveyed = { surveyed = yes surveyor = event_target:pf_dania_site_owner }
+    create_archaeological_site = pf_dania_site_1
+    if = {
+        limit = { exists = archaeological_site }
+        event_target:pf_dania_site_owner = { set_country_flag = pf_dania_site_created }
+    }
+}
+
+pf_dania_remove_shelter = {
+    remove_modifier = pf_dania_bubble_shelter
+    remove_modifier = pf_dania_bubble_shelter_gestalt
+    remove_modifier = pf_dania_bubble_shelter_governed
+    remove_modifier = pf_dania_bubble_shelter_governed_gestalt
+    remove_modifier = pf_dania_bubble_soldiers
+    remove_modifier = pf_dania_bubble_drones
+    remove_modifier = pf_dania_governor_duty
+}
+
+pf_dania_finish = {
+    if = {
+        limit = { pf_dania_ending_available = yes }
+        custom_tooltip = pf_denia_finish_hint
+        hidden_effect = {
+            set_country_flag = pf_dania_ending_seen
+            if = { limit = { NOT = { has_relic = r_pf_dania_mended_doll } } add_relic = r_pf_dania_mended_doll }
+            pf28_refresh_guide_denia = yes
+            country_event = { id = pf_dania.51 }
+        }
+    }
+}
+
+pf_dania_maintain_defense = {
+    remove_modifier = pf_dania_soldier_service_2
+    every_owned_planet = {
+        limit = { is_colony = yes }
+        pf_dania_refresh_paid_shelter = yes
+        if = {
+            limit = {
+                pf_dania_has_paid_shelter = yes
+                NOT = { pf_dania_has_governed_shelter = yes }
+            }
+            if = {
+                limit = { owner = { has_resource = { type = energy amount >= 5 } has_resource = { type = sr_dark_matter amount >= 0.5 } } }
+                owner = { add_resource = { energy = -5 sr_dark_matter = -0.5 } }
+            }
+            else = { pf_dania_remove_shelter = yes }
+        }
+        if = {
+            limit = { is_controlled_by = owner }
+            if = {
+                limit = {
+                    planet_devastation > 0
+                    has_orbital_bombardment = no
+                    NOT = { has_planet_flag = pf_dania_recent_bombardment }
+                }
+                if = { limit = { pf_dania_has_shelter = yes } add_planet_devastation = -1.5 }
+                if = { limit = { owner = { has_relic = r_pf_dania_mended_doll } } add_planet_devastation = -0.75 }
+            }
+            if = {
+                limit = { has_orbital_bombardment = yes }
+                set_timed_planet_flag = { flag = pf_dania_recent_bombardment days = 60 }
+            }
+        }
+    }
+}
+
+pf_dania_apply_shelter = {
+    if = {
+        limit = { owner = { is_gestalt = yes } }
+        add_modifier = { modifier = pf_dania_bubble_shelter_gestalt clear_on_owner_change = yes }
+    }
+    else = { add_modifier = { modifier = pf_dania_bubble_shelter clear_on_owner_change = yes } }
+}
+
+pf_dania_refresh_paid_shelter = {
+    if = {
+        limit = {
+            pf_dania_has_paid_shelter = yes
+            NOT = { pf_dania_has_governed_shelter = yes }
+            OR = {
+                has_modifier = pf_dania_bubble_soldiers
+                has_modifier = pf_dania_bubble_drones
+                AND = { has_modifier = pf_dania_bubble_shelter owner = { is_gestalt = yes } }
+                AND = { has_modifier = pf_dania_bubble_shelter_gestalt owner = { is_gestalt = no } }
+            }
+        }
+        pf_dania_remove_shelter = yes
+        pf_dania_apply_shelter = yes
+    }
+}
+
+pf_dania_update_governor_shelter = {
+    if = {
+        limit = { pf_dania_governed_colony = yes }
+        if = {
+            limit = { NOT = { pf_dania_has_governed_shelter = yes } }
+            remove_planet_flag = pf_dania_paid_before_governor
+            if = {
+                limit = { pf_dania_has_paid_shelter = yes }
+                set_planet_flag = pf_dania_paid_before_governor
+            }
+        }
+        if = {
+            limit = {
+                owner = { is_gestalt = yes }
+                NOT = { has_modifier = pf_dania_bubble_shelter_governed_gestalt }
+            }
+            pf_dania_remove_shelter = yes
+            add_modifier = { modifier = pf_dania_bubble_shelter_governed_gestalt clear_on_owner_change = yes }
+        }
+        else_if = {
+            limit = {
+                owner = { is_gestalt = no }
+                NOT = { has_modifier = pf_dania_bubble_shelter_governed }
+            }
+            pf_dania_remove_shelter = yes
+            add_modifier = { modifier = pf_dania_bubble_shelter_governed clear_on_owner_change = yes }
+        }
+    }
+    else_if = {
+        limit = { pf_dania_has_governed_shelter = yes }
+        pf_dania_remove_shelter = yes
+        if = {
+            limit = {
+                has_planet_flag = pf_dania_paid_before_governor
+                owner = { pf_dania_shelter_capacity = yes }
+            }
+            pf_dania_apply_shelter = yes
+        }
+        remove_planet_flag = pf_dania_paid_before_governor
+    }
+}
+
+# The population discount is local. Apply the colony-only discount to the
+# empire's colony component in proportion to the governed share of its weight.
+pf_dania_measure_colony_size = {
+    export_trigger_value_to_variable = { trigger = has_planetary_ascension_tier variable = pf_dania_ascension }
+    export_modifier_to_variable = { modifier = planetary_ascension_effect_mult variable = pf_dania_ascension_effect }
+    change_variable = { which = pf_dania_ascension_effect value = 1 }
+    multiply_variable = { which = pf_dania_ascension value = pf_dania_ascension_effect }
+    multiply_variable = { which = pf_dania_ascension value = -0.05 }
+    change_variable = { which = pf_dania_ascension value = 1 }
+    export_modifier_to_variable = { modifier = colony_empire_size_mult variable = pf_dania_size_weight }
+    change_variable = { which = pf_dania_size_weight value = 1 }
+    multiply_variable = { which = pf_dania_size_weight value = pf_dania_ascension }
+    clear_variable = pf_dania_ascension
+    clear_variable = pf_dania_ascension_effect
+    if = {
+        limit = { check_variable = { which = pf_dania_size_weight value > 0 } }
+        owner = { change_variable = { which = pf_dania_size_total value = prev.pf_dania_size_weight } }
+        if = {
+            limit = { pf_dania_has_governed_shelter = yes }
+            owner = { change_variable = { which = pf_dania_size_governed value = prev.pf_dania_size_weight } }
+        }
+    }
+    clear_variable = pf_dania_size_weight
+}
+
+pf_dania_count_governor_service = {
+    export_trigger_value_to_variable = {
+        trigger = num_assigned_jobs
+        parameters = { job = soldier }
+        variable = pf_dania_local_service
+    }
+    owner = { change_variable = { which = pf_dania_final_service value = prev.pf_dania_local_service } }
+    export_trigger_value_to_variable = {
+        trigger = num_assigned_jobs
+        parameters = { job = warrior_drone }
+        variable = pf_dania_local_service
+    }
+    owner = { change_variable = { which = pf_dania_final_service value = prev.pf_dania_local_service } }
+    clear_variable = pf_dania_local_service
+}
+
+pf_dania_refresh_governor = {
+    remove_modifier = pf_dania_soldier_service_3
+    remove_modifier = pf_dania_colony_size_3
+    set_variable = { which = pf_dania_final_service value = 0 }
+    set_variable = { which = pf_dania_size_governed value = 0 }
+    set_variable = { which = pf_dania_size_total value = 0 }
+    every_owned_planet = {
+        limit = { is_colony = yes }
+        pf_dania_update_governor_shelter = yes
+        if = {
+            limit = { pf_dania_has_governed_shelter = yes }
+            pf_dania_count_governor_service = yes
+        }
+        pf_dania_measure_colony_size = yes
+    }
+    if = {
+        limit = { check_variable = { which = pf_dania_final_service value > 0 } }
+        divide_variable = { which = pf_dania_final_service value = 100 }
+        add_modifier = { modifier = pf_dania_soldier_service_3 multiplier = pf_dania_final_service }
+    }
+    if = {
+        limit = { check_variable = { which = pf_dania_size_governed value > 0 } }
+        divide_variable = { which = pf_dania_size_governed value = pf_dania_size_total }
+        add_modifier = { modifier = pf_dania_colony_size_3 multiplier = pf_dania_size_governed }
+    }
+    clear_variable = pf_dania_final_service
+    clear_variable = pf_dania_size_governed
+    clear_variable = pf_dania_size_total
+}

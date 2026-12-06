@@ -1,0 +1,273 @@
+pf_c_preview_denia = {
+    save_event_target_as = pf_c_recruit_host
+    random_country = {
+        limit = { has_country_flag = pf_c_denia_preview@event_target:pf_c_recruit_host }
+        save_event_target_as = pf_c_denia_preview_country
+    }
+    if = {
+        limit = { NOT = { exists = event_target:pf_c_denia_preview_country } }
+        create_country = { name = NAME_leader_country type = faction auto_delete = no }
+        last_created_country = {
+            set_country_flag = pf_c_denia_preview@event_target:pf_c_recruit_host
+            save_event_target_as = pf_c_denia_preview_country
+        }
+    }
+    event_target:pf_c_denia_preview_country = {
+        if = {
+            limit = { NOT = { any_owned_leader = { has_leader_flag = pf_preview_candidate } } }
+            create_leader = {
+                background_ethic = ethic_egalitarian
+                class = commander
+                tier = leader_tier_legendary
+                species = event_target:pf_c_recruit_host
+                name = pf_denia_breakdown_name
+                custom_description = pf_denia_breakdown_denia_bio
+                gender = female
+                skill = 6
+                immortal = yes
+                hide_age = yes
+                randomize_traits = no
+                skip_background_generation = yes
+                traits = { trait = leader_trait_pf_c_denia trait = leader_trait_pf_c_denia_2 trait = leader_trait_pf_c_denia_3 }
+                effect = {
+                    set_leader_flag = pf_preview_candidate
+                    set_leader_flag = is_in_recruit_window
+                    change_leader_portrait = PF_C_denia_window_default
+                }
+            }
+        }
+        random_owned_leader = {
+            limit = { has_leader_flag = pf_preview_candidate }
+            save_event_target_as = pf_c_recruit_candidate
+        }
+    }
+}
+
+pf_c_make_denia = {
+    if = {
+        limit = {
+            pf_c_active = yes
+            exists = event_target:pf_c_recruit_candidate
+            NOT = { any_owned_leader = { has_leader_flag = pf_c_denia } }
+            NOT = { any_owned_leader = { pf_guard_id_denia = yes } }
+        }
+        clone_leader = { target = event_target:pf_c_recruit_candidate skip_background_generation = yes }
+        last_created_leader = {
+            set_leader_flag = pf_c_denia
+            set_owner = root
+            change_background_ethic = ethic_egalitarian
+            remove_leader_flag = pf_preview_candidate
+            remove_leader_flag = is_in_recruit_window
+            set_leader_flag = pf_c_fleet_traits_ready
+            set_leader_flag = leader_death_events_blocked
+            change_leader_portrait = PF_C_denia_default
+        }
+    }
+}
+# Safe on load and on subsequent country pulses. Only the C-route leader uses these variants.
+pf_c_sync_fleet_traits = {
+    every_owned_leader = {
+        limit = { has_leader_flag = pf_c_denia }
+        if = {
+            limit = { has_trait = leader_trait_pf_resonance_awakening }
+            remove_trait = leader_trait_pf_resonance_awakening
+        }
+        if = {
+            limit = { NOT = { has_leader_flag = pf_c_fleet_traits_ready } }
+            if = { limit = { has_trait = leader_trait_pf_denia } remove_trait = leader_trait_pf_denia }
+            if = { limit = { NOT = { has_trait = leader_trait_pf_c_denia } } add_trait = { trait = leader_trait_pf_c_denia show_message = no } }
+            if = { limit = { has_trait = leader_trait_pf_denia_2 } remove_trait = leader_trait_pf_denia_2 }
+            if = { limit = { NOT = { has_trait = leader_trait_pf_c_denia_2 } } add_trait = { trait = leader_trait_pf_c_denia_2 show_message = no } }
+            if = { limit = { has_trait = leader_trait_pf_denia_3 } remove_trait = leader_trait_pf_denia_3 }
+            if = { limit = { NOT = { has_trait = leader_trait_pf_c_denia_3 } } add_trait = { trait = leader_trait_pf_c_denia_3 show_message = no } }
+            set_leader_flag = pf_c_fleet_traits_ready
+        }
+    }
+}
+
+pf_c_speaker = {
+    random_owned_leader = { limit = { has_leader_flag = pf_c_denia } save_event_target_as = pf_c_real_speaker }
+    pf_c_preview_denia = yes
+    if = {
+        limit = { exists = event_target:pf_c_recruit_candidate }
+        event_target:pf_c_recruit_candidate = { save_event_target_as = pf_c_speaker }
+        if = {
+            limit = {
+                has_country_flag = pf_c_full_outfit
+                NOT = { has_country_flag = pf_c_default_outfit_selected }
+            }
+            event_target:pf_c_speaker = { change_leader_portrait = PF_C_denia_window_full }
+        }
+        else = { event_target:pf_c_speaker = { change_leader_portrait = PF_C_denia_window_default } }
+    }
+    else_if = {
+        limit = { exists = event_target:pf_c_real_speaker }
+        event_target:pf_c_real_speaker = { save_event_target_as = pf_c_speaker }
+    }
+}
+pf_c_sync_trait = {
+    pf_c_sync_fleet_traits = yes
+    if = {
+        limit = { pf24_has_target_crisis = yes }
+        save_event_target_as = pf_c_trait_owner
+        every_owned_leader = {
+            limit = { has_leader_flag = pf_c_denia }
+            if = {
+                limit = { event_target:pf_c_trait_owner = { has_country_flag = pf_c_stage_4_ack } }
+                if = {
+                    limit = { NOT = { has_trait = leader_trait_pf_c_finale_4 } }
+                    if = { limit = { has_trait = leader_trait_pf_c_finale } remove_trait = leader_trait_pf_c_finale }
+                    if = { limit = { has_trait = leader_trait_pf_c_finale_2 } remove_trait = leader_trait_pf_c_finale_2 }
+                    if = { limit = { has_trait = leader_trait_pf_c_finale_3 } remove_trait = leader_trait_pf_c_finale_3 }
+                    add_trait = { trait = leader_trait_pf_c_finale_4 show_message = no }
+                }
+            }
+            else_if = {
+                limit = { event_target:pf_c_trait_owner = { has_country_flag = pf_c_stage_3_ack } }
+                if = {
+                    limit = { NOT = { has_trait = leader_trait_pf_c_finale_3 } }
+                    if = { limit = { has_trait = leader_trait_pf_c_finale } remove_trait = leader_trait_pf_c_finale }
+                    if = { limit = { has_trait = leader_trait_pf_c_finale_2 } remove_trait = leader_trait_pf_c_finale_2 }
+                    if = { limit = { has_trait = leader_trait_pf_c_finale_4 } remove_trait = leader_trait_pf_c_finale_4 }
+                    add_trait = { trait = leader_trait_pf_c_finale_3 show_message = no }
+                }
+            }
+            else_if = {
+                limit = { event_target:pf_c_trait_owner = { has_country_flag = pf_c_stage_2_ack } }
+                if = {
+                    limit = { NOT = { has_trait = leader_trait_pf_c_finale_2 } }
+                    if = { limit = { has_trait = leader_trait_pf_c_finale } remove_trait = leader_trait_pf_c_finale }
+                    if = { limit = { has_trait = leader_trait_pf_c_finale_3 } remove_trait = leader_trait_pf_c_finale_3 }
+                    if = { limit = { has_trait = leader_trait_pf_c_finale_4 } remove_trait = leader_trait_pf_c_finale_4 }
+                    add_trait = { trait = leader_trait_pf_c_finale_2 show_message = no }
+                }
+            }
+            else_if = {
+                limit = { always = yes }
+                if = {
+                    limit = { NOT = { has_trait = leader_trait_pf_c_finale } }
+                    if = { limit = { has_trait = leader_trait_pf_c_finale_2 } remove_trait = leader_trait_pf_c_finale_2 }
+                    if = { limit = { has_trait = leader_trait_pf_c_finale_3 } remove_trait = leader_trait_pf_c_finale_3 }
+                    if = { limit = { has_trait = leader_trait_pf_c_finale_4 } remove_trait = leader_trait_pf_c_finale_4 }
+                    add_trait = { trait = leader_trait_pf_c_finale show_message = no }
+                }
+            }
+        }
+    }
+}
+pf_c_update_stages = {
+    if = {
+        limit = { has_country_flag = pf_c_stage_1_ack pf_c_crisis_two = yes has_country_flag = pf_c_shadow_launched NOT = { has_country_flag = pf_c_stage_2_wait } check_variable = { which = pf_c_sacrifices value >= 3 } NOT = { has_country_flag = pf_c_stage_2_ack } NOT = { has_active_event = { pf_c.130 } } }
+        country_event = { id = pf_c.130 }
+    }
+    if = {
+        limit = { has_country_flag = pf_c_stage_2_ack pf_c_crisis_four = yes check_variable = { which = pf_c_sacrifices value >= 8 } NOT = { has_country_flag = pf_c_stage_3_ack } NOR = { has_country_flag = pf_c_album_pending has_active_event = { pf_c.135 } has_active_event = { pf_c.140 } } }
+        country_event = { id = pf_c.140 }
+    }
+    if = {
+        limit = { has_country_flag = pf_c_stage_3_ack check_variable = { which = pf_c_sacrifices value >= 15 } NOT = { has_country_flag = pf_c_stage_4_ack } NOT = { has_active_event = { pf_c.150 } } }
+        country_event = { id = pf_c.150 }
+    }
+}
+pf_c_try_first_ship = {
+    pf_find_targets = yes
+    if = {
+        limit = {
+            exists = event_target:pf_aleph
+            exists = event_target:pf_aleph_system
+            event_target:pf_aleph_system = { is_owned_by = event_target:pf_owner }
+            NOT = { has_country_flag = pf_c_shadow_launched }
+            NOT = { any_owned_fleet = { any_owned_ship = { is_ship_size = wuwamech_aleph } } }
+        }
+        save_event_target_as = pf_c_shadow_owner
+        event_target:pf_aleph = {
+            create_fleet = {
+                name = pf_aleph_1_name
+                effect = {
+                    set_owner = event_target:pf_c_shadow_owner
+                    set_fleet_flag = pf_c_shadow_fleet
+                    create_ship = { name = pf_aleph_1_name design = "WuwaAlephShadow" }
+                    last_created_ship = { set_ship_flag = pf_c_shadow_instance }
+                    set_location = { target = prev distance = 62 angle = 46 }
+                }
+            }
+        }
+        if = {
+            limit = { any_owned_fleet = { has_fleet_flag = pf_c_shadow_fleet any_owned_ship = { is_ship_size = wuwamech_aleph } } }
+            set_country_flag = pf_c_shadow_launched
+            if = {
+                limit = { NOT = { has_country_flag = pf_c_shadow_lost } }
+                set_timed_country_flag = { flag = pf_c_shadow_new_ship days = 1080 }
+                set_country_flag = pf_c_shadow_briefing_pending
+                pf_c_update_horizon = yes
+                country_event = { id = pf_c.200 }
+            }
+        }
+    }
+}
+
+pf_c_clear_anchor_previews = {
+    every_owned_megastructure = {
+        limit = { has_megastructure_flag = pf_c_anchor_visual_preview }
+        solar_system = { pf_c_clear_anchor_ring = { GROUP = preview } }
+        remove_megastructure = this
+    }
+}
+
+pf_c_show_anchor_preview = {
+    if = {
+        limit = {
+            exists = event_target:pf_c_anchor_preview_site
+            event_target:pf_c_anchor_preview_site = {
+                exists = star
+                is_owned_by = root
+                NOT = { any_system_megastructure = { pf_c_is_live_anchor_type = yes } }
+            }
+        }
+        pf_c_place_anchor_preview = { STAGE = $STAGE$ }
+    }
+}
+
+pf_c_place_anchor_preview = {
+    event_target:pf_c_anchor_preview_site = {
+        spawn_megastructure = {
+            type = pf_c_anchor_preview_$STAGE$
+            owner = root
+            planet = star
+            orbit_distance = 120
+            orbit_angle = 32
+        }
+        random_system_megastructure = {
+            limit = {
+                is_megastructure_type = pf_c_anchor_preview_$STAGE$
+                owner = { is_same_value = root }
+                NOT = { has_megastructure_flag = pf_c_anchor_visual_preview }
+            }
+            save_event_target_as = pf_c_new_anchor_preview
+        }
+    }
+    if = {
+        limit = { exists = event_target:pf_c_new_anchor_preview }
+        pf_c_clear_anchor_previews = yes
+        event_target:pf_c_new_anchor_preview = {
+            set_megastructure_flag = pf_c_anchor_visual_preview
+        }
+        event_target:pf_c_anchor_preview_site = {
+            pf_c_align_anchor_ring = { STAGE = $STAGE$ GROUP = preview RADIUS = 120 }
+        }
+    }
+}
+
+# Fleet scope. Catch either side joining an ongoing battle.
+pf_c_queue_apostle_disengagement = {
+    if = {
+        limit = { NOT = { has_fleet_flag = pf_c_apostle_disengagement_watch } }
+        set_fleet_flag = pf_c_apostle_disengagement_watch
+        fleet_event = { id = pf_c.505 days = 1 }
+    }
+    every_combatant_fleet = {
+        limit = { NOT = { has_fleet_flag = pf_c_apostle_disengagement_watch } }
+        set_fleet_flag = pf_c_apostle_disengagement_watch
+        fleet_event = { id = pf_c.505 days = 1 }
+    }
+}

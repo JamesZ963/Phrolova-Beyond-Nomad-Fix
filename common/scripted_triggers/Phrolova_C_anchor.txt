@@ -1,0 +1,113 @@
+pf_c_anchor_controls_site = {
+    any_system_within_border = { has_star_flag = pf_aleph@prev }
+}
+
+pf_c_anchor_owned = {
+    any_owned_megastructure = {
+        has_megastructure_flag = pf_c_live_anchor@prev
+        OR = { is_megastructure_type = pf_c_anchor_1 is_megastructure_type = pf_c_anchor_2 is_megastructure_type = pf_c_anchor_3 is_megastructure_type = pf_c_anchor_final }
+    }
+}
+pf_c_anchor_two_owned = {
+    any_owned_megastructure = {
+        has_megastructure_flag = pf_c_live_anchor@prev
+        OR = { is_megastructure_type = pf_c_anchor_2 is_megastructure_type = pf_c_anchor_3 is_megastructure_type = pf_c_anchor_final }
+    }
+}
+pf_c_anchor_three_owned = {
+    any_owned_megastructure = { has_megastructure_flag = pf_c_live_anchor@prev OR = { is_megastructure_type = pf_c_anchor_3 is_megastructure_type = pf_c_anchor_final } }
+}
+pf_c_shadow_recall_available = {
+    pf_c_active = yes
+    pf_c_anchor_controls_site = yes
+    pf_c_anchor_owned = yes
+    has_country_flag = pf_c_shadow_lost
+    has_resource = { type = sr_dark_matter amount >= 1000 }
+    NOT = { any_owned_fleet = { any_owned_ship = { is_ship_size = wuwamech_aleph } } }
+}
+
+pf_c_anchor_funding_available = {
+    OR = {
+        has_country_flag = pf_c_anchor_paid_$STAGE$
+        has_resource = { type = sr_dark_matter amount >= $DARK$ }
+    }
+}
+
+pf_c_anchor_one_available = {
+    pf_c_active = yes
+    has_technology = tech_pf_c_reverse_anchor
+    pf_c_anchor_controls_site = yes
+    NOT = { has_country_flag = pf_c_anchor_has_built }
+}
+pf_c_anchor_two_available = {
+    pf_c_active = yes
+    pf_c_anchor_owned = yes
+    pf_c_anchor_two_owned = no
+    has_country_flag = pf_c_stage_2_ack
+    check_variable = { which = pf_c_sacrifices value >= 5 }
+}
+pf_c_anchor_three_available = {
+    pf_c_active = yes
+    pf_c_anchor_two_owned = yes
+    pf_c_anchor_three_owned = no
+    has_country_flag = pf_c_stage_3_ack
+    check_variable = { which = pf_c_sacrifices value >= 10 }
+}
+pf_c_anchor_calibration_available = {
+    pf_c_active = yes
+    pf_c_anchor_three_owned = yes
+    pf_c_anchor_controls_site = yes
+    has_country_flag = pf_c_stage_4_ack
+    check_variable = { which = pf_c_sacrifices value >= 15 }
+    NOT = { has_country_flag = pf_c_anchor_calibrated }
+}
+pf_c_anchor_steady = {
+    pf_c_active = yes
+    has_country_flag = pf_c_anchor_calibrated
+    pf_c_anchor_three_owned = yes
+}
+pf_c_ending_conditions = {
+    pf_c_active = yes
+    pf_c_crisis_five = yes
+    NOR = {
+        has_country_flag = big_red_button_achievement
+        has_country_flag = cosmogenesis_empire_has_won
+        has_country_flag = behemoth_victory
+        has_global_flag = Hyperthermia_happened
+    }
+    pf_c_anchor_three_owned = yes
+    has_country_flag = pf_c_stage_4_ack
+    any_owned_leader = { has_leader_flag = pf_c_denia }
+}
+pf_c_birthday_can_resume = {
+    pf_c_ending_conditions = yes
+    NOR = {
+        has_country_flag = pf_c_ending_seen
+        has_active_event = { pf_c.510 }
+        has_active_event = { pf_c.520 }
+        has_active_event = { pf_c.530 }
+    }
+}
+pf_c_birthday_unlocked = {
+    has_country_flag = pf_c_ending_ready
+    OR = { has_country_flag = pf_c_invitation_delay_elapsed has_country_flag = pf_c_ending_entered }
+}
+# Planet scope. Shared by the invitation and the decision.
+pf_c_birthday_solaris = {
+    has_planet_flag = pf_solaris
+    is_colony = yes
+    pf_c_ritual_controls_planet = yes
+    owner = { pf_c_birthday_can_resume = yes }
+}
+pf_c_has_solaris_for_birthday = {
+    any_owned_planet = { has_planet_flag = pf_solaris@prev pf_c_ritual_controls_planet = yes }
+}
+
+pf_c_is_live_anchor_type = {
+    OR = {
+        is_megastructure_type = pf_c_anchor_1
+        is_megastructure_type = pf_c_anchor_2
+        is_megastructure_type = pf_c_anchor_3
+        is_megastructure_type = pf_c_anchor_final
+    }
+}

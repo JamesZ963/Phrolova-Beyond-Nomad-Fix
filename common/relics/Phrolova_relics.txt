@@ -36,6 +36,14 @@ r_phrolova_heart = { activation_duration = 3600 portrait = GFX_relic_r_phrolova_
 
   add_modifier = { modifier = pf_heart_active days = 3600 }
   if = {
+   limit = { has_country_flag = pf_aemeath_recruited pf30_defender_ambition = yes }
+   add_modifier = { modifier = pf_ame_heart_defender days = 3600 }
+  }
+  else_if = {
+   limit = { has_country_flag = pf_aemeath_recruited pf_ame_force_of_will = yes }
+   add_modifier = { modifier = pf_ame_heart_will days = 3600 }
+  }
+  if = {
    limit = { NOT = { has_country_flag = pf_danger_started } }
    custom_tooltip = PF_HEART_FIRST_ACTIVATION
    hidden_effect = {
@@ -52,45 +60,342 @@ r_phrolova_heart = { activation_duration = 3600 portrait = GFX_relic_r_phrolova_
  ai_weight = { weight = 0 } }
 r_phrolova_void_god_remnant = {
  activation_duration = 3600 portrait = GFX_relic_r_phrolova_void_god_remnant score = 5000
- triggered_country_modifier = { potential = { pf24_has_target_crisis = no } planet_stability_add = -5 country_sr_dark_matter_produces_mult = 0.30 }
- triggered_country_modifier = { potential = { pf24_has_target_crisis = yes } planet_stability_add = -10 country_sr_dark_matter_produces_mult = 0.50 }
- triggered_country_modifier = { potential = { pf24_nemesis_resonance = yes } ship_weapon_damage = 0.30 country_naval_cap_mult = 0.30 }
- triggered_country_modifier = { potential = { pf24_cosmogenesis_resonance = yes } all_technology_research_speed = 0.10 planet_researchers_produces_mult = 0.20 }
- triggered_country_modifier = { potential = { pf24_behemoth_resonance = yes }
-  shipsize_behemoth_01_hull_mult = 0.50
- shipsize_behemoth_01_armor_mult = 0.50
- shipsize_behemoth_02_hull_mult = 0.50
- shipsize_behemoth_02_armor_mult = 0.50
- shipsize_behemoth_03_hull_mult = 0.50
- shipsize_behemoth_03_armor_mult = 0.50
- shipsize_behemoth_04_hull_mult = 0.50
- shipsize_behemoth_04_armor_mult = 0.50
+ triggered_country_modifier = {
+     potential = { pf24_has_target_crisis = no }
+     planet_stability_add = -5
+     country_sr_dark_matter_produces_mult = 0.30
  }
  triggered_country_modifier = {
-  potential = { pf30_hyperthermia_resonance = yes }
-  country_entropy_crystals_produces_mult = 1.50
-  megastructure_build_speed_mult = 0.50
+     potential = { pf24_has_target_crisis = yes NOT = { has_modifier = pf_void_active } NAND = { pf_c_active = yes pf_c_anchor_three_owned = yes } }
+     planet_stability_add = -10
+     country_sr_dark_matter_produces_mult = 0.50
  }
  triggered_country_modifier = {
-  potential = { pf30_hyperthermia_resonance = yes has_modifier = pf_void_active }
-  shipsize_ember_cruiser_weapon_damage = 0.50
-  shipsize_ember_cruiser_hull_mult = 0.50
-  shipsize_ember_cruiser_armor_mult = 0.50
-  shipsize_ember_cruiser_fire_rate_mult = 0.30
-  shipsize_ember_battleship_weapon_damage = 0.50
-  shipsize_ember_battleship_hull_mult = 0.50
-  shipsize_ember_battleship_armor_mult = 0.50
-  shipsize_ember_battleship_fire_rate_mult = 0.30
-  country_base_entropy_crystals_produces_add = 200
+     potential = { pf24_has_target_crisis = yes NOT = { has_modifier = pf_void_active } pf_c_active = yes pf_c_anchor_three_owned = yes pf_c_crisis_two = no NOT = { has_country_flag = pf_c_anchor_calibrated } }
+     planet_stability_add = -12
+     country_sr_dark_matter_produces_mult = 0.70
  }
- triggered_country_modifier = { potential = { pf24_has_target_crisis = yes has_modifier = pf_void_active } pop_happiness = -0.05 }
- triggered_country_modifier = { potential = { pf24_nemesis_resonance = yes has_modifier = pf_void_active } ship_weapon_damage = 0.30 ship_fire_rate_mult = 0.40 }
- triggered_country_modifier = { potential = { pf24_cosmogenesis_resonance = yes has_modifier = pf_void_active } all_technology_research_speed = 0.10 planet_researchers_produces_mult = 0.30 }
- triggered_country_modifier = { potential = { pf24_behemoth_resonance = yes has_modifier = pf_void_active }
-  shipsize_behemoth_01_fire_rate_mult = 0.60
- shipsize_behemoth_02_fire_rate_mult = 0.60
- shipsize_behemoth_03_fire_rate_mult = 0.60
- shipsize_behemoth_04_fire_rate_mult = 0.60
+ triggered_country_modifier = {
+     potential = { pf24_has_target_crisis = yes NOT = { has_modifier = pf_void_active } pf_c_active = yes pf_c_anchor_three_owned = yes pf_c_crisis_two = no has_country_flag = pf_c_anchor_calibrated }
+     planet_stability_add = -7
+     country_sr_dark_matter_produces_mult = 0.70
+ }
+ triggered_country_modifier = {
+     potential = { pf24_has_target_crisis = yes NOT = { has_modifier = pf_void_active } pf_c_active = yes pf_c_anchor_three_owned = yes pf_c_crisis_two = yes pf_c_crisis_level_atleast_3 = no NOT = { has_country_flag = pf_c_anchor_calibrated } }
+     planet_stability_add = -14
+     country_sr_dark_matter_produces_mult = 0.70
+     pop_happiness = -0.03
+ }
+ triggered_country_modifier = {
+     potential = { pf24_has_target_crisis = yes NOT = { has_modifier = pf_void_active } pf_c_active = yes pf_c_anchor_three_owned = yes pf_c_crisis_two = yes pf_c_crisis_level_atleast_3 = no has_country_flag = pf_c_anchor_calibrated }
+     planet_stability_add = -9
+     country_sr_dark_matter_produces_mult = 0.70
+ }
+ triggered_country_modifier = {
+     potential = { pf24_has_target_crisis = yes NOT = { has_modifier = pf_void_active } pf_c_active = yes pf_c_anchor_three_owned = yes pf_c_crisis_level_atleast_3 = yes pf_c_crisis_level_atleast_4 = no NOT = { has_country_flag = pf_c_anchor_calibrated } }
+     planet_stability_add = -16
+     country_sr_dark_matter_produces_mult = 0.70
+     pop_happiness = -0.06
+ }
+ triggered_country_modifier = {
+     potential = { pf24_has_target_crisis = yes NOT = { has_modifier = pf_void_active } pf_c_active = yes pf_c_anchor_three_owned = yes pf_c_crisis_level_atleast_3 = yes pf_c_crisis_level_atleast_4 = no has_country_flag = pf_c_anchor_calibrated }
+     planet_stability_add = -11
+     country_sr_dark_matter_produces_mult = 0.70
+     pop_happiness = -0.01
+ }
+ triggered_country_modifier = {
+     potential = { pf24_has_target_crisis = yes NOT = { has_modifier = pf_void_active } pf_c_active = yes pf_c_anchor_three_owned = yes pf_c_crisis_level_atleast_4 = yes pf_c_crisis_level_atleast_5 = no NOT = { has_country_flag = pf_c_anchor_calibrated } }
+     planet_stability_add = -18
+     country_sr_dark_matter_produces_mult = 0.70
+     pop_happiness = -0.09
+ }
+ triggered_country_modifier = {
+     potential = { pf24_has_target_crisis = yes NOT = { has_modifier = pf_void_active } pf_c_active = yes pf_c_anchor_three_owned = yes pf_c_crisis_level_atleast_4 = yes pf_c_crisis_level_atleast_5 = no has_country_flag = pf_c_anchor_calibrated }
+     planet_stability_add = -13
+     country_sr_dark_matter_produces_mult = 0.70
+     pop_happiness = -0.04
+ }
+ triggered_country_modifier = {
+     potential = { pf24_has_target_crisis = yes NOT = { has_modifier = pf_void_active } pf_c_active = yes pf_c_anchor_three_owned = yes pf_c_crisis_level_atleast_5 = yes NOT = { has_country_flag = pf_c_anchor_calibrated } }
+     planet_stability_add = -20
+     country_sr_dark_matter_produces_mult = 0.70
+     pop_happiness = -0.12
+ }
+ triggered_country_modifier = {
+     potential = { pf24_has_target_crisis = yes NOT = { has_modifier = pf_void_active } pf_c_active = yes pf_c_anchor_three_owned = yes pf_c_crisis_level_atleast_5 = yes has_country_flag = pf_c_anchor_calibrated }
+     planet_stability_add = -15
+     country_sr_dark_matter_produces_mult = 0.70
+     pop_happiness = -0.07
+ }
+ triggered_country_modifier = {
+     potential = { pf24_has_target_crisis = yes has_modifier = pf_void_active NAND = { pf_c_active = yes pf_c_anchor_three_owned = yes } }
+     planet_stability_add = -10
+     country_sr_dark_matter_produces_mult = 0.50
+     pop_happiness = -0.05
+ }
+ triggered_country_modifier = {
+     potential = { pf24_has_target_crisis = yes has_modifier = pf_void_active pf_c_active = yes pf_c_anchor_three_owned = yes pf_c_crisis_two = no NOT = { has_country_flag = pf_c_anchor_calibrated } }
+     planet_stability_add = -12
+     country_sr_dark_matter_produces_mult = 0.70
+     pop_happiness = -0.05
+ }
+ triggered_country_modifier = {
+     potential = { pf24_has_target_crisis = yes has_modifier = pf_void_active pf_c_active = yes pf_c_anchor_three_owned = yes pf_c_crisis_two = no has_country_flag = pf_c_anchor_calibrated }
+     planet_stability_add = -7
+     country_sr_dark_matter_produces_mult = 0.70
+     pop_happiness = -0.05
+ }
+ triggered_country_modifier = {
+     potential = { pf24_has_target_crisis = yes has_modifier = pf_void_active pf_c_active = yes pf_c_anchor_three_owned = yes pf_c_crisis_two = yes pf_c_crisis_level_atleast_3 = no NOT = { has_country_flag = pf_c_anchor_calibrated } }
+     planet_stability_add = -14
+     country_sr_dark_matter_produces_mult = 0.70
+     pop_happiness = -0.08
+ }
+ triggered_country_modifier = {
+     potential = { pf24_has_target_crisis = yes has_modifier = pf_void_active pf_c_active = yes pf_c_anchor_three_owned = yes pf_c_crisis_two = yes pf_c_crisis_level_atleast_3 = no has_country_flag = pf_c_anchor_calibrated }
+     planet_stability_add = -9
+     country_sr_dark_matter_produces_mult = 0.70
+     pop_happiness = -0.05
+ }
+ triggered_country_modifier = {
+     potential = { pf24_has_target_crisis = yes has_modifier = pf_void_active pf_c_active = yes pf_c_anchor_three_owned = yes pf_c_crisis_level_atleast_3 = yes pf_c_crisis_level_atleast_4 = no NOT = { has_country_flag = pf_c_anchor_calibrated } }
+     planet_stability_add = -16
+     country_sr_dark_matter_produces_mult = 0.70
+     pop_happiness = -0.11
+ }
+ triggered_country_modifier = {
+     potential = { pf24_has_target_crisis = yes has_modifier = pf_void_active pf_c_active = yes pf_c_anchor_three_owned = yes pf_c_crisis_level_atleast_3 = yes pf_c_crisis_level_atleast_4 = no has_country_flag = pf_c_anchor_calibrated }
+     planet_stability_add = -11
+     country_sr_dark_matter_produces_mult = 0.70
+     pop_happiness = -0.06
+ }
+ triggered_country_modifier = {
+     potential = { pf24_has_target_crisis = yes has_modifier = pf_void_active pf_c_active = yes pf_c_anchor_three_owned = yes pf_c_crisis_level_atleast_4 = yes pf_c_crisis_level_atleast_5 = no NOT = { has_country_flag = pf_c_anchor_calibrated } }
+     planet_stability_add = -18
+     country_sr_dark_matter_produces_mult = 0.70
+     pop_happiness = -0.14
+ }
+ triggered_country_modifier = {
+     potential = { pf24_has_target_crisis = yes has_modifier = pf_void_active pf_c_active = yes pf_c_anchor_three_owned = yes pf_c_crisis_level_atleast_4 = yes pf_c_crisis_level_atleast_5 = no has_country_flag = pf_c_anchor_calibrated }
+     planet_stability_add = -13
+     country_sr_dark_matter_produces_mult = 0.70
+     pop_happiness = -0.09
+ }
+ triggered_country_modifier = {
+     potential = { pf24_has_target_crisis = yes has_modifier = pf_void_active pf_c_active = yes pf_c_anchor_three_owned = yes pf_c_crisis_level_atleast_5 = yes NOT = { has_country_flag = pf_c_anchor_calibrated } }
+     planet_stability_add = -20
+     country_sr_dark_matter_produces_mult = 0.70
+     pop_happiness = -0.17
+ }
+ triggered_country_modifier = {
+     potential = { pf24_has_target_crisis = yes has_modifier = pf_void_active pf_c_active = yes pf_c_anchor_three_owned = yes pf_c_crisis_level_atleast_5 = yes has_country_flag = pf_c_anchor_calibrated }
+     planet_stability_add = -15
+     country_sr_dark_matter_produces_mult = 0.70
+     pop_happiness = -0.12
+ }
+ triggered_country_modifier = {
+     potential = { pf24_nemesis_resonance = yes NAND = { pf_c_active = yes pf_c_anchor_three_owned = yes pf_c_crisis_two = yes } NOT = { has_modifier = pf_void_active } }
+     ship_weapon_damage = 0.30
+     country_naval_cap_mult = 0.30
+ }
+ triggered_country_modifier = {
+     potential = { pf24_nemesis_resonance = yes NAND = { pf_c_active = yes pf_c_anchor_three_owned = yes pf_c_crisis_two = yes } has_modifier = pf_void_active }
+     ship_weapon_damage = 0.60
+     country_naval_cap_mult = 0.30
+     ship_fire_rate_mult = 0.40
+ }
+ triggered_country_modifier = {
+     potential = { pf24_nemesis_resonance = yes pf_c_active = yes pf_c_anchor_three_owned = yes pf_c_crisis_two = yes pf_c_crisis_level_atleast_3 = no NOT = { has_modifier = pf_void_active } }
+     ship_weapon_damage = 0.35
+     country_naval_cap_mult = 0.35
+ }
+ triggered_country_modifier = {
+     potential = { pf24_nemesis_resonance = yes pf_c_active = yes pf_c_anchor_three_owned = yes pf_c_crisis_two = yes pf_c_crisis_level_atleast_3 = no has_modifier = pf_void_active }
+     ship_weapon_damage = 0.65
+     country_naval_cap_mult = 0.35
+     ship_fire_rate_mult = 0.40
+ }
+ triggered_country_modifier = {
+     potential = { pf24_nemesis_resonance = yes pf_c_active = yes pf_c_anchor_three_owned = yes pf_c_crisis_level_atleast_3 = yes pf_c_crisis_level_atleast_4 = no NOT = { has_modifier = pf_void_active } }
+     ship_weapon_damage = 0.40
+     country_naval_cap_mult = 0.40
+ }
+ triggered_country_modifier = {
+     potential = { pf24_nemesis_resonance = yes pf_c_active = yes pf_c_anchor_three_owned = yes pf_c_crisis_level_atleast_3 = yes pf_c_crisis_level_atleast_4 = no has_modifier = pf_void_active }
+     ship_weapon_damage = 0.70
+     country_naval_cap_mult = 0.40
+     ship_fire_rate_mult = 0.40
+ }
+ triggered_country_modifier = {
+     potential = { pf24_nemesis_resonance = yes pf_c_active = yes pf_c_anchor_three_owned = yes pf_c_crisis_level_atleast_4 = yes pf_c_crisis_level_atleast_5 = no NOT = { has_modifier = pf_void_active } }
+     ship_weapon_damage = 0.45
+     country_naval_cap_mult = 0.45
+ }
+ triggered_country_modifier = {
+     potential = { pf24_nemesis_resonance = yes pf_c_active = yes pf_c_anchor_three_owned = yes pf_c_crisis_level_atleast_4 = yes pf_c_crisis_level_atleast_5 = no has_modifier = pf_void_active }
+     ship_weapon_damage = 0.75
+     country_naval_cap_mult = 0.45
+     ship_fire_rate_mult = 0.40
+ }
+ triggered_country_modifier = {
+     potential = { pf24_nemesis_resonance = yes pf_c_active = yes pf_c_anchor_three_owned = yes pf_c_crisis_level_atleast_5 = yes NOT = { has_modifier = pf_void_active } }
+     ship_weapon_damage = 0.50
+     country_naval_cap_mult = 0.50
+ }
+ triggered_country_modifier = {
+     potential = { pf24_nemesis_resonance = yes pf_c_active = yes pf_c_anchor_three_owned = yes pf_c_crisis_level_atleast_5 = yes has_modifier = pf_void_active }
+     ship_weapon_damage = 0.80
+     country_naval_cap_mult = 0.50
+     ship_fire_rate_mult = 0.40
+ }
+ triggered_country_modifier = {
+     potential = { pf24_cosmogenesis_resonance = yes NAND = { pf_c_active = yes pf_c_anchor_three_owned = yes pf_c_crisis_two = yes } NOT = { has_modifier = pf_void_active } }
+     all_technology_research_speed = 0.10
+     planet_researchers_produces_mult = 0.20
+ }
+ triggered_country_modifier = {
+     potential = { pf24_cosmogenesis_resonance = yes NAND = { pf_c_active = yes pf_c_anchor_three_owned = yes pf_c_crisis_two = yes } has_modifier = pf_void_active }
+     all_technology_research_speed = 0.20
+     planet_researchers_produces_mult = 0.50
+ }
+ triggered_country_modifier = {
+     potential = { pf24_cosmogenesis_resonance = yes pf_c_active = yes pf_c_anchor_three_owned = yes pf_c_crisis_two = yes pf_c_crisis_level_atleast_3 = no NOT = { has_modifier = pf_void_active } }
+     all_technology_research_speed = 0.12
+     planet_researchers_produces_mult = 0.23
+ }
+ triggered_country_modifier = {
+     potential = { pf24_cosmogenesis_resonance = yes pf_c_active = yes pf_c_anchor_three_owned = yes pf_c_crisis_two = yes pf_c_crisis_level_atleast_3 = no has_modifier = pf_void_active }
+     all_technology_research_speed = 0.22
+     planet_researchers_produces_mult = 0.53
+ }
+ triggered_country_modifier = {
+     potential = { pf24_cosmogenesis_resonance = yes pf_c_active = yes pf_c_anchor_three_owned = yes pf_c_crisis_level_atleast_3 = yes pf_c_crisis_level_atleast_4 = no NOT = { has_modifier = pf_void_active } }
+     all_technology_research_speed = 0.14
+     planet_researchers_produces_mult = 0.26
+ }
+ triggered_country_modifier = {
+     potential = { pf24_cosmogenesis_resonance = yes pf_c_active = yes pf_c_anchor_three_owned = yes pf_c_crisis_level_atleast_3 = yes pf_c_crisis_level_atleast_4 = no has_modifier = pf_void_active }
+     all_technology_research_speed = 0.24
+     planet_researchers_produces_mult = 0.56
+ }
+ triggered_country_modifier = {
+     potential = { pf24_cosmogenesis_resonance = yes pf_c_active = yes pf_c_anchor_three_owned = yes pf_c_crisis_level_atleast_4 = yes pf_c_crisis_level_atleast_5 = no NOT = { has_modifier = pf_void_active } }
+     all_technology_research_speed = 0.16
+     planet_researchers_produces_mult = 0.29
+ }
+ triggered_country_modifier = {
+     potential = { pf24_cosmogenesis_resonance = yes pf_c_active = yes pf_c_anchor_three_owned = yes pf_c_crisis_level_atleast_4 = yes pf_c_crisis_level_atleast_5 = no has_modifier = pf_void_active }
+     all_technology_research_speed = 0.26
+     planet_researchers_produces_mult = 0.59
+ }
+ triggered_country_modifier = {
+     potential = { pf24_cosmogenesis_resonance = yes pf_c_active = yes pf_c_anchor_three_owned = yes pf_c_crisis_level_atleast_5 = yes NOT = { has_modifier = pf_void_active } }
+     all_technology_research_speed = 0.18
+     planet_researchers_produces_mult = 0.32
+ }
+ triggered_country_modifier = {
+     potential = { pf24_cosmogenesis_resonance = yes pf_c_active = yes pf_c_anchor_three_owned = yes pf_c_crisis_level_atleast_5 = yes has_modifier = pf_void_active }
+     all_technology_research_speed = 0.28
+     planet_researchers_produces_mult = 0.62
+ }
+ triggered_country_modifier = {
+     potential = { pf24_behemoth_resonance = yes has_modifier = pf_void_active }
+     shipsize_behemoth_01_fire_rate_mult = 0.60
+     shipsize_behemoth_02_fire_rate_mult = 0.60
+     shipsize_behemoth_03_fire_rate_mult = 0.60
+     shipsize_behemoth_04_fire_rate_mult = 0.60
+ }
+ triggered_country_modifier = {
+     potential = { pf24_behemoth_resonance = yes NAND = { pf_c_active = yes pf_c_anchor_three_owned = yes pf_c_crisis_two = yes } }
+     shipsize_behemoth_01_hull_mult = 0.50
+     shipsize_behemoth_01_armor_mult = 0.50
+     shipsize_behemoth_02_hull_mult = 0.50
+     shipsize_behemoth_02_armor_mult = 0.50
+     shipsize_behemoth_03_hull_mult = 0.50
+     shipsize_behemoth_03_armor_mult = 0.50
+     shipsize_behemoth_04_hull_mult = 0.50
+     shipsize_behemoth_04_armor_mult = 0.50
+ }
+ triggered_country_modifier = {
+     potential = { pf24_behemoth_resonance = yes pf_c_active = yes pf_c_anchor_three_owned = yes pf_c_crisis_two = yes pf_c_crisis_level_atleast_3 = no }
+     shipsize_behemoth_01_hull_mult = 0.55
+     shipsize_behemoth_01_armor_mult = 0.55
+     shipsize_behemoth_02_hull_mult = 0.55
+     shipsize_behemoth_02_armor_mult = 0.55
+     shipsize_behemoth_03_hull_mult = 0.55
+     shipsize_behemoth_03_armor_mult = 0.55
+     shipsize_behemoth_04_hull_mult = 0.55
+     shipsize_behemoth_04_armor_mult = 0.55
+ }
+ triggered_country_modifier = {
+     potential = { pf24_behemoth_resonance = yes pf_c_active = yes pf_c_anchor_three_owned = yes pf_c_crisis_level_atleast_3 = yes pf_c_crisis_level_atleast_4 = no }
+     shipsize_behemoth_01_hull_mult = 0.60
+     shipsize_behemoth_01_armor_mult = 0.60
+     shipsize_behemoth_02_hull_mult = 0.60
+     shipsize_behemoth_02_armor_mult = 0.60
+     shipsize_behemoth_03_hull_mult = 0.60
+     shipsize_behemoth_03_armor_mult = 0.60
+     shipsize_behemoth_04_hull_mult = 0.60
+     shipsize_behemoth_04_armor_mult = 0.60
+ }
+ triggered_country_modifier = {
+     potential = { pf24_behemoth_resonance = yes pf_c_active = yes pf_c_anchor_three_owned = yes pf_c_crisis_level_atleast_4 = yes pf_c_crisis_level_atleast_5 = no }
+     shipsize_behemoth_01_hull_mult = 0.65
+     shipsize_behemoth_01_armor_mult = 0.65
+     shipsize_behemoth_02_hull_mult = 0.65
+     shipsize_behemoth_02_armor_mult = 0.65
+     shipsize_behemoth_03_hull_mult = 0.65
+     shipsize_behemoth_03_armor_mult = 0.65
+     shipsize_behemoth_04_hull_mult = 0.65
+     shipsize_behemoth_04_armor_mult = 0.65
+ }
+ triggered_country_modifier = {
+     potential = { pf24_behemoth_resonance = yes pf_c_active = yes pf_c_anchor_three_owned = yes pf_c_crisis_level_atleast_5 = yes }
+     shipsize_behemoth_01_hull_mult = 0.70
+     shipsize_behemoth_01_armor_mult = 0.70
+     shipsize_behemoth_02_hull_mult = 0.70
+     shipsize_behemoth_02_armor_mult = 0.70
+     shipsize_behemoth_03_hull_mult = 0.70
+     shipsize_behemoth_03_armor_mult = 0.70
+     shipsize_behemoth_04_hull_mult = 0.70
+     shipsize_behemoth_04_armor_mult = 0.70
+ }
+ triggered_country_modifier = {
+     potential = { pf30_hyperthermia_resonance = yes has_modifier = pf_void_active }
+     shipsize_ember_cruiser_weapon_damage = 0.50
+     shipsize_ember_cruiser_hull_mult = 0.50
+     shipsize_ember_cruiser_armor_mult = 0.50
+     shipsize_ember_cruiser_fire_rate_mult = 0.30
+     shipsize_ember_battleship_weapon_damage = 0.50
+     shipsize_ember_battleship_hull_mult = 0.50
+     shipsize_ember_battleship_armor_mult = 0.50
+     shipsize_ember_battleship_fire_rate_mult = 0.30
+     country_base_entropy_crystals_produces_add = 200
+ }
+ triggered_country_modifier = {
+     potential = { pf30_hyperthermia_resonance = yes NAND = { pf_c_active = yes pf_c_anchor_three_owned = yes pf_c_crisis_two = yes } }
+     country_entropy_crystals_produces_mult = 1.50
+     megastructure_build_speed_mult = 0.50
+ }
+ triggered_country_modifier = {
+     potential = { pf30_hyperthermia_resonance = yes pf_c_active = yes pf_c_anchor_three_owned = yes pf_c_crisis_two = yes pf_c_crisis_level_atleast_3 = no }
+     country_entropy_crystals_produces_mult = 1.60
+     megastructure_build_speed_mult = 0.55
+ }
+ triggered_country_modifier = {
+     potential = { pf30_hyperthermia_resonance = yes pf_c_active = yes pf_c_anchor_three_owned = yes pf_c_crisis_level_atleast_3 = yes pf_c_crisis_level_atleast_4 = no }
+     country_entropy_crystals_produces_mult = 1.70
+     megastructure_build_speed_mult = 0.60
+ }
+ triggered_country_modifier = {
+     potential = { pf30_hyperthermia_resonance = yes pf_c_active = yes pf_c_anchor_three_owned = yes pf_c_crisis_level_atleast_4 = yes pf_c_crisis_level_atleast_5 = no }
+     country_entropy_crystals_produces_mult = 1.80
+     megastructure_build_speed_mult = 0.65
+ }
+ triggered_country_modifier = {
+     potential = { pf30_hyperthermia_resonance = yes pf_c_active = yes pf_c_anchor_three_owned = yes pf_c_crisis_level_atleast_5 = yes }
+     country_entropy_crystals_produces_mult = 1.90
+     megastructure_build_speed_mult = 0.70
  }
  resources = {
   category = relics
@@ -99,14 +404,110 @@ r_phrolova_void_god_remnant = {
  }
  possible = { inline_script = { script = relics/activation_checks RELIC = r_phrolova_void_god_remnant } }
  active_effect = {
+  if = { limit = { has_country_flag = pf_descent_defense } custom_tooltip = PF_DESCENT_ACCELERATE }
+  hidden_effect = { pf_descent_accelerate = yes }
 
   add_modifier = { modifier = pf_void_active days = 3600 }
-  if = { limit = { pf24_has_target_crisis = yes } custom_tooltip = PF49_VOID_CRISIS }
-  if = { limit = { pf24_nemesis_resonance = yes } custom_tooltip = PF49_VOID_NEMESIS }
-  else_if = { limit = { pf24_cosmogenesis_resonance = yes } custom_tooltip = PF49_VOID_COSMOGENESIS }
-  else_if = { limit = { pf24_behemoth_resonance = yes } custom_tooltip = PF49_VOID_BEHEMOTH }
-  else_if = { limit = { pf30_hyperthermia_resonance = yes } custom_tooltip = PF49_VOID_HYPERTHERMIA }
- 
+  if = { limit = { pf_c_active = yes check_variable = { which = pf_c_sacrifices value >= 15 } } custom_tooltip = pf_denia_breakdown_remnant_active_3 hidden_effect = { pf_c_empower_remnant = { TIER = 3 DARK = 1600 } } }
+  else_if = { limit = { pf_c_active = yes check_variable = { which = pf_c_sacrifices value >= 8 } } custom_tooltip = pf_denia_breakdown_remnant_active_2 hidden_effect = { pf_c_empower_remnant = { TIER = 2 DARK = 900 } } }
+  else_if = { limit = { pf_c_active = yes check_variable = { which = pf_c_sacrifices value >= 3 } } custom_tooltip = pf_denia_breakdown_remnant_active_1 hidden_effect = { pf_c_empower_remnant = { TIER = 1 DARK = 500 } } }
+  if = {
+   limit = { pf24_nemesis_resonance = yes }
+   inline_script = {
+    script = pf_c/remnant_resonance
+    LEVEL = crisis_level
+    RESOURCE = menace
+    HEADER = PF_VOID_RESONANCE_NEMESIS
+    HEADER_1 = PF_VOID_RESONANCE_NEMESIS_1
+    REWARD_1 = pf_denia_breakdown_remnant_reward_nemesis_1
+    AMOUNT_1 = 200
+    HEADER_2 = PF_VOID_RESONANCE_NEMESIS_2
+    REWARD_2 = pf_denia_breakdown_remnant_reward_nemesis_2
+    AMOUNT_2 = 400
+    HEADER_3 = PF_VOID_RESONANCE_NEMESIS_3
+    REWARD_3 = pf_denia_breakdown_remnant_reward_nemesis_3
+    AMOUNT_3 = 800
+    HEADER_4 = PF_VOID_RESONANCE_NEMESIS_4
+    REWARD_4 = pf_denia_breakdown_remnant_reward_nemesis_4
+    AMOUNT_4 = 1800
+    HEADER_5 = PF_VOID_RESONANCE_NEMESIS_5
+    REWARD_5 = pf_denia_breakdown_remnant_reward_nemesis_5
+    AMOUNT_5 = 3500
+   }
+  }
+  else_if = {
+   limit = { pf24_cosmogenesis_resonance = yes }
+   inline_script = {
+    script = pf_c/remnant_resonance
+    LEVEL = crisis_cosmogenesis_level
+    RESOURCE = advanced_logic
+    HEADER = PF_VOID_RESONANCE_COSMOGENESIS
+    HEADER_1 = PF_VOID_RESONANCE_COSMOGENESIS_1
+    REWARD_1 = pf_denia_breakdown_remnant_reward_cosmogenesis_1
+    AMOUNT_1 = 500
+    HEADER_2 = PF_VOID_RESONANCE_COSMOGENESIS_2
+    REWARD_2 = pf_denia_breakdown_remnant_reward_cosmogenesis_2
+    AMOUNT_2 = 1250
+    HEADER_3 = PF_VOID_RESONANCE_COSMOGENESIS_3
+    REWARD_3 = pf_denia_breakdown_remnant_reward_cosmogenesis_3
+    AMOUNT_3 = 3000
+    HEADER_4 = PF_VOID_RESONANCE_COSMOGENESIS_4
+    REWARD_4 = pf_denia_breakdown_remnant_reward_cosmogenesis_4
+    AMOUNT_4 = 7500
+    HEADER_5 = PF_VOID_RESONANCE_COSMOGENESIS_5
+    REWARD_5 = pf_denia_breakdown_remnant_reward_cosmogenesis_5
+    AMOUNT_5 = 15000
+   }
+  }
+  else_if = {
+   limit = { pf24_behemoth_resonance = yes }
+   inline_script = {
+    script = pf_c/remnant_resonance
+    LEVEL = crisis_behemoth_level
+    RESOURCE = feral_insight
+    HEADER = PF_VOID_RESONANCE_BEHEMOTH
+    HEADER_1 = PF_VOID_RESONANCE_BEHEMOTH_1
+    REWARD_1 = pf_denia_breakdown_remnant_reward_behemoth_1
+    AMOUNT_1 = 300
+    HEADER_2 = PF_VOID_RESONANCE_BEHEMOTH_2
+    REWARD_2 = pf_denia_breakdown_remnant_reward_behemoth_2
+    AMOUNT_2 = 750
+    HEADER_3 = PF_VOID_RESONANCE_BEHEMOTH_3
+    REWARD_3 = pf_denia_breakdown_remnant_reward_behemoth_3
+    AMOUNT_3 = 2000
+    HEADER_4 = PF_VOID_RESONANCE_BEHEMOTH_4
+    REWARD_4 = pf_denia_breakdown_remnant_reward_behemoth_4
+    AMOUNT_4 = 5500
+    HEADER_5 = PF_VOID_RESONANCE_BEHEMOTH_5
+    REWARD_5 = pf_denia_breakdown_remnant_reward_behemoth_5
+    AMOUNT_5 = 11000
+   }
+  }
+  else_if = {
+   limit = { pf30_hyperthermia_resonance = yes }
+   inline_script = {
+    script = pf_c/remnant_resonance
+    LEVEL = crisis_hyperthermia_level
+    RESOURCE = entropy_crystals
+    HEADER = PF_VOID_RESONANCE_HYPERTHERMIA
+    HEADER_1 = PF_VOID_RESONANCE_HYPERTHERMIA_1
+    REWARD_1 = pf_denia_breakdown_remnant_reward_hyperthermia_1
+    AMOUNT_1 = 500
+    HEADER_2 = PF_VOID_RESONANCE_HYPERTHERMIA_2
+    REWARD_2 = pf_denia_breakdown_remnant_reward_hyperthermia_2
+    AMOUNT_2 = 1200
+    HEADER_3 = PF_VOID_RESONANCE_HYPERTHERMIA_3
+    REWARD_3 = pf_denia_breakdown_remnant_reward_hyperthermia_3
+    AMOUNT_3 = 2500
+    HEADER_4 = PF_VOID_RESONANCE_HYPERTHERMIA_4
+    REWARD_4 = pf_denia_breakdown_remnant_reward_hyperthermia_4
+    AMOUNT_4 = 5000
+    HEADER_5 = PF_VOID_RESONANCE_HYPERTHERMIA_5
+    REWARD_5 = pf_denia_breakdown_remnant_reward_hyperthermia_5
+    AMOUNT_5 = 10000
+   }
+  }
+  else_if = { limit = { pf24_has_target_crisis = yes } custom_tooltip = PF_VOID_RESONANCE_GENERIC }
   custom_tooltip = relic_triumph_cooldown
   hidden_effect = { add_modifier = { modifier = relic_activation_cooldown days = 3600 } }
  

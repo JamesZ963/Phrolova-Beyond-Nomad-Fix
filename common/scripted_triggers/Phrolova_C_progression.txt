@@ -1,0 +1,68 @@
+# Planet scope. Established colonies need not be available for new colonization.
+pf_c_ritual_colony = {
+    is_colony = yes
+    exists = owner
+    NOR = { has_planet_flag = pf_solaris is_planet_class = pc_ark }
+}
+
+# The colony decision spares the owner's capital.
+pf_c_ritual_target = {
+    is_capital = no
+    pf_c_ritual_colony = yes
+}
+
+# Preserve the original, narrower selection of colonies for covenant backlash.
+pf_c_backlash_colony = {
+    pf_c_ritual_target = yes
+    OR = {
+        is_planet_class = pc_habitat
+        is_planet_class = pc_cosmogenesis_world
+        is_ringworld = yes
+        AND = { habitable_planet = yes is_artificial = no }
+    }
+}
+
+# Vanilla orbital colonies that must be removed instead of made into shrouded planets.
+pf_c_ritual_habitat = {
+    OR = {
+        is_planet_class = pc_habitat
+        is_planet_class = pc_crystal_habitat
+        is_planet_class = pc_warden_guardian
+    }
+}
+
+# The first commissioning unlocks new rituals. Keep the old test for pending ones.
+pf_c_can_sacrifice = {
+    has_country_flag = pf_c_shadow_launched
+    pf_c_can_finish_sacrifice = yes
+}
+
+pf_c_can_finish_sacrifice = {
+    pf_c_active = yes
+    pf_c_crisis_two = yes
+    any_owned_leader = { has_leader_flag = pf_c_denia }
+}
+
+pf_c_ritual_controls_planet = {
+    exists = controller
+    controller = { is_same_value = owner }
+}
+
+# Fleet scope.
+pf_c_ritual_fleet = {
+    owner = { pf_c_can_sacrifice = yes }
+    leader? = { has_leader_flag = pf_c_denia }
+    any_owned_ship = { has_ship_flag = pf_c_shadow_instance is_ship_size = wuwamech_aleph }
+}
+
+pf_c_crisis_level_atleast_3 = {
+    OR = { has_crisis_level = crisis_level_3 has_crisis_level = crisis_level_4 has_crisis_level = crisis_level_5 has_crisis_level = crisis_cosmogenesis_level_3 has_crisis_level = crisis_cosmogenesis_level_4 has_crisis_level = crisis_cosmogenesis_level_5 has_crisis_level = crisis_behemoth_level_3 has_crisis_level = crisis_behemoth_level_4 has_crisis_level = crisis_behemoth_level_5 has_crisis_level = crisis_hyperthermia_level_3 has_crisis_level = crisis_hyperthermia_level_4 has_crisis_level = crisis_hyperthermia_level_5 }
+}
+
+pf_c_crisis_level_atleast_4 = {
+    OR = { has_crisis_level = crisis_level_4 has_crisis_level = crisis_level_5 has_crisis_level = crisis_cosmogenesis_level_4 has_crisis_level = crisis_cosmogenesis_level_5 has_crisis_level = crisis_behemoth_level_4 has_crisis_level = crisis_behemoth_level_5 has_crisis_level = crisis_hyperthermia_level_4 has_crisis_level = crisis_hyperthermia_level_5 }
+}
+
+pf_c_crisis_level_atleast_5 = {
+    OR = { has_crisis_level = crisis_level_5 has_crisis_level = crisis_cosmogenesis_level_5 has_crisis_level = crisis_behemoth_level_5 has_crisis_level = crisis_hyperthermia_level_5 }
+}

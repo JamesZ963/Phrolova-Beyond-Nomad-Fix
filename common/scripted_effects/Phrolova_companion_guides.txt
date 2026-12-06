@@ -42,14 +42,54 @@ else_if = { limit = { always = yes }
    }
   } } else = { pf28_clear_guides_phrolova = yes } }
 
-pf28_clear_guides_denia = { if = { limit = { has_country_flag = pf28_guide_denia_0_active } remove_country_flag = pf28_guide_denia_0_active end_event_chain = pf28_guide_denia_0 } }
+pf28_clear_guides_denia = {
+    if = { limit = { has_country_flag = pf28_guide_denia_0_active } end_event_chain = pf28_guide_denia_0 remove_country_flag = pf28_guide_denia_0_active }
+    if = { limit = { has_country_flag = pf_dania_guide_site_active } end_event_chain = pf_dania_guide_site remove_country_flag = pf_dania_guide_site_active }
+    if = { limit = { has_country_flag = pf_dania_guide_rehab_active } end_event_chain = pf_dania_guide_rehab remove_country_flag = pf_dania_guide_rehab_active }
+    if = { limit = { has_country_flag = pf_dania_guide_ending_active } end_event_chain = pf_dania_guide_ending remove_country_flag = pf_dania_guide_ending_active }
+}
 
-pf28_refresh_guide_denia = { if = { limit = { has_country_flag = pf_denia_recruited NOT = { has_country_flag = pf_denia_bond_3 } } if = { limit = { always = yes }
-   if = { limit = { NOT = { has_country_flag = pf28_guide_denia_0_active } }
-    pf28_clear_guides_denia = yes set_country_flag = pf28_guide_denia_0_active
-    begin_event_chain = { event_chain = pf28_guide_denia_0 target = this }
-   }
-  } } else = { pf28_clear_guides_denia = yes } }
+pf28_refresh_guide_denia = {
+    if = {
+        limit = { has_country_flag = pf_denia_recruited NOT = { has_country_flag = pf_dania_ending_seen } }
+        if = {
+            limit = { has_country_flag = pf_denia_bond_3 }
+            if = {
+                limit = { NOT = { has_country_flag = pf_dania_guide_ending_active } }
+                pf28_clear_guides_denia = yes
+                set_country_flag = pf_dania_guide_ending_active
+                begin_event_chain = { event_chain = pf_dania_guide_ending target = this }
+            }
+        }
+        else_if = {
+            limit = { has_country_flag = pf_dania_chapter_3 NOT = { has_country_flag = pf_dania_healed } }
+            if = {
+                limit = { NOT = { has_country_flag = pf_dania_guide_rehab_active } }
+                pf28_clear_guides_denia = yes
+                set_country_flag = pf_dania_guide_rehab_active
+                begin_event_chain = { event_chain = pf_dania_guide_rehab target = this }
+            }
+        }
+        else_if = {
+            limit = { has_country_flag = pf_denia_bond_2 NOT = { has_country_flag = pf_dania_chapter_3 } }
+            if = {
+                limit = { NOT = { has_country_flag = pf_dania_guide_site_active } }
+                pf28_clear_guides_denia = yes
+                set_country_flag = pf_dania_guide_site_active
+                begin_event_chain = { event_chain = pf_dania_guide_site target = this }
+            }
+        }
+        else = {
+            if = {
+                limit = { NOT = { has_country_flag = pf28_guide_denia_0_active } }
+                pf28_clear_guides_denia = yes
+                set_country_flag = pf28_guide_denia_0_active
+                begin_event_chain = { event_chain = pf28_guide_denia_0 target = this }
+            }
+        }
+    }
+    else = { pf28_clear_guides_denia = yes }
+}
 
 pf28_clear_guides_shorekeeper = { if = { limit = { has_country_flag = pf28_guide_shorekeeper_0_active } remove_country_flag = pf28_guide_shorekeeper_0_active end_event_chain = pf28_guide_shorekeeper_0 }
 if = { limit = { has_country_flag = pf28_guide_shorekeeper_1_active } remove_country_flag = pf28_guide_shorekeeper_1_active end_event_chain = pf28_guide_shorekeeper_1 }
