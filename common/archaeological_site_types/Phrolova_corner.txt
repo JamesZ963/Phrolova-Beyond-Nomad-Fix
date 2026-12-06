@@ -1,0 +1,15 @@
+pf_corner_site = {
+    desc = pf_phrolova_corner_site_desc
+    picture = GFX_pf_corner
+    stages = 2
+    weight = 0
+    potential = { exists = owner }
+    allow = { pf_corner_can_excavate = yes }
+    visible = {
+        default_site_visible_trigger = yes
+        from = { planet = { has_planet_flag = pf_corner_site@root } }
+    }
+    on_roll_failed = { from = { add_stage_clues = 1 } }
+    stage = { difficulty = 15 icon = GFX_archaeology_runes_E1 event = pf_corner.2 }
+    stage = { difficulty = 15 icon = GFX_archaeology_runes_E2 event = pf_corner.3 }
+}

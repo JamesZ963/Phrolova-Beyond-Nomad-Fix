@@ -233,7 +233,7 @@ utility_component_template = {
         is_ship_size = pf075_suizhe_imperial
     }
     hostile_aura = {
-        name = suizhe_suppression
+        name = pf_exostrider_suppression
         system_wide = yes
         apply_on = ships
         stack_info = {

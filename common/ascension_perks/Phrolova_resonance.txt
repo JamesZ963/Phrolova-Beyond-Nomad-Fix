@@ -8,15 +8,15 @@ ap_pf_resonator = {
     }
     possible = {
         custom_tooltip = {
-            fail_text = PF_SK_PERK_STAGE
+            fail_text = pf_shorekeeper_perk_stage
             has_country_flag = pf_sk_stage_4_done
         }
         custom_tooltip = {
-            fail_text = PF_SK_PERK_SLOTS
+            fail_text = pf_shorekeeper_perk_slots
             num_ascension_perks > 1
         }
         custom_tooltip = {
-            fail_text = PF_SK_PERK_TETHYS
+            fail_text = pf_shorekeeper_perk_tethys
             pf_sk_has_tethys = yes
         }
     }
@@ -29,6 +29,7 @@ ap_pf_resonator = {
             pf_sk_first_conversion = {
                 PORTRAIT = event_target:pf_sk_original_species
             }
+            country_event = { id = Phrolova_event.10445 }
         }
     }
 }

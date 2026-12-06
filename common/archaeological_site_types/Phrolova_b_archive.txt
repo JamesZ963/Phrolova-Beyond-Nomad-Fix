@@ -1,6 +1,6 @@
 pf_b_archive_site = {
  picture = Phrolova_events_solaris_ruins
- desc = pf_b_archive_site_desc
+ desc = pf_mornye_archive_site_desc
  stages = 3
  weight = 0
  on_roll_failed = { from = { add_stage_clues = 2 } }

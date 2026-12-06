@@ -30,13 +30,18 @@ decision_pf_b15_half = {
  on_unqueued = { every_country = { limit = { has_country_flag = pf_b_queue_owner_2@prev } remove_country_flag = pf_b_forge_stage_2_started remove_country_flag = pf_b_new_queue_2 remove_country_flag = pf_b_queue_owner_2@prev } }
  abort_trigger = { OR = { NOT = { pf_solaris_owner = yes } NOT = { owner = { has_country_flag = pf_b_queue_owner_2@prev } } } }
  abort_effect = { every_country = { limit = { has_country_flag = pf_b_queue_owner_2@prev } remove_country_flag = pf_b_forge_stage_2_started remove_country_flag = pf_b_new_queue_2 remove_country_flag = pf_b_queue_owner_2@prev } }
- effect = { owner = {
-  if = { limit = { has_country_flag = pf_b_queue_owner_2@prev NOT = { has_country_flag = pf_b_forge_stage_2 } }
-   remove_country_flag = pf_b_new_queue_2 remove_country_flag = pf_b_queue_owner_2@prev
-   pf_b_forge_complete_2 = yes country_event = { id = Phrolova_event.9421 }
+ effect = {
+  tooltip = { add_modifier = { modifier = pf_b_forge_facility_2 days = -1 } }
+  hidden_effect = {
+   owner = {
+     if = { limit = { has_country_flag = pf_b_queue_owner_2@prev NOT = { has_country_flag = pf_b_forge_stage_2 } }
+      remove_country_flag = pf_b_new_queue_2 remove_country_flag = pf_b_queue_owner_2@prev
+      pf_b_forge_complete_2 = yes country_event = { id = Phrolova_event.9421 }
+     }
+     country_event = { id = Phrolova_event.9833 }
+   }
   }
-  country_event = { id = Phrolova_event.9833 }
- } }
+ }
  ai_weight = { weight = 0 }
 }
 
@@ -49,13 +54,18 @@ decision_pf_b16_core = {
  on_unqueued = { every_country = { limit = { has_country_flag = pf_b_queue_owner_3@prev } remove_country_flag = pf_b_forge_stage_3_started remove_country_flag = pf_b_new_queue_3 remove_country_flag = pf_b_queue_owner_3@prev } }
  abort_trigger = { OR = { NOT = { pf_solaris_owner = yes } NOT = { owner = { has_country_flag = pf_b_queue_owner_3@prev } } } }
  abort_effect = { every_country = { limit = { has_country_flag = pf_b_queue_owner_3@prev } remove_country_flag = pf_b_forge_stage_3_started remove_country_flag = pf_b_new_queue_3 remove_country_flag = pf_b_queue_owner_3@prev } }
- effect = { owner = {
-  if = { limit = { has_country_flag = pf_b_queue_owner_3@prev NOT = { has_country_flag = pf_b_forge_stage_3 } }
-   remove_country_flag = pf_b_new_queue_3 remove_country_flag = pf_b_queue_owner_3@prev
-   pf_b_forge_complete_3 = yes country_event = { id = Phrolova_event.9422 }
+ effect = {
+  tooltip = { add_modifier = { modifier = pf_b_forge_facility_3 days = -1 } }
+  hidden_effect = {
+   owner = {
+     if = { limit = { has_country_flag = pf_b_queue_owner_3@prev NOT = { has_country_flag = pf_b_forge_stage_3 } }
+      remove_country_flag = pf_b_new_queue_3 remove_country_flag = pf_b_queue_owner_3@prev
+      pf_b_forge_complete_3 = yes country_event = { id = Phrolova_event.9422 }
+     }
+     country_event = { id = Phrolova_event.9833 }
+   }
   }
-  country_event = { id = Phrolova_event.9833 }
- } }
+ }
  ai_weight = { weight = 0 }
 }
 

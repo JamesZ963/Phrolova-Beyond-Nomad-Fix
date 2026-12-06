@@ -35,6 +35,22 @@ weapon_component_template = {
  ai_weight = {
   weight = 0
  }
+
+ # Weapon stats (construction costs and upkeep remain in resources).
+ damage = { min = 20000 max = 20000 }
+ windup = { min = 3 max = 3 }
+ power = -500.00
+ total_fire_time = 60
+ range = 12
+ accuracy = 1
+ tracking = 1
+ hull_damage = 2.5
+ armor_damage = 1
+ shield_damage = 1
+ armor_penetration = 1
+ shield_penetration = 1
+ size_damage_factor = 0
+ military_power_multiplier = 1.00
 }
 weapon_component_template = {
  key = SUZHE_X_CANNON
@@ -86,6 +102,22 @@ weapon_component_template = {
  slot_restriction = {
   suizhe_x_slot
  }
+
+ # Weapon stats (construction costs and upkeep remain in resources).
+ damage = { min = 2.00 max = 1690.00 }
+ windup = { min = 12.00 max = 48.00 }
+ power = -260.00
+ total_fire_time = 71.00
+ range = 150.00
+ accuracy = 1
+ tracking = 0.00
+ hull_damage = 1.00
+ armor_damage = 1.00
+ shield_damage = 1.00
+ armor_penetration = 1.00
+ shield_penetration = 1.00
+ size_damage_factor = 0.00
+ military_power_multiplier = 1.00
 }
 weapon_component_template = {
  key = SUZHE_L_CANNON
@@ -129,6 +161,22 @@ weapon_component_template = {
  }
  use_ship_main_target = no
  icon = GFX_pf46_light_array
+
+ # Weapon stats (construction costs and upkeep remain in resources).
+ damage = { min = 102.00 max = 210.00 }
+ windup = { min = 2.00 max = 8.00 }
+ power = -146.00
+ total_fire_time = 12.00
+ range = 220
+ accuracy = 1
+ tracking = 0.8
+ hull_damage = 1.5
+ armor_damage = 1.5
+ shield_damage = 1.5
+ armor_penetration = 0.00
+ shield_penetration = 0.00
+ size_damage_factor = 0
+ military_power_multiplier = 0.35
 }
 weapon_component_template = {
  type = point_defence
@@ -173,4 +221,20 @@ weapon_component_template = {
   suizhe_p_slot
  }
  icon = GFX_pf46_ancient_pd
+
+ # Weapon stats (construction costs and upkeep remain in resources).
+ damage = { min = 11 max = 20 }
+ windup = { min = 0.00 max = 0.00 }
+ power = -13.00
+ total_fire_time = 5.00
+ range = 100
+ accuracy = 1
+ tracking = 1
+ hull_damage = 1.00
+ armor_damage = 0.50
+ shield_damage = 2.00
+ armor_penetration = 0.00
+ shield_penetration = 0.25
+ size_damage_factor = 0.00
+ military_power_multiplier = 0.75
 }

@@ -16,7 +16,7 @@ building_pf_tethys = {
     planet_modifier = { planet_jobs_unity_produces_mult = 0.20 }
     triggered_planet_modifier = { potential = { owner = { is_gestalt = no } } job_pf_blackflower_add = 200 }
     triggered_planet_modifier = { potential = { owner = { is_gestalt = yes } } job_pf_blackflower_drone_add = 200 }
-    custom_tooltip = PF_SK_TETHYS_NETWORK
+    custom_tooltip = pf_shorekeeper_tethys_network
     on_built = {
         owner = {
             if = {

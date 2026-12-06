@@ -37,6 +37,22 @@ weapon_component_template = {
  ai_weight = {
   weight = 1
  }
+
+ # Weapon stats (construction costs and upkeep remain in resources).
+ damage = { min = 11 max = 20 }
+ windup = { min = 0.00 max = 0.00 }
+ power = -13.00
+ total_fire_time = 5.00
+ range = 100
+ accuracy = 1
+ tracking = 1
+ hull_damage = 1.00
+ armor_damage = 0.50
+ shield_damage = 2.00
+ armor_penetration = 0.00
+ shield_penetration = 0.25
+ size_damage_factor = 0.00
+ military_power_multiplier = 0.75
 }
 weapon_component_template = {
  size = large
@@ -76,6 +92,22 @@ weapon_component_template = {
  ai_weight = {
   weight = 1
  }
+
+ # Weapon stats (construction costs and upkeep remain in resources).
+ damage = { min = 102.00 max = 210.00 }
+ windup = { min = 2.00 max = 8.00 }
+ power = -146.00
+ total_fire_time = 12.00
+ range = 220
+ accuracy = 1
+ tracking = 0.8
+ hull_damage = 1.5
+ armor_damage = 1.5
+ shield_damage = 1.5
+ armor_penetration = 0.00
+ shield_penetration = 0.00
+ size_damage_factor = 0
+ military_power_multiplier = 0.35
 }
 utility_component_template = {
  key = PF_AMX_FIRE_CONTROL

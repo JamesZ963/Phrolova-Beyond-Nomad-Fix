@@ -25,21 +25,23 @@ d_pf_array_garrison = {
   weight = 0
  }
  triggered_planet_modifier = {
-  potential = {
-   owner = {
-    is_gestalt = no
-   }
-  }
+  potential = { owner = { is_gestalt = no } NOT = { has_planet_flag = pf_array_training_posts } }
   job_soldier_add = 800
   army_defense_health_mult = 0.50
  }
  triggered_planet_modifier = {
-  potential = {
-   owner = {
-    is_gestalt = yes
-   }
-  }
+  potential = { owner = { is_gestalt = no } has_planet_flag = pf_array_training_posts }
+  job_soldier_add = 1100
+  army_defense_health_mult = 0.50
+ }
+ triggered_planet_modifier = {
+  potential = { owner = { is_gestalt = yes } NOT = { has_planet_flag = pf_array_training_posts } }
   job_warrior_drone_add = 800
+  army_defense_health_mult = 0.50
+ }
+ triggered_planet_modifier = {
+  potential = { owner = { is_gestalt = yes } has_planet_flag = pf_array_training_posts }
+  job_warrior_drone_add = 1100
   army_defense_health_mult = 0.50
  }
  custom_tooltip = PF_ARRAY_PLATFORM_CAPACITY_EFFECT

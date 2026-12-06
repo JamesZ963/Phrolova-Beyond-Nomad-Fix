@@ -1,0 +1,4 @@
+wuwamech_aleph_slot = { size = titanic component = weapon is_fixed = yes }
+wuwamech_aleph_x_slot = { size = extra_large component = weapon entities = { weapon_type_energy = "wuwamech_aleph_turret_entity" weapon_type_kinetic = "wuwamech_aleph_turret_entity" } }
+wuwamech_aleph_l_slot = { size = large component = weapon entities = { weapon_type_energy = "wuwamech_aleph_turret_entity" weapon_type_kinetic = "wuwamech_aleph_turret_entity" } }
+wuwamech_aleph_p_slot = { size = point_defence component = weapon entities = { weapon_type_energy = "wuwamech_aleph_turret_entity" weapon_type_kinetic = "wuwamech_aleph_turret_entity" } }
