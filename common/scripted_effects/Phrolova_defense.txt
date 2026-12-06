@@ -1,8 +1,8 @@
 pf_refresh_local_defense = { pf_find_targets = yes every_owned_fleet = {
  remove_modifier = pf_local_standard remove_modifier = pf_local_full remove_modifier = pf_local_emergency
- if = { limit = { owner = { has_country_flag = pf_defense_started NOT = { has_country_flag = pf_entity_defeated } } exists = event_target:pf_solaris exists = solar_system solar_system = { any_system_planet = { is_same_value = event_target:pf_solaris } } }
- if = { limit = { owner = { has_country_flag = pf_defense_full } } add_modifier = { modifier = pf_local_full days = -1 } }
- else_if = { limit = { owner = { has_country_flag = pf_defense_standard } } add_modifier = { modifier = pf_local_standard days = -1 } }
+ if = { limit = { owner = { OR = { pf_solaris_a_defense_active = yes has_country_flag = pf_descent_defense } } exists = event_target:pf_solaris exists = solar_system solar_system = { any_system_planet = { is_same_value = event_target:pf_solaris } } }
+ if = { limit = { owner = { OR = { has_country_flag = pf_defense_full has_country_flag = pf_descent_full } } } add_modifier = { modifier = pf_local_full days = -1 } }
+ else_if = { limit = { owner = { OR = { has_country_flag = pf_defense_standard has_country_flag = pf_descent_standard } } } add_modifier = { modifier = pf_local_standard days = -1 } }
   else = { add_modifier = { modifier = pf_local_emergency days = -1 } }
  } } }
 
@@ -11,9 +11,9 @@ pf_refresh_starbase_defense = {
  pf_refresh_solaris_platform_construction = yes
  every_owned_starbase = { fleet = {
  remove_modifier = pf_local_standard remove_modifier = pf_local_full remove_modifier = pf_local_emergency
- if = { limit = { owner = { has_country_flag = pf_defense_started NOT = { has_country_flag = pf_entity_defeated } } exists = event_target:pf_solaris exists = solar_system solar_system = { any_system_planet = { is_same_value = event_target:pf_solaris } } }
- if = { limit = { owner = { has_country_flag = pf_defense_full } } add_modifier = { modifier = pf_local_full days = -1 } }
- else_if = { limit = { owner = { has_country_flag = pf_defense_standard } } add_modifier = { modifier = pf_local_standard days = -1 } }
+ if = { limit = { owner = { OR = { pf_solaris_a_defense_active = yes has_country_flag = pf_descent_defense } } exists = event_target:pf_solaris exists = solar_system solar_system = { any_system_planet = { is_same_value = event_target:pf_solaris } } }
+ if = { limit = { owner = { OR = { has_country_flag = pf_defense_full has_country_flag = pf_descent_full } } } add_modifier = { modifier = pf_local_full days = -1 } }
+ else_if = { limit = { owner = { OR = { has_country_flag = pf_defense_standard has_country_flag = pf_descent_standard } } } add_modifier = { modifier = pf_local_standard days = -1 } }
   else = { add_modifier = { modifier = pf_local_emergency days = -1 } }
  } } } }
 pf_defense_upkeep_check = {
@@ -32,11 +32,12 @@ pf_refresh_solaris_platform_construction = {
   limit = { exists = event_target:pf_solaris }
   set_variable = { which = pf_platform_construction_tier value = 0 }
   if = {
-   limit = { OR = { pf_solaris_a_defense_active = yes pf_solaris_b_defense_active = yes } }
+   limit = { OR = { pf_solaris_a_defense_active = yes pf_solaris_b_defense_active = yes has_country_flag = pf_descent_defense } }
    set_variable = { which = pf_platform_construction_tier value = 2 }
    if = {
     limit = { OR = {
      AND = { pf_solaris_a_defense_active = yes has_country_flag = pf_defense_full }
+     AND = { has_country_flag = pf_descent_defense has_country_flag = pf_descent_full }
      AND = { pf_solaris_b_defense_active = yes check_variable = { which = pf_b19_prepare_days value >= 80 } }
     } }
     set_variable = { which = pf_platform_construction_tier value = 4 }
@@ -44,6 +45,7 @@ pf_refresh_solaris_platform_construction = {
    else_if = {
     limit = { OR = {
      AND = { pf_solaris_a_defense_active = yes has_country_flag = pf_defense_standard }
+     AND = { has_country_flag = pf_descent_defense has_country_flag = pf_descent_standard }
      AND = { pf_solaris_b_defense_active = yes check_variable = { which = pf_b19_prepare_days value >= 40 } }
     } }
     set_variable = { which = pf_platform_construction_tier value = 3 }

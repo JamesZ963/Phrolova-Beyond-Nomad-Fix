@@ -50,7 +50,7 @@ special_project = {
  cost = 0 days_to_research = 180 tech_department = physics_technology
  picture = GFX_pf_art_morin_project_small event_scope = ship_event
  requirements = { shipclass_science_ship = 1 leader = scientist }
- triggered_requirement = { text = PF_B_REQUIRE_MORIN count = 1 trigger = { exists = leader leader = { has_leader_flag = pf_morin } } }
+ triggered_requirement = { text = pf_mornye_require_morin count = 1 trigger = { exists = leader leader = { has_leader_flag = pf_morin } } }
  abort_trigger = { NOT = { fromfrom = { pf_solaris_owner = yes has_planet_flag = pf_solaris@root } } }
  on_success = { owner = { set_country_flag = pf_b04_done country_event = { id = Phrolova_event.9415 }  country_event = { id = Phrolova_event.9833 } } }
  on_cancel = { set_timed_country_flag = { flag = pf_b04_cooldown days = 30 } }
@@ -61,7 +61,7 @@ special_project = {
  cost = 0 days_to_research = 720 tech_department = engineering_technology
  picture = GFX_pf_art_morin_project_small event_scope = ship_event
  requirements = { shipclass_science_ship = 1 leader = scientist }
- triggered_requirement = { text = PF_B_REQUIRE_MORIN count = 1 trigger = { exists = leader leader = { has_leader_flag = pf_morin } } }
+ triggered_requirement = { text = pf_mornye_require_morin count = 1 trigger = { exists = leader leader = { has_leader_flag = pf_morin } } }
  abort_trigger = { NOT = { fromfrom = { pf_solaris_owner = yes has_planet_flag = pf_solaris@root } } }
  on_success = { owner = { pf_b_forge_complete_1 = yes country_event = { id = Phrolova_event.9420 }  country_event = { id = Phrolova_event.9833 } } }
  on_cancel = { set_timed_country_flag = { flag = pf_b_forge_1_cooldown days = 30 } }
@@ -72,7 +72,7 @@ special_project = {
  cost = 0 days_to_research = 720 tech_department = engineering_technology
  picture = GFX_pf_art_morin_project_small event_scope = ship_event
  requirements = { shipclass_science_ship = 1 leader = scientist }
- triggered_requirement = { text = PF_B_REQUIRE_MORIN count = 1 trigger = { exists = leader leader = { has_leader_flag = pf_morin } } }
+ triggered_requirement = { text = pf_mornye_require_morin count = 1 trigger = { exists = leader leader = { has_leader_flag = pf_morin } } }
  abort_trigger = { NOT = { fromfrom = { pf_solaris_owner = yes has_planet_flag = pf_solaris@root } } }
  on_success = { owner = { pf_b_forge_complete_2 = yes country_event = { id = Phrolova_event.9421 }  country_event = { id = Phrolova_event.9833 } } }
  on_cancel = { set_timed_country_flag = { flag = pf_b_forge_2_cooldown days = 30 } }
@@ -83,7 +83,7 @@ special_project = {
  cost = 0 days_to_research = 720 tech_department = engineering_technology
  picture = GFX_pf_art_morin_project_small event_scope = ship_event
  requirements = { shipclass_science_ship = 1 leader = scientist }
- triggered_requirement = { text = PF_B_REQUIRE_MORIN count = 1 trigger = { exists = leader leader = { has_leader_flag = pf_morin } } }
+ triggered_requirement = { text = pf_mornye_require_morin count = 1 trigger = { exists = leader leader = { has_leader_flag = pf_morin } } }
  abort_trigger = { NOT = { fromfrom = { pf_solaris_owner = yes has_planet_flag = pf_solaris@root } } }
  on_success = { owner = { pf_b_forge_complete_3 = yes country_event = { id = Phrolova_event.9422 }  country_event = { id = Phrolova_event.9833 } } }
  on_cancel = { set_timed_country_flag = { flag = pf_b_forge_3_cooldown days = 30 } }
@@ -95,7 +95,7 @@ special_project = {
  cost = 0 days_to_research = 360 tech_department = engineering_technology
  picture = GFX_pf_art_morin_project_small event_scope = ship_event
  requirements = { shipclass_science_ship = 1 leader = scientist }
- triggered_requirement = { text = PF_B_REQUIRE_MORIN count = 1 trigger = { exists = leader leader = { has_leader_flag = pf_morin } } }
+ triggered_requirement = { text = pf_mornye_require_morin count = 1 trigger = { exists = leader leader = { has_leader_flag = pf_morin } } }
  abort_trigger = { NOT = { fromfrom = { pf_solaris_owner = yes has_planet_flag = pf_solaris@root } } }
  on_success = { owner = {
   set_country_flag = pf_b06_done
@@ -111,7 +111,7 @@ special_project = {
  cost = 0 days_to_research = 360 tech_department = engineering_technology
  picture = GFX_pf_art_morin_project_small event_scope = ship_event
  requirements = { shipclass_science_ship = 1 leader = scientist }
- triggered_requirement = { text = PF_B_REQUIRE_MORIN count = 1 trigger = { exists = leader leader = { has_leader_flag = pf_morin } } }
+ triggered_requirement = { text = pf_mornye_require_morin count = 1 trigger = { exists = leader leader = { has_leader_flag = pf_morin } } }
  abort_trigger = { NOT = { fromfrom = { pf_solaris_owner = yes has_planet_flag = pf_solaris@root } } }
  on_success = { owner = {
   set_country_flag = pf_b07_done
@@ -126,7 +126,7 @@ special_project = {
  cost = 0 days_to_research = 360 tech_department = physics_technology
  picture = GFX_pf_art_morin_project_small event_scope = ship_event
  requirements = { shipclass_science_ship = 1 leader = scientist }
- triggered_requirement = { text = PF_B_REQUIRE_MORIN count = 1 trigger = { exists = leader leader = { has_leader_flag = pf_morin } } }
+ triggered_requirement = { text = pf_mornye_require_morin count = 1 trigger = { exists = leader leader = { has_leader_flag = pf_morin } } }
  abort_trigger = { NOT = { fromfrom = { pf_solaris_owner = yes has_planet_flag = pf_solaris@root } } }
  on_success = { owner = {
   set_country_flag = pf_b08_done
@@ -141,15 +141,7 @@ special_project = {
  cost = 0 days_to_research = 180 tech_department = physics_technology
  picture = GFX_pf_art_morin_departure_small event_scope = ship_event
  requirements = { shipclass_science_ship = 1 leader = scientist }
- triggered_requirement = { text = PF_B_REQUIRE_MORIN count = 1 trigger = { exists = leader leader = { has_leader_flag = pf_morin } } }
- triggered_requirement = { text = PF_B09_REQUIRE_WRECK count = 1 trigger = {
-  owner = { has_country_flag = pf_b09_wreck_ready }
-  fromfrom = { solar_system = { any_system_ambient_object = { is_ambient_object_type = pf_tunnel_derelict } } }
- } }
- abort_trigger = {
- owner = { has_country_flag = pf_b09_wreck_bound }
- NOT = { fromfrom = { is_ambient_object_type = pf_tunnel_derelict } }
-}
+ triggered_requirement = { text = pf_mornye_require_morin count = 1 trigger = { exists = leader leader = { has_leader_flag = pf_morin } } }
  on_success = { owner = {
   set_country_flag = pf_b09_done country_event = { id = Phrolova_event.9852 }
   set_country_flag = pf_b10_done
@@ -164,7 +156,7 @@ special_project = {
  cost = 0 days_to_research = 360 tech_department = engineering_technology
  picture = GFX_pf_art_morin_project_small event_scope = ship_event
  requirements = { shipclass_science_ship = 1 leader = scientist }
- triggered_requirement = { text = PF_B_REQUIRE_MORIN count = 1 trigger = { exists = leader leader = { has_leader_flag = pf_morin } } }
+ triggered_requirement = { text = pf_mornye_require_morin count = 1 trigger = { exists = leader leader = { has_leader_flag = pf_morin } } }
  abort_trigger = { NOT = { fromfrom = { pf_solaris_owner = yes has_planet_flag = pf_solaris@root } } }
  on_success = { owner = {
   set_country_flag = pf_b10_done

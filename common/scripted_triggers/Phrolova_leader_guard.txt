@@ -6,6 +6,7 @@ pf_guard_id_phrolova = {
  }
 
 pf_guard_id_denia = {
+  NOT = { has_leader_flag = pf_c_denia }
   NOT = { has_leader_flag = pf_guard_retired }
   NOT = { has_leader_flag = pf_preview_candidate }
   NOT = { has_leader_flag = is_in_recruit_window }

@@ -23,3 +23,8 @@ pf_ame_contact_hint = {
  icon = gfx/interface/icons/situation_log/situation_log_main_quest.dds
  picture = GFX_pf_art_frequency_final_small
 }
+pf_descent_warning_journal = {
+ situation_log_category = pf_beyond_journal
+ icon = gfx/interface/icons/situation_log/situation_log_main_quest.dds
+ picture = GFX_pf_art_heart_repaired_small
+}

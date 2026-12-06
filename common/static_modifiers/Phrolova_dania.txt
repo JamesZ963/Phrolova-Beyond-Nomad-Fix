@@ -1,0 +1,72 @@
+pf_dania_homeward_veil = {
+    icon = "gfx/interface/icons/modifiers/pf_mod_trickster.dds"
+    ship_shield_hardening_add = 0.20
+    ship_armor_hardening_add = 0.20
+    fleet_mia_time_mult = -0.50
+    ship_hull_regen_add_perc = 0.05
+    ship_armor_regen_add_perc = 0.05
+    planet_orbital_bombardment_damage = -0.15
+    army_defense_health_mult = 1.00
+}
+
+pf_dania_bubble_shelter = {
+    icon = gfx/interface/icons/modifiers/pf_dania_bubble_shelter.dds
+    planet_orbital_bombardment_damage = -0.40
+    planet_stability_add = 5
+    army_defense_health_mult = 1.50
+    army_defense_damage_mult = 1.50
+    job_soldier_add = 400
+}
+
+pf_dania_bubble_shelter_gestalt = {
+    icon = gfx/interface/icons/modifiers/pf_dania_bubble_shelter.dds
+    planet_orbital_bombardment_damage = -0.40
+    planet_stability_add = 5
+    army_defense_health_mult = 1.50
+    army_defense_damage_mult = 1.50
+    job_warrior_drone_add = 400
+}
+
+pf_dania_bubble_shelter_governed = {
+    icon = gfx/interface/icons/modifiers/pf_dania_bubble_shelter.dds
+    planet_orbital_bombardment_damage = -0.40
+    planet_stability_add = 10
+    army_defense_health_mult = 1.50
+    army_defense_damage_mult = 1.50
+    job_soldier_add = 400
+    species_empire_size_mult = -0.10
+}
+
+pf_dania_bubble_shelter_governed_gestalt = {
+    icon = gfx/interface/icons/modifiers/pf_dania_bubble_shelter.dds
+    planet_orbital_bombardment_damage = -0.40
+    planet_stability_add = 10
+    army_defense_health_mult = 1.50
+    army_defense_damage_mult = 1.50
+    job_warrior_drone_add = 400
+    species_empire_size_mult = -0.10
+}
+
+pf_dania_bubble_soldiers = { job_soldier_add = 400 }
+pf_dania_bubble_drones = { job_warrior_drone_add = 400 }
+pf_dania_soldier_service_2 = {
+    icon = "gfx/interface/icons/modifiers/pf_mod_unspoken_lie.dds"
+    country_naval_cap_add = 2
+}
+pf_dania_soldier_service_3 = {
+    hide_from_country_list = yes
+    country_naval_cap_add = 5
+    country_base_unity_produces_add = 5
+    country_base_alloys_produces_add = 3
+}
+pf_dania_governor_duty = {
+    icon = gfx/interface/icons/modifiers/pf_dania_bubble_shelter.dds
+    planet_stability_add = 5
+    species_empire_size_mult = -0.10
+}
+pf_dania_colony_size_3 = {
+    icon = "gfx/interface/icons/modifiers/pf_mod_unspoken_lie.dds"
+    custom_tooltip = pf_denia_governor_service
+    show_only_custom_tooltip = no
+    empire_size_colonies_mult = -0.10
+}

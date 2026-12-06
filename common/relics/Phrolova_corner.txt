@@ -1,0 +1,45 @@
+r_pf_corner_nuonuo = {
+    activation_duration = 3600
+    portrait = GFX_relic_r_pf_corner_nuonuo
+    resources = { category = relics cost = { food = 10000 } }
+    triggered_country_modifier = {
+        potential = { always = yes }
+        custom_tooltip = pf_phrolova_corner_nuonuo_passive
+        show_only_custom_tooltip = yes
+        country_base_food_produces_add = -2
+        country_base_consumer_goods_produces_add = -1
+    }
+    possible = { inline_script = { script = relics/activation_checks RELIC = r_pf_corner_nuonuo } }
+    active_effect = {
+        custom_tooltip = pf_phrolova_corner_nuonuo_active
+        custom_tooltip = relic_triumph_cooldown
+        hidden_effect = {
+            add_modifier = { modifier = relic_activation_cooldown days = 3600 }
+            country_event = { id = pf_corner.10 }
+        }
+    }
+    ai_weight = { weight = 0 }
+}
+
+r_pf_corner_chirpy = {
+    activation_duration = 3600
+    portrait = GFX_relic_r_pf_corner_chirpy
+    resources = { category = relics cost = { consumer_goods = 5000 } }
+    triggered_country_modifier = {
+        potential = { always = yes }
+        custom_tooltip = pf_phrolova_corner_chirpy_passive
+        show_only_custom_tooltip = yes
+        country_base_food_produces_add = -1
+        country_base_consumer_goods_produces_add = -2
+    }
+    possible = { inline_script = { script = relics/activation_checks RELIC = r_pf_corner_chirpy } }
+    active_effect = {
+        custom_tooltip = pf_phrolova_corner_chirpy_active
+        custom_tooltip = relic_triumph_cooldown
+        hidden_effect = {
+            add_modifier = { modifier = relic_activation_cooldown days = 3600 }
+            country_event = { id = pf_corner.11 }
+        }
+    }
+    ai_weight = { weight = 0 }
+}

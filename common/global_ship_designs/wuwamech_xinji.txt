@@ -1,0 +1,41 @@
+ship_design = {
+    name = "WuwaXinji"
+    ship_size = wuwamech_xinji
+    use_design_name = yes
+    is_event_design = yes
+    allow_buildable_trigger = wuwamech_design_not_buildable
+    section = {
+        template = "WUWAMECH_XINJI_CORE"
+        slot = "core"
+        component = { slot = "MAIN_WEAPON" template = "WUWAMECH_XINJI_WEAPON" }
+        component = { slot = "LARGE_UTILITY_1" template = "WUWAMECH_XINJI_SHIELD" }
+        component = { slot = "LARGE_UTILITY_2" template = "WUWAMECH_XINJI_SHIELD" }
+        component = { slot = "LARGE_UTILITY_3" template = "WUWAMECH_XINJI_SHIELD" }
+        component = { slot = "LARGE_UTILITY_4" template = "WUWAMECH_XINJI_SHIELD" }
+        component = { slot = "LARGE_UTILITY_5" template = "WUWAMECH_XINJI_SHIELD" }
+        component = { slot = "LARGE_UTILITY_6" template = "WUWAMECH_XINJI_SHIELD" }
+        component = { slot = "LARGE_UTILITY_7" template = "WUWAMECH_XINJI_SHIELD" }
+        component = { slot = "LARGE_UTILITY_8" template = "WUWAMECH_XINJI_SHIELD" }
+        component = { slot = "LARGE_UTILITY_9" template = "WUWAMECH_XINJI_SHIELD" }
+        component = { slot = "LARGE_UTILITY_10" template = "WUWAMECH_XINJI_SHIELD" }
+        component = { slot = "LARGE_UTILITY_11" template = "WUWAMECH_XINJI_ARMOR" }
+        component = { slot = "LARGE_UTILITY_12" template = "WUWAMECH_XINJI_ARMOR" }
+        component = { slot = "LARGE_UTILITY_13" template = "WUWAMECH_XINJI_ARMOR" }
+        component = { slot = "LARGE_UTILITY_14" template = "WUWAMECH_XINJI_ARMOR" }
+        component = { slot = "LARGE_UTILITY_15" template = "WUWAMECH_XINJI_ARMOR" }
+        component = { slot = "LARGE_UTILITY_16" template = "WUWAMECH_XINJI_ARMOR" }
+        component = { slot = "LARGE_UTILITY_17" template = "WUWAMECH_XINJI_ARMOR" }
+        component = { slot = "LARGE_UTILITY_18" template = "WUWAMECH_XINJI_ARMOR" }
+        component = { slot = "LARGE_UTILITY_19" template = "WUWAMECH_XINJI_ARMOR" }
+        component = { slot = "LARGE_UTILITY_20" template = "WUWAMECH_XINJI_ARMOR" }
+        component = { slot = "AUX_UTILITY_1" template = "WUWAMECH_XINJI_AUX_TRACKING" }
+        component = { slot = "AUX_UTILITY_2" template = "WUWAMECH_XINJI_AUX_CONTROL" }
+        component = { slot = "AUX_UTILITY_3" template = "WUWAMECH_XINJI_AUX_COOLING" }
+    }
+    required_component = "WUWAMECH_XINJI_REACTOR"
+    required_component = "WUWAMECH_XINJI_DRIVE"
+    required_component = "WUWAMECH_XINJI_THRUSTER"
+    required_component = "WUWAMECH_XINJI_SENSOR"
+    required_component = "WUWAMECH_XINJI_COMPUTER"
+    required_component = "WUWAMECH_XINJI_AURA"
+}

@@ -1,0 +1,247 @@
+@pf_descent_warning_days = 450
+
+# Country scope. The first four encounters share a clock; D has its own deadline.
+pf_descent_schedule = {
+    if = {
+        limit = { NOT = { has_country_flag = pf_descent_registered } }
+        set_country_flag = pf_descent_registered
+        set_timed_country_flag = { flag = pf_descent_warning_cooldown days = @pf_descent_warning_days }
+        pf_descent_refresh_warning_journal = yes
+        country_event = { id = pf_descent.20 days = @pf_descent_warning_days }
+    }
+}
+pf_descent_refresh_warning_journal = {
+    if = {
+        limit = {
+            has_country_flag = pf_descent_registered
+            NOT = { has_country_flag = pf_descent_started }
+            has_relic = r_phrolova_void_god_remnant
+        }
+        if = {
+            limit = { NOT = { has_event_chain = pf_descent_warning_journal } }
+            begin_event_chain = { event_chain = pf_descent_warning_journal target = this }
+        }
+    }
+    else_if = {
+        limit = { has_event_chain = pf_descent_warning_journal }
+        end_event_chain = pf_descent_warning_journal
+    }
+}
+
+# Situation scope. Translate the old cumulative bar into progress towards the next projection.
+# One month is three displayed points; the 180-point interval still takes 60 months.
+pf_descent_normalize_progress = {
+    if = {
+        limit = { NOT = { has_situation_flag = pf_descent_single_cycle } }
+        set_situation_flag = pf_descent_single_cycle
+        export_trigger_value_to_variable = { trigger = situation_progress variable = pf_descent_legacy_progress }
+        if = {
+            limit = { owner = { check_variable = { which = pf_descent_wave value = 2 } } }
+            subtract_variable = { which = pf_descent_legacy_progress value = 60 }
+        }
+        else_if = {
+            limit = { owner = { check_variable = { which = pf_descent_wave value >= 3 } } }
+            subtract_variable = { which = pf_descent_legacy_progress value = 120 }
+        }
+        if = {
+            limit = { check_variable = { which = pf_descent_legacy_progress value < 0 } }
+            set_variable = { which = pf_descent_legacy_progress value = 0 }
+        }
+        else_if = {
+            limit = { check_variable = { which = pf_descent_legacy_progress value > 60 } }
+            set_variable = { which = pf_descent_legacy_progress value = 60 }
+        }
+        multiply_variable = { which = pf_descent_legacy_progress value = 3 }
+        if = {
+            limit = { owner = { has_country_flag = pf_descent_engaged } }
+            owner = { set_variable = { which = pf_descent_battle_progress value = prev.pf_descent_legacy_progress } }
+            set_situation_progress = 180
+        }
+        else = {
+            set_situation_progress = pf_descent_legacy_progress
+        }
+        clear_variable = pf_descent_legacy_progress
+    }
+}
+
+# Country scope. A live projection holds the visible bar full while the next timer advances.
+pf_descent_add_battle_progress = {
+    change_variable = { which = pf_descent_battle_progress value = $AMOUNT$ }
+    if = {
+        limit = { check_variable = { which = pf_descent_battle_progress value >= 180 } }
+        set_variable = { which = pf_descent_battle_progress value = 180 }
+        set_country_flag = pf_descent_due
+    }
+}
+
+pf_descent_check_clock = {
+    every_situation = {
+        limit = { is_situation_type = pf_descent_situation }
+        pf_descent_normalize_progress = yes
+        if = {
+            limit = {
+                situation_progress >= 180
+                owner = {
+                    NOT = { has_country_flag = pf_descent_engaged }
+                    check_variable = { which = pf_descent_wave value < 4 }
+                }
+            }
+            owner = { set_country_flag = pf_descent_due }
+        }
+    }
+    if = {
+        limit = { has_country_flag = pf_descent_due NOT = { has_country_flag = pf_descent_engaged } }
+        pf_descent_spawn_due = yes
+    }
+}
+
+pf_descent_accelerate = {
+    set_country_flag = pf_descent_used_remnant
+    if = {
+        limit = {
+            has_country_flag = pf_descent_defense
+            NOT = { has_country_flag = pf_descent_due }
+            check_variable = { which = pf_descent_wave value < 4 }
+        }
+        every_situation = {
+            limit = { is_situation_type = pf_descent_situation }
+            pf_descent_normalize_progress = yes
+            if = {
+                limit = { owner = { has_country_flag = pf_descent_engaged } }
+                owner = { pf_descent_add_battle_progress = { AMOUNT = 108 } }
+            }
+            else_if = {
+                limit = { situation_progress >= 72 }
+                set_situation_progress = 180
+            }
+            else = { add_situation_progress = 108 }
+        }
+        pf_descent_check_clock = yes
+    }
+}
+
+pf_descent_spawn_due = {
+    pf_find_targets = yes
+    if = {
+        limit = {
+            exists = event_target:pf_solaris
+            event_target:pf_solaris = { pf_solaris_owner = yes }
+        }
+        change_variable = { which = pf_descent_wave value = 1 }
+        set_country_flag = pf_descent_engaged
+        remove_country_flag = pf_descent_due
+        if = {
+            limit = { has_country_flag = pf_descent_defense }
+            set_variable = { which = pf_descent_battle_progress value = 0 }
+            every_situation = {
+                limit = { is_situation_type = pf_descent_situation }
+                set_situation_progress = 180
+            }
+        }
+        set_variable = { which = pf_descent_scale value = 0.70 }
+        if = {
+            limit = { check_variable = { which = pf_descent_wave value = 2 } }
+            set_variable = { which = pf_descent_scale value = 1.45 }
+        }
+        else_if = {
+            limit = { check_variable = { which = pf_descent_wave value = 3 } }
+            set_variable = { which = pf_descent_scale value = 2.25 }
+        }
+        else_if = {
+            limit = { check_variable = { which = pf_descent_wave value = 4 } }
+            set_variable = { which = pf_descent_scale value = 3.00 }
+        }
+        else_if = {
+            limit = { check_variable = { which = pf_descent_wave value = 5 } }
+            set_variable = { which = pf_descent_scale value = 2.60 }
+        }
+        save_event_target_as = pf_descent_player
+        create_country = { name = NAME_PF_DESCENT_CUT type = pf_malevolent }
+        last_created_country = {
+            set_country_flag = pf_descent_enemy@event_target:pf_descent_player
+            save_event_target_as = pf_descent_enemy
+        }
+        set_variable = { which = pf_descent_remaining value = 1 }
+        event_target:pf_solaris.solar_system.star = { pf_descent_create_cut = yes }
+        if = {
+            limit = { check_variable = { which = pf_descent_wave value = 5 } }
+            set_variable = { which = pf_descent_remaining value = 2 }
+            event_target:pf_solaris.solar_system.star = { pf_descent_create_cut = yes }
+        }
+        if = { limit = { check_variable = { which = pf_descent_wave value = 1 } } country_event = { id = pf_descent.101 } }
+        else_if = { limit = { check_variable = { which = pf_descent_wave value = 2 } } country_event = { id = pf_descent.102 } }
+        else_if = { limit = { check_variable = { which = pf_descent_wave value = 3 } } country_event = { id = pf_descent.103 } }
+        else_if = { limit = { check_variable = { which = pf_descent_wave value = 4 } } country_event = { id = pf_descent.104 } }
+        else = { country_event = { id = pf_descent.120 } }
+    }
+}
+
+pf_descent_create_cut = {
+    create_fleet = {
+        name = NAME_PF_DESCENT_CUT
+        settings = { spawn_debris = no is_boss = yes }
+        effect = {
+            set_owner = event_target:pf_descent_enemy
+            set_fleet_flag = pf_descent_projection
+            create_ship = { name = NAME_PF_DESCENT_CUT design = "NAME_PF_Malevolent_Design" }
+            add_modifier = { modifier = pf_descent_projection_power multiplier = event_target:pf_descent_player.pf_descent_scale }
+            set_location = { target = prev distance = 105 angle = random }
+            set_fleet_stance = aggressive
+            set_aggro_range_measure_from = return_point
+            set_aggro_range = 2000
+        }
+    }
+}
+
+pf_descent_finish_battle = {
+    if = {
+        limit = { has_country_flag = pf_descent_defense check_variable = { which = pf_descent_wave value < 4 } }
+        every_situation = {
+            limit = { is_situation_type = pf_descent_situation }
+            pf_descent_normalize_progress = yes
+            set_situation_progress = owner.pf_descent_battle_progress
+        }
+    }
+    clear_variable = pf_descent_battle_progress
+    remove_country_flag = pf_descent_engaged
+    if = {
+        limit = { check_variable = { which = pf_descent_wave value = 4 } }
+        remove_country_flag = pf_descent_defense
+        remove_country_flag = pf_descent_standard
+        remove_country_flag = pf_descent_full
+        set_country_flag = pf_descent_choice_pending
+        every_situation = { limit = { is_situation_type = pf_descent_situation } destroy_situation = this }
+        pf_refresh_local_defense = yes
+        pf_refresh_starbase_defense = yes
+        country_event = { id = pf_descent.105 }
+    }
+    else_if = {
+        limit = { check_variable = { which = pf_descent_wave value = 5 } }
+        set_country_flag = pf_descent_d_resolved
+        country_event = { id = pf_descent.121 }
+    }
+    else = {
+        if = {
+            limit = { is_ai = no check_variable = { which = pf_descent_wave value >= 1 } check_variable = { which = pf_descent_wave value < 4 } }
+            pf_find_targets = yes
+            country_event = { id = pf_descent.106 }
+        }
+        pf_descent_check_clock = yes
+    }
+}
+
+pf_descent_check_upkeep = {
+    if = {
+        limit = {
+            OR = {
+                AND = { has_country_flag = pf_descent_standard OR = { NOT = { has_resource = { type = energy amount >= 100 } } NOT = { has_resource = { type = alloys amount >= 50 } } } }
+                AND = { has_country_flag = pf_descent_full OR = { NOT = { has_resource = { type = energy amount >= 300 } } NOT = { has_resource = { type = alloys amount >= 150 } } } }
+            }
+        }
+        every_situation = { limit = { is_situation_type = pf_descent_situation } set_situation_approach = pf_descent_emergency_approach }
+        remove_country_flag = pf_descent_standard
+        remove_country_flag = pf_descent_full
+        pf_refresh_local_defense = yes
+        pf_refresh_starbase_defense = yes
+    }
+}

@@ -1,0 +1,4 @@
+pf_mornye_base_skill = {
+    base = 0
+    add = trigger:has_base_skill
+}

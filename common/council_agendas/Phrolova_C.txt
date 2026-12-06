@@ -1,0 +1,21 @@
+agenda_pf_c_forced_jump = {
+    agenda_cost = 10000
+    potential = { pf_c_active = yes pf_c_anchor_three_owned = yes }
+    allow = { pf_c_active = yes pf_c_anchor_three_owned = yes }
+    modifier = {
+        ship_jumpdrive_cooldown_mult = -0.25
+        ship_ftl_jumpdrive_range_mult = 0.75
+        fleet_mia_time_mult = -0.30
+        ship_windup_mult = -0.20
+        ship_speed_mult = 0.10
+        ships_upkeep_mult = 0.20
+        ship_hull_mult = -0.15
+        ship_hull_regen_add_perc = -0.30
+        ship_emergency_ftl_mult = 0.35
+    }
+    agenda_finish_modifier_duration = @agenda_finish_modifier_duration
+    finish_modifier = agenda_pf_c_forced_jump_finish
+    effect = {
+        hidden_effect = { pf_c_apply_agenda_jump = { DAYS = @agenda_finish_modifier_duration } }
+    }
+}

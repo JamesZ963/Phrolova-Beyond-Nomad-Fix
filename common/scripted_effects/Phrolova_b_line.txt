@@ -11,7 +11,7 @@ pf_preview_morin = {
  }
  event_target:pf_preview_country_morin = {
   if = { limit = { NOT = { any_owned_leader = { has_leader_flag = pf_preview_candidate } } }
-   create_leader = { background_ethic = ethic_egalitarian class = scientist tier = leader_tier_legendary species = event_target:pf_preview_host name = NAME_PF_MORIN custom_description = PF_morin_bio
+   create_leader = { background_ethic = ethic_egalitarian class = scientist tier = leader_tier_legendary species = event_target:pf_preview_host name = pf_mornye_name custom_description = pf_mornye_bio
     immortal = yes hide_age = yes gender = female skill = 6 randomize_traits = no skip_background_generation = yes
     traits = { trait = leader_trait_pf_morin trait = leader_trait_pf_morin_2 trait = leader_trait_pf_morin_3 trait = leader_trait_cyborg trait = leader_trait_pf_morin_injured }
     effect = { set_leader_flag = pf_preview_candidate set_leader_flag = is_in_recruit_window change_leader_portrait = PF_morin_0 }
@@ -23,14 +23,14 @@ pf_preview_morin = {
    if = { limit = { NOT = { has_trait = leader_trait_pf_morin_3 } } add_trait = { trait = leader_trait_pf_morin_3 show_message = no } }
    if = { limit = { NOT = { has_trait = leader_trait_cyborg } } add_trait = { trait = leader_trait_cyborg show_message = no } }
    if = { limit = { NOT = { has_trait = leader_trait_pf_morin_injured } } add_trait = { trait = leader_trait_pf_morin_injured show_message = no } }
-   change_background_ethic = ethic_egalitarian save_event_target_as = pf_speaker
+   save_event_target_as = pf_speaker
   }
  }
 }
 pf_hire_morin = {
  if = { limit = { NOT = { any_owned_leader = { has_leader_flag = pf_morin } } exists = event_target:pf_speaker }
   clone_leader = { target = event_target:pf_speaker skip_background_generation = yes }
-  last_created_leader = { set_owner = root remove_leader_flag = pf_preview_candidate pf_recruit_initial_level = yes remove_leader_flag = is_in_recruit_window set_leader_flag = pf_morin set_leader_flag = leader_death_events_blocked }
+  last_created_leader = { set_owner = root change_background_ethic = ethic_egalitarian remove_leader_flag = pf_preview_candidate pf_recruit_initial_level = yes remove_leader_flag = is_in_recruit_window set_leader_flag = pf_morin set_leader_flag = leader_death_events_blocked }
  }
 }
 pf_create_morin = {
@@ -40,8 +40,8 @@ pf_create_morin = {
    class = scientist
    tier = leader_tier_legendary
    species = root
-   name = NAME_PF_MORIN
-   custom_description = PF_morin_bio
+   name = pf_mornye_name
+   custom_description = pf_mornye_bio
    immortal = yes
    hide_age = yes
    gender = female
@@ -105,7 +105,7 @@ pf_ensure_morin_traits = {
  }
 }
 pf_speaker_morin = {
- random_owned_leader = { limit = { has_leader_flag = pf_morin } change_background_ethic = ethic_egalitarian save_event_target_as = pf_speaker }
+ random_owned_leader = { limit = { has_leader_flag = pf_morin } save_event_target_as = pf_speaker }
  if = { limit = { NOT = { exists = event_target:pf_speaker } } pf_preview_morin = yes }
 }
 
@@ -342,7 +342,8 @@ pf_b_forge_spawn = { # country, $TYPE$ = pf_forge_frame/pf_forge_half/pf_forge_c
   }
   event_target:pf_solaris = {
    solar_system = {
-    spawn_megastructure = { type = $TYPE$ name = "PF_B_FORGE_NAME" owner = event_target:pf_owner planet = star orbit_distance = 0 orbit_angle = 0 graphical_culture = event_target:pf_owner
+    every_system_megastructure = { limit = { pf_mornye_forge_preview_type = yes } remove_megastructure = this }
+    spawn_megastructure = { type = $TYPE$ name = "pf_mornye_forge_name" owner = event_target:pf_owner planet = star orbit_distance = 0 orbit_angle = 0 graphical_culture = event_target:pf_owner
      init_effect = { set_megastructure_flag = pf_b_forge }
     }
    }
@@ -446,4 +447,49 @@ pf_b_debug_reset = {
  remove_country_flag = pf_b_forge_stage_1_started
  remove_country_flag = pf_b_forge_stage_2_started
  remove_country_flag = pf_b_forge_stage_3_started
+}
+
+# Country scope. Solaris first, then the capital or an unoccupied owned star.
+pf_mornye_forge_preview_find_site = {
+ if = {
+  limit = { any_owned_planet = { has_planet_flag = pf_solaris solar_system = { pf_mornye_forge_preview_eligible = yes } } }
+  random_owned_planet = {
+   limit = { has_planet_flag = pf_solaris solar_system = { pf_mornye_forge_preview_eligible = yes } }
+   solar_system = { save_event_target_as = pf_mornye_forge_preview_site }
+  }
+ }
+ else_if = {
+  limit = { exists = capital_scope capital_scope.solar_system = { pf_mornye_forge_preview_eligible = yes } }
+  capital_scope.solar_system = { save_event_target_as = pf_mornye_forge_preview_site }
+ }
+ else = {
+  random_system = {
+   limit = { pf_mornye_forge_preview_eligible = yes }
+   save_event_target_as = pf_mornye_forge_preview_site
+  }
+ }
+}
+
+pf_mornye_forge_preview_remove = {
+ every_owned_megastructure = {
+  limit = { pf_mornye_forge_preview_type = yes }
+  remove_megastructure = this
+ }
+}
+
+pf_mornye_forge_preview_show = {
+ if = {
+  limit = { exists = event_target:pf_mornye_forge_preview_site event_target:pf_mornye_forge_preview_site = { pf_mornye_forge_preview_eligible = yes } }
+  pf_mornye_forge_preview_remove = yes
+  event_target:pf_mornye_forge_preview_site = {
+   spawn_megastructure = {
+    type = pf_mornye_forge_preview_$STAGE$
+    owner = root
+    planet = star
+    orbit_distance = 0
+    orbit_angle = 0
+    graphical_culture = root
+   }
+  }
+ }
 }

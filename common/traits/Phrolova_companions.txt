@@ -39,14 +39,16 @@ leader_trait_pf_shorekeeper = {
   ICON = GFX_pf42_pf_shorekeeper
   script = trait/icon_pf_companion
  }
- councilor_modifier = {
-  all_technology_research_speed = 0.18
- }
  planet_modifier = {
-  planet_researchers_produces_mult = 0.18
+  planet_researchers_produces_mult = 0.25
  }
  sector_modifier = {
+  planet_researchers_produces_mult = 0.15
+  planet_researchers_upkeep_mult = -0.15
+ }
+ councilor_modifier = {
   planet_researchers_produces_mult = 0.12
+  planet_researchers_upkeep_mult = -0.15
  }
  ai_weight = 0
 }
@@ -149,8 +151,17 @@ leader_trait_pf_shorekeeper_2 = {
   ICON = GFX_pf42_pf_shorekeeper_2
   script = trait/icon_pf_companion
  }
+ planet_modifier = {
+  planet_jobs_consumer_goods_produces_mult = 0.25
+  planet_jobs_trade_produces_mult = 0.25
+ }
+ sector_modifier = {
+  planet_jobs_consumer_goods_produces_mult = 0.20
+  planet_jobs_trade_produces_mult = 0.20
+ }
  councilor_modifier = {
-  all_technology_research_speed = 0.08
+  planet_jobs_consumer_goods_produces_mult = 0.15
+  planet_jobs_trade_produces_mult = 0.15
  }
  ai_weight = 0
 }
@@ -174,10 +185,16 @@ leader_trait_pf_shorekeeper_3 = {
   script = trait/icon_pf_companion
  }
  planet_modifier = {
-  planet_jobs_unity_produces_mult = 0.08
+  planet_building_build_speed_mult = 0.25
+  planet_buildings_upkeep_mult = -0.20
  }
  sector_modifier = {
-  planet_jobs_unity_produces_mult = 0.05
+  planet_building_build_speed_mult = 0.15
+  planet_buildings_upkeep_mult = -0.10
+ }
+ councilor_modifier = {
+  planet_building_build_speed_mult = 0.10
+  planet_buildings_upkeep_mult = -0.10
  }
  ai_weight = 0
 }

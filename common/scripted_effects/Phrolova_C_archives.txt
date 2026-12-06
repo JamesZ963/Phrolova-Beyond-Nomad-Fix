@@ -1,0 +1,152 @@
+# Country scope. Runtime placement also serves saves created before these sites existed.
+pf_c_place_residual_archive = {
+    pf_find_targets = yes
+    if = {
+        limit = { exists = event_target:pf_aleph_system }
+        event_target:pf_aleph_system = {
+            if = {
+                limit = { any_system_planet = { has_planet_flag = $MARKER$@event_target:pf_owner } }
+                random_system_planet = {
+                    limit = { has_planet_flag = $MARKER$@event_target:pf_owner }
+                    save_event_target_as = $BODY$
+                }
+            }
+            else = {
+                spawn_planet = {
+                    class = pc_asteroid
+                    size = 5
+                    name = $NAME$
+                    orbit_distance = $DISTANCE$
+                    orbit_angle = $ANGLE$
+                    init_effect = {
+                        save_event_target_as = $BODY$
+                        set_planet_flag = $MARKER$@event_target:pf_owner
+                        set_planet_flag = pf_c_digsite@event_target:pf_owner
+                        prevent_anomaly = yes
+                        set_surveyed = { surveyed = yes surveyor = event_target:pf_owner }
+                    }
+                }
+            }
+        }
+        if = {
+            limit = {
+                exists = event_target:$BODY$
+                event_target:$BODY$ = { NOT = { exists = archaeological_site } }
+            }
+            event_target:$BODY$ = { create_archaeological_site = $SITE$ }
+        }
+    }
+}
+
+pf_c_archive_research_reward = {
+    add_monthly_resource_mult = { resource = physics_research value = $MONTHS$ min = $MIN$ max = $MAX$ }
+    add_monthly_resource_mult = { resource = society_research value = $MONTHS$ min = $MIN$ max = $MAX$ }
+    add_monthly_resource_mult = { resource = engineering_research value = $MONTHS$ min = $MIN$ max = $MAX$ }
+}
+
+pf_c_archive_ambition_reward = {
+    if = {
+        limit = { pf24_nemesis_resonance = yes }
+        add_resource = {
+            menace = $AMOUNT$
+            [[MULTIPLIER] mult = $MULTIPLIER$ ]
+        }
+    }
+    else_if = {
+        limit = { pf24_cosmogenesis_resonance = yes }
+        add_resource = {
+            advanced_logic = $AMOUNT$
+            [[MULTIPLIER] mult = $MULTIPLIER$ ]
+        }
+    }
+    else_if = {
+        limit = { pf24_behemoth_resonance = yes }
+        add_resource = {
+            feral_insight = $AMOUNT$
+            [[MULTIPLIER] mult = $MULTIPLIER$ ]
+        }
+    }
+    else_if = {
+        limit = { pf30_hyperthermia_resonance = yes }
+        add_resource = {
+            entropy_crystals = $AMOUNT$
+            [[MULTIPLIER] mult = $MULTIPLIER$ ]
+        }
+    }
+}
+
+pf_c_resume_residual_archives = {
+    pf_c_refresh_archive_journal = { CREATED = pf_c_site1_created RESOLVED = pf_c_site1_resolved JOURNAL = pf_c_site1_journal }
+    pf_c_refresh_archive_journal = { CREATED = pf_c_site2_created RESOLVED = pf_c_site2_resolved JOURNAL = pf_c_site2_journal }
+    if = {
+        limit = { pf_c_site1_ready = yes }
+        country_event = { id = pf_c.160 }
+    }
+    if = {
+        limit = { pf_c_site2_ready = yes }
+        country_event = { id = pf_c.170 }
+    }
+    if = {
+        limit = {
+            has_country_flag = pf_c_site1_archived
+            NOR = { has_country_flag = pf_c_site1_resolved has_country_flag = pf_c_site1_verdict_deferred }
+            NOT = { has_active_event = { pf_c.164 } }
+        }
+        country_event = { id = pf_c.164 }
+    }
+    if = {
+        limit = {
+            has_country_flag = pf_c_site2_archived
+            NOT = { has_country_flag = pf_c_site2_resolved }
+            NOR = { has_active_event = { pf_c.174 } has_active_event = { pf_c.176 } }
+        }
+        if = { limit = { has_country_flag = pf_c_site1_lab_destroyed } country_event = { id = pf_c.176 } }
+        else = { country_event = { id = pf_c.174 } }
+    }
+}
+
+# Country scope. These entries follow existing sites through the verdict, including loaded saves.
+pf_c_refresh_archive_journal = {
+    if = {
+        limit = {
+            has_country_flag = $CREATED$
+            NOR = { has_country_flag = $RESOLVED$ has_country_flag = $JOURNAL$ }
+        }
+        begin_event_chain = { event_chain = $JOURNAL$ target = this }
+        set_country_flag = $JOURNAL$
+    }
+    else_if = {
+        limit = { has_country_flag = $JOURNAL$ has_country_flag = $RESOLVED$ }
+        end_event_chain = $JOURNAL$
+        remove_country_flag = $JOURNAL$
+    }
+}
+
+pf_c_refresh_shipyard_journal = {
+    if = {
+        limit = {
+            has_technology = tech_pf_c_shipyard
+            NOT = { has_country_flag = pf_c_shipyard_built }
+            any_system_within_border = {
+                has_star_flag = pf_aleph@prev
+                starbase = { has_starbase_building = sb_pf_c_reckless_shipyard }
+            }
+        }
+        set_country_flag = pf_c_shipyard_built
+    }
+    if = {
+        limit = {
+            pf_c_active = yes
+            has_technology = tech_pf_c_shipyard
+            NOT = { has_country_flag = pf_c_shipyard_built }
+        }
+        if = {
+            limit = { NOT = { has_event_chain = pf_c_shipyard_journal } }
+            begin_event_chain = { event_chain = pf_c_shipyard_journal target = this }
+        }
+    }
+    else_if = {
+        limit = { has_event_chain = pf_c_shipyard_journal }
+        end_event_chain = pf_c_shipyard_journal
+    }
+}

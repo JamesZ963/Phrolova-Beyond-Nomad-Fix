@@ -181,8 +181,10 @@ d_pf_submerged_vault = {
      }
     }
    }
-   owner = {
-    pf_refresh_array_platforms = yes
+   hidden_effect = {
+    owner = {
+     pf_refresh_array_platforms = yes
+    }
    }
   }
  }

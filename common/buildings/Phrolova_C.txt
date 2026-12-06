@@ -1,0 +1,35 @@
+building_pf_c_fractsidus_lab = {
+    base_buildtime = 240
+    can_build = yes
+    category = research
+    building_sets = { government }
+    planet_limit = 1
+    potential = { owner = { has_country_flag = pf_c_site1_lab_adopted } }
+    allow = { is_controlled_by = owner }
+    prerequisites = { tech_pf_c_laboratory }
+    resources = {
+        category = planet_buildings
+        cost = { minerals = 1200 alloys = 400 }
+        upkeep = { energy = 15 sr_dark_matter = 2 }
+    }
+    planet_modifier = {
+        planet_stability_add = -5
+        logistic_growth_mult = -0.10
+        planet_pop_assembly_mult = -0.10
+        planet_amenities_mult = -0.15
+        planet_amenities_no_happiness_mult = -0.15
+        planet_pops_upkeep_mult = 0.10
+    }
+    triggered_planet_modifier = { potential = { owner = { is_gestalt = no } } job_pf_c_echo_tuner_add = 300 }
+    triggered_planet_modifier = {
+        potential = { owner = { is_gestalt = yes } }
+        job_pf_c_echo_drone_add = 300
+        planet_crime_no_happiness_add = 5
+    }
+    triggered_planet_modifier = {
+        potential = { owner = { has_country_flag = pf_c_site2_civic_adopted has_country_flag = pf_c_lab_tier_6 } }
+        planet_pf_c_echoes_produces_mult = 0.50
+        planet_building_build_speed_mult = 0.25
+    }
+    on_built = { owner = { pf_c_refresh_labs = yes } }
+}

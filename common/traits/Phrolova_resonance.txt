@@ -16,29 +16,35 @@ leader_trait_pf_shorekeeper_4 = {
   script = trait/icon_pf_companion
  }
  planet_modifier = {
-  planet_bureaucrats_unity_produces_mult = 0.20
+  planet_pf_blackflowers_produces_mult = 0.50
  }
  triggered_planet_modifier = {
-  potential = {
-   exists = owner
-  }
-  planet_bureaucrats_unity_produces_mult = 0.02
-  mult = value:pf_sk_extra_nodes_value
+  potential = { exists = owner is_councilor = no }
+  planet_pf_blackflowers_produces_mult = 0.04
+  mult = value:pf_sk_reverie_nodes_value
+ }
+ sector_modifier = {
+  planet_pf_blackflowers_produces_mult = 0.40
+ }
+ triggered_sector_modifier = {
+  potential = { exists = owner is_councilor = no }
+  planet_pf_blackflowers_produces_mult = 0.04
+  mult = value:pf_sk_reverie_nodes_value
  }
  councilor_modifier = {
-  planet_bureaucrats_unity_produces_mult = 0.10
+  planet_pf_blackflowers_produces_mult = 0.30
  }
  triggered_councilor_modifier = {
-  potential = {
-   exists = owner
-  }
-  planet_bureaucrats_unity_produces_mult = 0.01
-  mult = value:pf_sk_extra_nodes_value
+  potential = { exists = owner }
+  planet_pf_blackflowers_produces_mult = 0.04
+  mult = value:pf_sk_reverie_nodes_value
  }
+ custom_tooltip_with_modifiers = pf_shorekeeper_reverie_tooltip
  ai_weight = 0
 }
 
 leader_trait_pf_resonance_awakening = {
+    leader_potential_add = { pf_sk_ordinary_leader_identity = yes }
     cost = 0
     leader_trait_type = destiny
     leader_class = { commander scientist official }
@@ -66,7 +72,7 @@ leader_trait_pf_resonance_awakening = {
         planet_stability_add = 5
         pop_environment_tolerance = 0.30
     }
-    custom_tooltip_with_modifiers = PF_SK_AWAKENING_SURVEY
+    triggered_desc = { trigger = { leader_class = scientist } text = pf_shorekeeper_awakening_survey }
     ai_weight = 0
 }
 

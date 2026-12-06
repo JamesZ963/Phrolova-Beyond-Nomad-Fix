@@ -16,4 +16,20 @@ weapon_component_template = {
     projectile_gfx = "suizhe_sword_strike"
     resources = { category = ship_components cost = { alloys = 1000 } upkeep = { energy = 2 } }
     ai_weight = { weight = 0 }
+
+    # Weapon stats (construction costs and upkeep remain in resources).
+    damage = { min = 40000.0 max = 40000.0 }
+    windup = { min = 1.5 max = 1.5 }
+    power = -500.00
+    total_fire_time = 30.0
+    range = 12
+    accuracy = 1
+    tracking = 1
+    hull_damage = 3.0
+    armor_damage = 1
+    shield_damage = 1
+    armor_penetration = 1
+    shield_penetration = 1
+    size_damage_factor = 0
+    military_power_multiplier = 1.00
 }

@@ -1,0 +1,5 @@
+component_set = {
+    key = PF_DANIA_STAGE_SHAPE_SET
+    icon = GFX_ship_part_pf_dania_stage_shape
+    icon_frame = 1
+}

@@ -337,7 +337,7 @@ pf_begin_ame_contact = {
                     }
                 }
                 create_country = {
-                    name = NAME_PF_Aemeath_Signal
+                    name = pf_aemeath_signal_name
                     type = pf_aemeath_signal
                     contact_rule = does_first_contact_sites
                 }
@@ -379,8 +379,8 @@ pf_create_aemeath = {
    class = commander
    tier = leader_tier_legendary
    species = root
-   name = NAME_PF_aemeath
-   custom_description = PF_aemeath_bio
+   name = pf_aemeath_name
+   custom_description = pf_aemeath_bio
    immortal = yes
    hide_age = yes
    gender = female

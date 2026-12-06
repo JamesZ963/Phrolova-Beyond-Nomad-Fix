@@ -1,3 +1,32 @@
+pf075_open_prepare = {
+ if = {
+  limit = {
+   NOT = {
+    has_country_flag = pf075_prepare_wait
+   }
+   NOT = {
+    has_country_flag = pf075_prepare_finished
+   }
+   NOT = {
+    has_special_project = PF_AMX_PREPARE
+   }
+  }
+  pf075_find_wreck = yes
+  if = {
+   limit = {
+    exists = event_target:pf075_wreck
+   }
+   event_target:pf075_wreck = {
+    enable_special_project = {
+     name = PF_AMX_PREPARE
+     owner = event_target:pf_owner
+     location = this
+    }
+   }
+  }
+ }
+}
+
 # All public effects in this file are country scope unless explicitly noted.
 pf075_find_wreck = {
  pf_find_targets = yes
@@ -26,7 +55,7 @@ pf075_spawn_suizhe = {
    save_event_target_as = pf075_spawn_planet
   }
   create_fleet = {
-   name = NAME_PF075_SUIZHE_FLEET
+   name = pf_exostrider_fleet_name
    effect = {
     set_owner = root
     set_location = event_target:pf075_spawn_planet
@@ -37,13 +66,13 @@ pf075_spawn_suizhe = {
       }
      }
      create_ship = {
-      name = NAME_PF075_SUIZHE
+      name = pf_exostrider_ship_name
       design = NAME_PF075_SUIZHE_MELEE
      }
     }
     else = {
      create_ship = {
-      name = NAME_PF075_SUIZHE
+      name = pf_exostrider_ship_name
       design = NAME_PF075_SUIZHE_IMPERIAL
      }
     }
@@ -326,7 +355,7 @@ pf075_monthly = {
     has_country_flag = pf075_grand_invited
    }
    OR = {
-    has_country_flag = pf075_complete_denia
+    pf075_denia_counts_for_finale = yes
     has_country_flag = pf075_complete_morin
     has_country_flag = pf075_complete_shorekeeper
     has_country_flag = pf075_complete_aemeath
@@ -430,32 +459,7 @@ pf075_monthly = {
     id = Phrolova_event.11010
    }
   }
-  if = {
-   limit = {
-    NOT = {
-     has_country_flag = pf075_prepare_wait
-    }
-    NOT = {
-     has_country_flag = pf075_prepare_finished
-    }
-    NOT = {
-     has_special_project = PF_AMX_PREPARE
-    }
-   }
-   pf075_find_wreck = yes
-   if = {
-    limit = {
-     exists = event_target:pf075_wreck
-    }
-    event_target:pf075_wreck = {
-     enable_special_project = {
-      name = PF_AMX_PREPARE
-      owner = event_target:pf_owner
-      location = this
-     }
-    }
-   }
-  }
+  pf075_open_prepare = yes
   pf075_open_restart = yes
   pf075_suizhe_maintenance = yes
   if = {
@@ -511,25 +515,22 @@ pf075_monthly = {
    }
   }
   if = {
-   limit = {
-    has_crisis_level = crisis_defender_level_5
-    NOT = {
-     has_country_flag = pf075_defender_5_seen
-    }
+   limit = { pf_ame_ambition_crew = yes }
+   if = {
+    limit = { pf_ame_defender_intro_available = yes }
+    country_event = { id = Phrolova_event.11031 }
    }
-   country_event = {
-    id = Phrolova_event.11032
+   else_if = {
+    limit = { pf_ame_defender_final_available = yes }
+    country_event = { id = Phrolova_event.11032 }
    }
-  }
-  else_if = {
-   limit = {
-    has_crisis_level = crisis_defender_level_1
-    NOT = {
-     has_country_flag = pf075_defender_1_seen
-    }
+   else_if = {
+    limit = { pf_ame_will_intro_available = yes }
+    country_event = { id = Phrolova_event.11033 }
    }
-   country_event = {
-    id = Phrolova_event.11031
+   else_if = {
+    limit = { pf_ame_will_hall_available = yes }
+    country_event = { id = Phrolova_event.11034 }
    }
   }
   pf075_sync_aid_trait = yes
@@ -541,7 +542,7 @@ pf075_monthly = {
 }
 
 pf075_sync_finale_trait = { set_variable = { which = pf075_completed_count value = 0 }
-if = { limit = { has_country_flag = pf075_complete_denia } change_variable = { which = pf075_completed_count value = 1 } }
+if = { limit = { pf075_denia_counts_for_finale = yes } change_variable = { which = pf075_completed_count value = 1 } }
 if = { limit = { has_country_flag = pf075_complete_morin } change_variable = { which = pf075_completed_count value = 1 } }
 if = { limit = { has_country_flag = pf075_complete_shorekeeper } change_variable = { which = pf075_completed_count value = 1 } }
 if = { limit = { has_country_flag = pf075_complete_aemeath } change_variable = { which = pf075_completed_count value = 1 } }
@@ -559,7 +560,13 @@ pf075_sync_aid_trait = {
    if = {
     limit = {
      owner = {
-      has_crisis_level = crisis_defender_level_5
+      OR = {
+       has_crisis_level = crisis_defender_level_5
+       AND = {
+        pf_ame_force_of_will = yes
+        has_crisis_level = crisis_force_of_will_level_5
+       }
+      }
      }
     }
     if = {
@@ -587,7 +594,13 @@ pf075_sync_aid_trait = {
    else_if = {
     limit = {
      owner = {
-      has_crisis_level = crisis_defender_level_4
+      OR = {
+       has_crisis_level = crisis_defender_level_4
+       AND = {
+        pf_ame_force_of_will = yes
+        has_crisis_level = crisis_force_of_will_level_4
+       }
+      }
      }
     }
     if = {
@@ -615,7 +628,13 @@ pf075_sync_aid_trait = {
    else_if = {
     limit = {
      owner = {
-      has_crisis_level = crisis_defender_level_3
+      OR = {
+       has_crisis_level = crisis_defender_level_3
+       AND = {
+        pf_ame_force_of_will = yes
+        has_crisis_level = crisis_force_of_will_level_3
+       }
+      }
      }
     }
     if = {
@@ -643,7 +662,13 @@ pf075_sync_aid_trait = {
    else_if = {
     limit = {
      owner = {
-      has_crisis_level = crisis_defender_level_2
+      OR = {
+       has_crisis_level = crisis_defender_level_2
+       AND = {
+        pf_ame_force_of_will = yes
+        has_crisis_level = crisis_force_of_will_level_2
+       }
+      }
      }
     }
     if = {
@@ -671,7 +696,13 @@ pf075_sync_aid_trait = {
    else_if = {
     limit = {
      owner = {
-      has_crisis_level = crisis_defender_level_1
+      OR = {
+       has_crisis_level = crisis_defender_level_1
+       AND = {
+        pf_ame_force_of_will = yes
+        has_crisis_level = crisis_force_of_will_level_1
+       }
+      }
      }
     }
     if = {
@@ -725,11 +756,44 @@ pf075_sync_aid_trait = {
   }
  }
 }
-pf075_pay_integrity = { if = { limit = { has_crisis_level = crisis_defender_level_1 }
-if = { limit = { check_variable = { which = pf075_distinct_aid value >= 1 } NOT = { has_country_flag = pf075_integrity_paid_1 } } set_country_flag = pf075_integrity_paid_1 add_resource = { integrity = 500 } }
-if = { limit = { check_variable = { which = pf075_distinct_aid value >= 2 } NOT = { has_country_flag = pf075_integrity_paid_2 } } set_country_flag = pf075_integrity_paid_2 add_resource = { integrity = 500 } }
-if = { limit = { check_variable = { which = pf075_distinct_aid value >= 3 } NOT = { has_country_flag = pf075_integrity_paid_3 } } set_country_flag = pf075_integrity_paid_3 add_resource = { integrity = 500 } }
-} }
+pf075_pay_integrity = {
+    if = {
+        limit = { pf30_defender_ambition = yes }
+        if = {
+            limit = { check_variable = { which = pf075_distinct_aid value >= 1 } NOT = { has_country_flag = pf075_integrity_paid_1 } }
+            set_country_flag = pf075_integrity_paid_1
+            add_resource = { integrity = 500 }
+            create_message = {
+                type = MESSAGE_PF_AEMEATH_INTEGRITY
+                localization = pf_aemeath_integrity_notice
+                days = 30
+                target = this
+            }
+        }
+        if = {
+            limit = { check_variable = { which = pf075_distinct_aid value >= 2 } NOT = { has_country_flag = pf075_integrity_paid_2 } }
+            set_country_flag = pf075_integrity_paid_2
+            add_resource = { integrity = 500 }
+            create_message = {
+                type = MESSAGE_PF_AEMEATH_INTEGRITY
+                localization = pf_aemeath_integrity_notice
+                days = 30
+                target = this
+            }
+        }
+        if = {
+            limit = { check_variable = { which = pf075_distinct_aid value >= 3 } NOT = { has_country_flag = pf075_integrity_paid_3 } }
+            set_country_flag = pf075_integrity_paid_3
+            add_resource = { integrity = 500 }
+            create_message = {
+                type = MESSAGE_PF_AEMEATH_INTEGRITY
+                localization = pf_aemeath_integrity_notice
+                days = 30
+                target = this
+            }
+        }
+    }
+}
 
 pf075_resume_home = {
  if = { limit = { has_country_flag = pf075_home_running }

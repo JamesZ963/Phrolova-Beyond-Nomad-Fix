@@ -1,0 +1,37 @@
+tech_pf_c_shipyard = {
+    area = engineering
+    category = { voidcraft }
+    tier = 4
+    cost = 16000
+    weight = 0
+    potential = { has_country_flag = pf_c_signed }
+}
+
+tech_pf_c_laboratory = {
+    area = engineering
+    category = { industry }
+    tier = 4
+    cost = 16000
+    icon = tech_mine_dark_matter
+    weight = 0
+    potential = { has_country_flag = pf_c_signed }
+}
+
+tech_pf_c_forced_jump = {
+    area = physics
+    category = { particles }
+    tier = 4
+    cost = 16000
+    weight = 0
+    potential = { has_country_flag = pf_c_signed }
+}
+
+tech_pf_c_lament_civic = {
+    area = society
+    category = { military_theory }
+    tier = 4
+    cost = 16000
+    icon = tech_galactic_administration
+    weight = 0
+    potential = { has_country_flag = pf_c_signed }
+}

@@ -1,0 +1,101 @@
+trait_pf_dania_unspoken_lie_1 = {
+    cost = 0
+    leader_trait_type = destiny
+    randomized = no
+    initial = no
+    notify_on_gained = no
+    leader_class = { commander }
+    inline_script = { script = trait/icon_pf_companion CLASS = commander RARITY = paragon COUNCIL = no TIER = none ICON = GFX_pf_dania_unspoken_lie }
+    modifier = { leaders_upkeep_mult = 0.50 }
+    fleet_modifier = {
+        ship_weapon_damage = 0.20
+        ship_shield_hardening_add = -0.15
+        ship_armor_hardening_add = -0.15
+        ship_disengage_chance_mult = -0.25
+        ship_orbital_bombardment_mult = 0.35
+    }
+    army_modifier = { army_damage_mult = 0.40 army_collateral_damage_mult = 0.75 }
+    planet_modifier = { planet_stability_add = -5 }
+    ai_weight = 0
+}
+
+trait_pf_dania_unspoken_lie_injured = {
+    cost = 0
+    leader_trait_type = destiny
+    randomized = no
+    initial = no
+    notify_on_gained = no
+    leader_class = { commander }
+    inline_script = { script = trait/icon_pf_companion CLASS = commander RARITY = paragon COUNCIL = no TIER = none ICON = GFX_pf_dania_unspoken_lie }
+    modifier = { species_leader_exp_gain = -0.25 }
+    fleet_modifier = { ship_weapon_damage = -0.15 }
+    army_modifier = { army_damage_mult = -0.15 }
+    ai_weight = 0
+}
+
+trait_pf_dania_unspoken_lie_2 = {
+    custom_tooltip = pf_denia_duty_2
+    cost = 0
+    leader_trait_type = destiny
+    randomized = no
+    initial = no
+    notify_on_gained = no
+    leader_class = { commander }
+    inline_script = { script = trait/icon_pf_companion CLASS = commander RARITY = paragon COUNCIL = no TIER = none ICON = GFX_pf_dania_unspoken_lie }
+    fleet_modifier = {
+        ship_shield_hardening_add = 0.15
+        ship_armor_hardening_add = 0.15
+        ship_disengage_opportunities_add = 1
+        ship_disengage_chance_mult = 0.25
+        fleet_mia_time_mult = -0.30
+        ship_experience_gain_mult = 0.50
+    }
+    army_modifier = { army_health = 0.40 army_collateral_damage_mult = -0.50 }
+    planet_modifier = {
+        planet_orbital_bombardment_damage = -0.10
+        army_defense_health_mult = 0.50
+        army_defense_damage_mult = 0.50
+    }
+    ai_weight = 0
+}
+
+trait_pf_dania_unspoken_lie_3 = {
+    custom_tooltip = pf_denia_duty_3
+    cost = 0
+    leader_trait_type = destiny
+    randomized = no
+    initial = no
+    notify_on_gained = no
+    leader_class = { commander }
+    inline_script = { script = trait/icon_pf_companion CLASS = commander RARITY = paragon COUNCIL = no TIER = none ICON = GFX_pf_dania_unspoken_lie }
+    councilor_modifier = {
+        ships_upkeep_mult = -0.15
+        country_naval_cap_mult = 0.15
+        shipclass_starbase_hull_mult = 0.50
+        shipclass_starbase_armor_mult = 0.50
+        shipsize_military_station_small_hull_mult = 0.50
+        shipsize_military_station_small_armor_mult = 0.50
+        shipsize_starbase_outpost_build_speed_mult = 0.50
+        starbase_upgrade_speed_mult = 0.50
+        shipsize_military_station_small_build_speed_mult = 0.50
+        starbase_outpost_cost_mult = -0.30
+        starbase_upgrade_cost_mult = -0.30
+        ship_military_station_small_cost_mult = -0.30
+    }
+    ai_weight = 0
+}
+
+trait_pf_dania_questioning = {
+    leader_trait_type = negative
+    initial = no
+    randomized = no
+    notify_on_gained = no
+    leader_class = { commander }
+    inline_script = { script = trait/icon_negative_no_tiers ICON = GFX_leader_trait_maimed COUNCIL = no }
+    self_modifier = { species_leader_exp_gain = -1.00 }
+    army_modifier = {
+        army_damage_mult = -2.00
+        army_morale_damage_mult = -2.00
+        army_morale = -1.00
+    }
+}

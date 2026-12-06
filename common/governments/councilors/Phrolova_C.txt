@@ -1,0 +1,16 @@
+councilor_pf_c_apostle = {
+    leader_class = { commander }
+    possible = { pf_c_active = yes has_country_flag = pf_c_met }
+    is_leader_possible = { has_leader_flag = pf_c_denia }
+    icon = GFX_pf_c_apostle_council
+    custom_unlock_title = pf_denia_breakdown_apostle_council_unlock
+    conditional_tooltip = pf_denia_breakdown_apostle_council_leader
+    modifier = {
+        empire_size_systems_mult = -0.03
+        empire_size_colonies_mult = -0.03
+        country_claim_influence_cost_mult = -0.025
+        country_starbase_influence_cost_mult = -0.025
+        country_physics_tech_research_speed = 0.01
+    }
+    ai_hiring_weight = { base = 0 }
+}

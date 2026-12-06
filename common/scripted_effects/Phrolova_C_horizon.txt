@@ -1,0 +1,152 @@
+pf_c_horizon_credit = {
+    if = {
+        limit = { has_country_flag = pf_c_horizon_open check_variable = { which = pf_c_horizon_points value < 200 } }
+        change_variable = { which = pf_c_horizon_points value = $POINTS$ }
+        if = {
+            limit = { check_variable = { which = pf_c_horizon_points value >= 200 } }
+            set_variable = { which = pf_c_horizon_points value = 200 }
+            if = {
+                limit = { NOT = { has_country_flag = pf_c_horizon_first_balanced } }
+                set_country_flag = pf_c_horizon_first_balanced
+                country_event = { id = pf_c.410 }
+            }
+        }
+        set_variable = { which = pf_c_horizon_remaining value = 200 }
+        subtract_variable = { which = pf_c_horizon_remaining value = pf_c_horizon_points }
+        every_situation = { limit = { is_situation_type = pf_c_horizon } set_situation_progress = owner.pf_c_horizon_points }
+    }
+}
+
+pf_c_read_crisis_level = {
+    if = { limit = { OR = { has_crisis_level = crisis_level_5 has_crisis_level = crisis_cosmogenesis_level_5 has_crisis_level = crisis_behemoth_level_5 has_crisis_level = crisis_hyperthermia_level_5 } } set_variable = { which = pf_c_observed_crisis_level value = 5 } }
+    else_if = { limit = { OR = { has_crisis_level = crisis_level_4 has_crisis_level = crisis_cosmogenesis_level_4 has_crisis_level = crisis_behemoth_level_4 has_crisis_level = crisis_hyperthermia_level_4 } } set_variable = { which = pf_c_observed_crisis_level value = 4 } }
+    else_if = { limit = { OR = { has_crisis_level = crisis_level_3 has_crisis_level = crisis_cosmogenesis_level_3 has_crisis_level = crisis_behemoth_level_3 has_crisis_level = crisis_hyperthermia_level_3 } } set_variable = { which = pf_c_observed_crisis_level value = 3 } }
+    else_if = { limit = { OR = { has_crisis_level = crisis_level_2 has_crisis_level = crisis_cosmogenesis_level_2 has_crisis_level = crisis_behemoth_level_2 has_crisis_level = crisis_hyperthermia_level_2 } } set_variable = { which = pf_c_observed_crisis_level value = 2 } }
+    else_if = { limit = { OR = { has_crisis_level = crisis_level_1 has_crisis_level = crisis_cosmogenesis_level_1 has_crisis_level = crisis_behemoth_level_1 has_crisis_level = crisis_hyperthermia_level_1 } } set_variable = { which = pf_c_observed_crisis_level value = 1 } }
+    else = { set_variable = { which = pf_c_observed_crisis_level value = 0 } }
+}
+
+pf_c_start_horizon = {
+    set_country_flag = pf_c_horizon_open
+    set_variable = { which = pf_c_horizon_points value = 0 }
+    set_variable = { which = pf_c_local_lament_credits value = 0 }
+    set_variable = { which = pf_c_horizon_remaining value = 200 }
+    pf_c_read_crisis_level = yes
+    set_variable = { which = pf_c_horizon_last_crisis value = pf_c_observed_crisis_level }
+    start_situation = { type = pf_c_horizon target = this }
+}
+
+pf_c_update_horizon = {
+    if = {
+        limit = {
+            has_country_flag = pf_c_shadow_launched
+            NOR = { has_country_flag = pf_c_horizon_open has_country_flag = pf_c_ending_seen }
+        }
+        pf_c_start_horizon = yes
+        if = {
+            limit = { NOT = { has_country_flag = pf_c_shadow_briefing_pending } }
+            country_event = { id = pf_c.400 }
+        }
+    }
+    if = {
+        limit = { has_country_flag = pf_c_horizon_open }
+        pf_c_read_crisis_level = yes
+        while = {
+            limit = { check_variable = { which = pf_c_observed_crisis_level value > pf_c_horizon_last_crisis } }
+            change_variable = { which = pf_c_horizon_last_crisis value = 1 }
+            pf_c_horizon_credit = { POINTS = 100 }
+        }
+    }
+}
+
+# Planet scope. Remove the specified amount deterministically across pop groups.
+pf_c_pay_populations = {
+    set_variable = { which = pf_c_pop_debit value = $AMOUNT$ }
+    every_owned_pop_group = {
+        limit = { prev = { check_variable = { which = pf_c_pop_debit value > 0 } } }
+        prev = {
+            set_variable = { which = pf_c_pop_chunk value = prev.trigger:pop_group_size }
+            if = {
+                limit = { check_variable = { which = pf_c_pop_chunk value > pf_c_pop_debit } }
+                set_variable = { which = pf_c_pop_chunk value = pf_c_pop_debit }
+            }
+            subtract_variable = { which = pf_c_pop_debit value = pf_c_pop_chunk }
+        }
+        kill_pop_group = { pop_group = this amount = prev.pf_c_pop_chunk }
+    }
+    clear_variable = pf_c_pop_chunk
+    clear_variable = pf_c_pop_debit
+}
+
+# Country scope. Snapshot candidates before mutating colony ownership.
+pf_c_horizon_default = {
+    set_country_flag = pf_c_defaulted
+    pf_c_refresh_shadow_project_journal = yes
+    pf_c_refresh_shipyard_journal = yes
+    if = {
+        limit = { has_event_chain = pf_c_anchor_journal }
+        end_event_chain = pf_c_anchor_journal
+    }
+    every_situation = { limit = { is_situation_type = pf_c_anchor_operations } destroy_situation = this }
+    remove_country_flag = pf_c_horizon_open
+    remove_country_flag = pf_c_ending_ready
+    remove_country_flag = pf_c_ending_wait
+    pf_c_remove_anchor_echo = yes
+    if = {
+        limit = { OR = { has_modifier = pf_c_jump_ability has_modifier = pf_c_jump_ability_steady } }
+        remove_modifier = pf_c_jump_ability
+        remove_modifier = pf_c_jump_ability_steady
+        remove_country_flag = disable_jump_drive_cooldown_malus
+    }
+    remove_modifier = pf_void_active
+    remove_modifier = pf_c_remnant_surge
+    if = { limit = { has_relic = r_phrolova_void_god_remnant } remove_relic = r_phrolova_void_god_remnant }
+    every_owned_leader = { limit = { has_leader_flag = pf_c_denia } kill_leader = { show_notification = no } }
+    every_owned_fleet = { limit = { has_fleet_flag = pf_c_shadow_fleet } delete_fleet = this }
+    set_variable = { which = pf_c_default_left value = 0 }
+    every_owned_planet = {
+        limit = { pf_c_backlash_colony = yes }
+        owner = { change_variable = { which = pf_c_default_left value = 0.60 } }
+    }
+    while = {
+        limit = {
+            check_variable = { which = pf_c_default_left value > 0 }
+            any_owned_planet = { pf_c_backlash_colony = yes NOT = { has_planet_flag = pf_c_backlash_target } }
+        }
+        random_owned_planet = {
+            limit = { pf_c_backlash_colony = yes NOT = { has_planet_flag = pf_c_backlash_target } }
+            set_planet_flag = pf_c_backlash_target
+        }
+        subtract_variable = { which = pf_c_default_left value = 1 }
+    }
+    every_owned_planet = {
+        limit = { has_planet_flag = pf_c_backlash_target }
+        remove_planet_flag = pf_c_backlash_target
+        remove_planet_flag = pf_c_ritual_pending
+        remove_planet_flag = pf_c_ritual_own_colony
+        remove_modifier = pf_c_void_contract
+        pf_c_erase_colony = yes
+    }
+    clear_variable = pf_c_default_left
+    add_modifier = { modifier = pf_c_horizon_collapse days = 18000 }
+    if = {
+        limit = { exists = capital_scope.solar_system.star }
+        create_country = { name = pf_denia_breakdown_name_backlash type = pf_malevolent }
+        last_created_country = { save_event_target_as = pf_c_backlash_country }
+        capital_scope.solar_system.star = {
+            create_fleet = {
+                name = pf_denia_breakdown_name_backlash
+                settings = { spawn_debris = no is_boss = yes }
+                effect = {
+                    set_owner = event_target:pf_c_backlash_country
+                    set_fleet_flag = pf_c_backlash_fleet
+                    create_ship = { name = pf_denia_breakdown_name_backlash design = "NAME_PF_Malevolent_Design" }
+                    add_modifier = { modifier = pf_descent_projection_power multiplier = 3.0 }
+                    set_location = { target = prev distance = 125 angle = random }
+                    set_fleet_stance = aggressive
+                }
+            }
+        }
+    }
+    country_event = { id = pf_c.440 }
+}

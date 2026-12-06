@@ -1,0 +1,37 @@
+building_pf_dania_application = {
+    base_buildtime = 360
+    can_build = yes
+    icon = building_pf_dania_application
+    category = government
+    building_sets = { government }
+    planet_limit = 1
+    empire_limit = { base = 1 }
+    potential = { owner = { has_country_flag = pf_dania_healed } }
+    allow = { is_controlled_by = owner }
+    resources = {
+        category = planet_buildings
+        cost = { minerals = 1000 alloys = 400 sr_dark_matter = 50 }
+        upkeep = { energy = 15 sr_dark_matter = 2 }
+    }
+    triggered_country_modifier = {
+        potential = { is_controlled_by = owner owner = { has_country_flag = pf_dania_healed } }
+        ship_starting_experience_add = 250
+        ship_experience_gain_mult = 0.40
+        country_naval_cap_mult = 0.10
+        commander_initial_skill = 2
+        negative_traits_country = -1
+    }
+    triggered_planet_modifier = {
+        potential = { is_controlled_by = owner owner = { has_country_flag = pf_dania_healed } }
+        army_starting_experience_add = 100
+    }
+    triggered_planet_modifier = {
+        potential = { is_controlled_by = owner owner = { has_country_flag = pf_dania_healed is_gestalt = no } }
+        job_soldier_add = 400
+    }
+    triggered_planet_modifier = {
+        potential = { is_controlled_by = owner owner = { has_country_flag = pf_dania_healed is_gestalt = yes } }
+        job_warrior_drone_add = 400
+    }
+    ai_weight = { weight = 0 }
+}

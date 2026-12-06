@@ -1,0 +1,81 @@
+# Country scope.
+pf_ame_ambition_crew = {
+    is_ai = no
+    pf_aemeath_heart_route_allowed = yes
+    has_country_flag = pf_aemeath_recruited
+    has_country_flag = pf075_suizhe_launched
+    any_owned_leader = { has_leader_flag = pf_aemeath }
+}
+
+pf_ame_force_of_will = {
+    has_force_of_will_dlc = yes
+    has_ascension_perk = ap_force_of_will
+    OR = {
+        has_crisis_level = crisis_force_of_will_level_1
+        has_crisis_level = crisis_force_of_will_level_2
+        has_crisis_level = crisis_force_of_will_level_3
+        has_crisis_level = crisis_force_of_will_level_4
+        has_crisis_level = crisis_force_of_will_level_5
+    }
+}
+
+pf_ame_defender_agenda_ready = {
+    pf_ame_ambition_crew = yes
+    pf30_defender_ambition = yes
+    has_country_flag = pf075_defender_1_seen
+    NOT = { has_country_flag = pf_ame_defender_intro_open }
+}
+
+pf_ame_will_agenda_ready = {
+    pf_ame_ambition_crew = yes
+    pf_ame_force_of_will = yes
+    has_technology = tech_cultural_envoys
+    has_country_flag = pf_ame_will_intro_done
+}
+
+pf_ame_has_galactic_hall = {
+    OR = {
+        has_country_flag = has_arkship_galactic_hall_module
+        count_owned_megastructure = {
+            limit = { is_megastructure_galactic_halls = yes }
+            count >= 1
+        }
+    }
+}
+
+pf_ame_defender_intro_available = {
+    pf_ame_ambition_crew = yes
+    pf30_defender_ambition = yes
+    NOT = { has_country_flag = pf075_defender_1_seen }
+}
+
+pf_ame_defender_final_available = {
+    pf_ame_defender_agenda_ready = yes
+    has_crisis_level = crisis_defender_level_5
+    NOR = {
+        has_country_flag = pf_ame_defender_final_wait
+        has_country_flag = pf075_defender_5_seen
+    }
+}
+
+pf_ame_will_intro_available = {
+    pf_ame_ambition_crew = yes
+    pf_ame_force_of_will = yes
+    OR = {
+        has_crisis_level = crisis_force_of_will_level_2
+        has_crisis_level = crisis_force_of_will_level_3
+        has_crisis_level = crisis_force_of_will_level_4
+        has_crisis_level = crisis_force_of_will_level_5
+    }
+    has_technology = tech_cultural_envoys
+    NOT = { has_country_flag = pf_ame_will_intro_seen }
+}
+
+pf_ame_will_hall_available = {
+    pf_ame_will_agenda_ready = yes
+    NOR = {
+        has_country_flag = pf_ame_will_hall_wait
+        has_country_flag = pf_ame_will_hall_seen
+    }
+    pf_ame_has_galactic_hall = yes
+}

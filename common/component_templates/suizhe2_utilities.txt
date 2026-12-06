@@ -8,7 +8,7 @@ utility_component_template = {
     component_set = "SUZHE2_AURA_SET"
     potential = { is_ship_size = pf075_suizhe_melee }
     hostile_aura = {
-        name = "suizhe_suppression"
+        name = "pf_exostrider_suppression"
         system_wide = yes
         apply_on = ships
         stack_info = { id = suizhe_suppression priority = 100 }

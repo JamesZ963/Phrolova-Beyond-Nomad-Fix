@@ -1,0 +1,8 @@
+on_monthly_pulse_country = { events = { pf_descent.20 pf_c.90 pf_c.272 } }
+on_ascension_perk_picked = { events = { pf_c.90 } }
+on_fleet_destroyed_victim = { events = { pf_descent.90 pf_c.201 pf_c.271 } }
+on_single_player_save_game_load = { events = { pf_descent.21 pf_c.92 } }
+
+on_planet_bombarded = { events = { pf_c.300 } }
+
+on_ship_built = { events = { pf_c.270 } }

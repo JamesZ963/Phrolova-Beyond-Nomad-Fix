@@ -1,0 +1,44 @@
+# Root of the event-chain description is the country that opened it.
+defined_text = {
+    name = GetPfAnchorJournalStatus
+    random = no
+    text = {
+        trigger = { NOT = { has_technology = tech_pf_c_reverse_anchor } }
+        localization_key = pf_denia_breakdown_anchor_journal_research
+    }
+    text = {
+        trigger = { pf_c_anchor_controls_site = no }
+        localization_key = pf_denia_breakdown_anchor_journal_site
+    }
+    text = {
+        trigger = { pf_c_anchor_steady = yes }
+        localization_key = pf_denia_breakdown_anchor_journal_steady
+    }
+    text = {
+        trigger = { pf_c_anchor_three_owned = yes }
+        localization_key = pf_denia_breakdown_anchor_journal_wait_zero
+    }
+    text = {
+        trigger = { pf_c_anchor_two_owned = yes }
+        localization_key = pf_denia_breakdown_anchor_journal_wait_three
+    }
+    text = {
+        trigger = { pf_c_anchor_owned = yes }
+        localization_key = pf_denia_breakdown_anchor_journal_wait_two
+    }
+    default = pf_denia_breakdown_anchor_journal_foundation
+}
+
+defined_text = {
+    name = GetPfAnchorRecallNotice
+    random = no
+    text = {
+        trigger = {
+            pf_c_anchor_owned = yes
+            has_country_flag = pf_c_shadow_lost
+            NOT = { has_resource = { type = sr_dark_matter amount >= 1000 } }
+        }
+        localization_key = pf_denia_breakdown_anchor_recall_waiting_material
+    }
+    default = pf_denia_breakdown_anchor_recall_no_notice
+}

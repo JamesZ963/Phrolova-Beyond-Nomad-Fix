@@ -1,0 +1,20 @@
+ambient_object = {
+    name = "pf_c_anchor_ring_visual_1"
+    entity = "pf_c_anchor_ring_1_entity"
+    selectable = no
+    show_name = no
+}
+
+ambient_object = {
+    name = "pf_c_anchor_ring_visual_2"
+    entity = "pf_c_anchor_ring_2_entity"
+    selectable = no
+    show_name = no
+}
+
+ambient_object = {
+    name = "pf_c_anchor_ring_visual_3"
+    entity = "pf_c_anchor_ring_3_entity"
+    selectable = no
+    show_name = no
+}

@@ -76,3 +76,21 @@ pf_solaris_b_defense_active = {
  OR = { has_country_flag = pf_b19_preparing has_country_flag = pf_b19_engaged }
  NOT = { has_country_flag = pf_b19_won }
 }
+
+# These types are separate from the actual B-route structures.
+pf_mornye_forge_preview_type = {
+ OR = { is_megastructure_type = pf_mornye_forge_preview_1 is_megastructure_type = pf_mornye_forge_preview_2 is_megastructure_type = pf_mornye_forge_preview_3 }
+}
+
+# Solar-system scope; skip systems with another model already on their star.
+pf_mornye_forge_preview_eligible = {
+ is_owned_by = root
+ exists = star
+ NOT = {
+  any_system_megastructure = {
+   exists = planet
+   planet = { is_star = yes }
+   NOT = { pf_mornye_forge_preview_type = yes }
+  }
+ }
+}

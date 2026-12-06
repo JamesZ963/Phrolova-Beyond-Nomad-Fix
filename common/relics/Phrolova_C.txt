@@ -1,0 +1,74 @@
+r_pf_false_dwarf_star = {
+    activation_duration = 3600
+    portrait = GFX_relic_r_pf_false_dwarf_star
+    score = 0
+    triggered_country_modifier = {
+        potential = { always = yes }
+        ship_weapon_range_mult = 0.20
+        ship_jumpdrive_cooldown_mult = -0.50
+        country_war_exhaustion_mult = -0.50
+    }
+    triggered_country_modifier = {
+        potential = { always = yes }
+        custom_tooltip = pf_denia_breakdown_dwarf_enemy_disengage
+    }
+    resources = {
+        category = relics
+        cost = { sr_dark_matter = 3000 }
+    }
+    possible = { inline_script = { script = relics/activation_checks RELIC = r_pf_false_dwarf_star } }
+    active_effect = {
+        add_modifier = { modifier = pf_c_dwarf_horizon_collapse days = 3600 }
+        custom_tooltip = relic_triumph_cooldown
+        hidden_effect = { add_modifier = { modifier = relic_activation_cooldown days = 3600 } }
+    }
+    ai_weight = { weight = 0 }
+}
+
+r_pf_denia_birthday_cake = {
+    portrait = GFX_relic_r_pf_denia_birthday_cake
+    score = 0
+    can_be_stolen = no
+    possible = { custom_tooltip = { fail_text = none always = no } }
+    ai_weight = { weight = 0 }
+}
+
+r_pf_denia_birthday_cake_1 = {
+    portrait = GFX_relic_r_pf_denia_birthday_cake
+    score = 0
+    can_be_stolen = no
+    possible = { custom_tooltip = { fail_text = none always = no } }
+    ai_weight = { weight = 0 }
+}
+
+r_pf_denia_birthday_cake_2 = {
+    portrait = GFX_relic_r_pf_denia_birthday_cake
+    score = 0
+    can_be_stolen = no
+    possible = { custom_tooltip = { fail_text = none always = no } }
+    ai_weight = { weight = 0 }
+}
+
+r_pf_denia_birthday_cake_3 = {
+    portrait = GFX_relic_r_pf_denia_birthday_cake
+    score = 0
+    can_be_stolen = no
+    possible = { custom_tooltip = { fail_text = none always = no } }
+    ai_weight = { weight = 0 }
+}
+
+r_pf_denia_birthday_cake_4 = {
+    portrait = GFX_relic_r_pf_denia_birthday_cake
+    score = 0
+    can_be_stolen = no
+    possible = { custom_tooltip = { fail_text = none always = no } }
+    ai_weight = { weight = 0 }
+}
+
+r_pf_denia_birthday_cake_5 = {
+    portrait = GFX_relic_r_pf_denia_birthday_cake
+    score = 0
+    can_be_stolen = no
+    possible = { custom_tooltip = { fail_text = none always = no } }
+    ai_weight = { weight = 0 }
+}

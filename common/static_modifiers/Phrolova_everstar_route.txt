@@ -1,5 +1,5 @@
 pf44_everstar_route_1 = {
- icon = gfx/interface/icons/planet_modifiers/pf44_everstar.dds
+ icon = "gfx/interface/icons/modifiers/pf_mod_everstar.dds"
  damage_vs_country_type_swarm_mult = 0.25
  damage_vs_country_type_extradimensional_mult = 0.25
  damage_vs_country_type_extradimensional_2_mult = 0.25
@@ -14,7 +14,7 @@ pf44_everstar_route_1 = {
 }
 
 pf44_everstar_route_2 = {
- icon = gfx/interface/icons/planet_modifiers/pf44_everstar.dds
+ icon = "gfx/interface/icons/modifiers/pf_mod_everstar.dds"
  damage_vs_country_type_swarm_mult = 0.50
  damage_vs_country_type_extradimensional_mult = 0.50
  damage_vs_country_type_extradimensional_2_mult = 0.50
@@ -29,7 +29,7 @@ pf44_everstar_route_2 = {
 }
 
 pf44_everstar_route_3 = {
- icon = gfx/interface/icons/planet_modifiers/pf44_everstar.dds
+ icon = "gfx/interface/icons/modifiers/pf_mod_everstar.dds"
  damage_vs_country_type_swarm_mult = 0.75
  damage_vs_country_type_extradimensional_mult = 0.75
  damage_vs_country_type_extradimensional_2_mult = 0.75

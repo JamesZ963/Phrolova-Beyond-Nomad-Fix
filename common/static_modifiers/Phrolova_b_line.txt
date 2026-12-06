@@ -13,6 +13,7 @@ pf_b_forge_facility_3 = {
 
 # 宙算仪轨主动效果：能源、工程研究与救援防护主题，临时数值。
 pf_math_instrument_active = {
+    icon = "gfx/interface/icons/modifiers/pf_mod_math_instrument.dds"
  country_energy_produces_mult = 0.25
  planet_researchers_produces_mult = 0.20
  country_megastructure_build_cap_add = 2
@@ -31,4 +32,7 @@ pf_b_forge_facility_1 = {
  planet_researchers_produces_mult = 0.05
 }
 
-pf_b19_core_defense = { ship_fire_rate_mult = 0.20 ship_shield_mult = 0.30 ship_armor_mult = 0.30 }
+pf_b19_core_defense = {
+    icon = "gfx/interface/icons/modifiers/pf_mod_core_defense.dds"
+    ship_fire_rate_mult = 0.20 ship_shield_mult = 0.30 ship_armor_mult = 0.30
+}
