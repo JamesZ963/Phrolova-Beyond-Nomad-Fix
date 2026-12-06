@@ -1,0 +1,95 @@
+pf_c_anchor_1 = {
+    entity = "pf_c_anchor_selectable_1_entity"
+    construction_entity = "pf_c_anchor_selectable_1_entity"
+    portrait = "GFX_pf_c_anchor_panel"
+    rotate_to_center = yes
+    place_entity_on_planet_plane = no
+    show_in_outliner = yes
+    build_time = 1
+    potential = { always = no }
+    possible = { always = no }
+    construction_blocks_and_blocked_by = none
+    resources = {
+        category = megastructures
+        produces = {
+            trigger = { owner = { pf_c_active = yes } }
+            sr_dark_matter = 200
+            sr_zro = 100
+        }
+    }
+    on_dismantle_complete = { pf_c_clear_anchor_ring = { GROUP = live } }
+}
+
+pf_c_anchor_2 = {
+    entity = "pf_c_anchor_selectable_2_entity"
+    construction_entity = "pf_c_anchor_selectable_2_entity"
+    portrait = "GFX_pf_c_anchor_panel"
+    rotate_to_center = yes
+    place_entity_on_planet_plane = no
+    show_in_outliner = yes
+    build_time = 1
+    potential = { always = no }
+    possible = { always = no }
+    construction_blocks_and_blocked_by = none
+    resources = {
+        category = megastructures
+        produces = {
+            trigger = { owner = { pf_c_active = yes } }
+            sr_dark_matter = 200
+            sr_zro = 100
+        }
+    }
+    on_dismantle_complete = { pf_c_clear_anchor_ring = { GROUP = live } }
+}
+
+pf_c_anchor_3 = {
+    entity = "pf_c_anchor_selectable_3_entity"
+    construction_entity = "pf_c_anchor_selectable_3_entity"
+    portrait = "GFX_pf_c_anchor_panel"
+    rotate_to_center = yes
+    place_entity_on_planet_plane = no
+    show_in_outliner = yes
+    build_time = 1
+    potential = { always = no }
+    possible = { always = no }
+    construction_blocks_and_blocked_by = none
+    resources = {
+        category = megastructures
+        produces = {
+            trigger = { owner = { pf_c_active = yes } }
+            sr_dark_matter = 200
+            sr_zro = 100
+        }
+    }
+    on_dismantle_complete = { pf_c_clear_anchor_ring = { GROUP = live } }
+}
+
+pf_c_anchor_final = {
+    entity = "pf_c_anchor_selectable_3_entity"
+    construction_entity = "pf_c_anchor_selectable_3_entity"
+    portrait = "GFX_pf_c_anchor_panel"
+    rotate_to_center = yes
+    place_entity_on_planet_plane = no
+    show_in_outliner = yes
+    build_time = 1
+    potential = { always = no }
+    possible = { always = no }
+    construction_blocks_and_blocked_by = none
+    country_modifier = {
+        ship_repair_hull_mult = 0.05
+        ship_repair_armor_mult = 0.05
+        shipclass_starbase_hull_mult = 1.00
+        shipclass_military_station_hull_mult = 1.00
+        shipclass_starbase_damage_mult = 0.50
+        shipclass_military_station_damage_mult = 0.50
+    }
+    resources = {
+        category = megastructures
+        produces = {
+            trigger = { owner = { pf_c_active = yes } }
+            sr_dark_matter = 300
+            sr_zro = 150
+        }
+    }
+    on_dismantle_complete = { pf_c_clear_anchor_ring = { GROUP = live } }
+}

@@ -8,10 +8,7 @@ pf_resonator_look_hum = {
   portraits = {
    wuwa_species_all
   }
-  randomizable = {
-   has_global_flag = game_started
-   has_global_flag = pf_resonator_portraits_unlocked
-  }
+  randomizable = no
  }
  non_randomized_portraits = {
   wuwa_species_all
@@ -27,10 +24,7 @@ pf_resonator_look_robot = {
   portraits = {
    pf_resonator_group_robot
   }
-  randomizable = {
-   has_global_flag = game_started
-   has_global_flag = pf_resonator_portraits_unlocked
-  }
+  randomizable = no
  }
  non_randomized_portraits = {
   pf_resonator_group_robot
@@ -46,10 +40,7 @@ pf_resonator_look_machine = {
   portraits = {
    pf_resonator_group_machine
   }
-  randomizable = {
-   has_global_flag = game_started
-   has_global_flag = pf_resonator_portraits_unlocked
-  }
+  randomizable = no
  }
  non_randomized_portraits = {
   pf_resonator_group_machine
@@ -65,10 +56,7 @@ pf_resonator_look_salvager = {
   portraits = {
    pf_resonator_group_salvager
   }
-  randomizable = {
-   has_global_flag = game_started
-   has_global_flag = pf_resonator_portraits_unlocked
-  }
+  randomizable = no
  }
  non_randomized_portraits = {
   pf_resonator_group_salvager
@@ -84,10 +72,7 @@ pf_resonator_look_shroudwalker = {
   portraits = {
    pf_resonator_group_shroudwalker
   }
-  randomizable = {
-   has_global_flag = game_started
-   has_global_flag = pf_resonator_portraits_unlocked
-  }
+  randomizable = no
  }
  non_randomized_portraits = {
   pf_resonator_group_shroudwalker
@@ -103,10 +88,7 @@ pf_resonator_look_mindwarden_enclave = {
   portraits = {
    pf_resonator_group_mindwarden_enclave
   }
-  randomizable = {
-   has_global_flag = game_started
-   has_global_flag = pf_resonator_portraits_unlocked
-  }
+  randomizable = no
  }
  non_randomized_portraits = {
   pf_resonator_group_mindwarden_enclave
@@ -122,10 +104,7 @@ pf_resonator_look_paragon = {
   portraits = {
    pf_resonator_group_paragon
   }
-  randomizable = {
-   has_global_flag = game_started
-   has_global_flag = pf_resonator_portraits_unlocked
-  }
+  randomizable = no
  }
  non_randomized_portraits = {
   pf_resonator_group_paragon
@@ -141,10 +120,7 @@ pf_resonator_look_msi_slaver = {
   portraits = {
    pf_resonator_group_msi_slaver
   }
-  randomizable = {
-   has_global_flag = game_started
-   has_global_flag = pf_resonator_portraits_unlocked
-  }
+  randomizable = no
  }
  non_randomized_portraits = {
   pf_resonator_group_msi_slaver
@@ -160,10 +136,7 @@ pf_resonator_look_solarpunk = {
   portraits = {
    pf_resonator_group_solarpunk
   }
-  randomizable = {
-   has_global_flag = game_started
-   has_global_flag = pf_resonator_portraits_unlocked
-  }
+  randomizable = no
  }
  non_randomized_portraits = {
   pf_resonator_group_solarpunk
@@ -179,10 +152,7 @@ pf_resonator_look_mam = {
   portraits = {
    pf_resonator_group_mam
   }
-  randomizable = {
-   has_global_flag = game_started
-   has_global_flag = pf_resonator_portraits_unlocked
-  }
+  randomizable = no
  }
  non_randomized_portraits = {
   pf_resonator_group_mam
@@ -198,10 +168,7 @@ pf_resonator_look_rep = {
   portraits = {
    pf_resonator_group_rep
   }
-  randomizable = {
-   has_global_flag = game_started
-   has_global_flag = pf_resonator_portraits_unlocked
-  }
+  randomizable = no
  }
  non_randomized_portraits = {
   pf_resonator_group_rep
@@ -217,10 +184,7 @@ pf_resonator_look_avi = {
   portraits = {
    pf_resonator_group_avi
   }
-  randomizable = {
-   has_global_flag = game_started
-   has_global_flag = pf_resonator_portraits_unlocked
-  }
+  randomizable = no
  }
  non_randomized_portraits = {
   pf_resonator_group_avi
@@ -236,10 +200,7 @@ pf_resonator_look_art = {
   portraits = {
    pf_resonator_group_art
   }
-  randomizable = {
-   has_global_flag = game_started
-   has_global_flag = pf_resonator_portraits_unlocked
-  }
+  randomizable = no
  }
  non_randomized_portraits = {
   pf_resonator_group_art
@@ -255,10 +216,7 @@ pf_resonator_look_mol = {
   portraits = {
    pf_resonator_group_mol
   }
-  randomizable = {
-   has_global_flag = game_started
-   has_global_flag = pf_resonator_portraits_unlocked
-  }
+  randomizable = no
  }
  non_randomized_portraits = {
   pf_resonator_group_mol
@@ -274,10 +232,7 @@ pf_resonator_look_fun = {
   portraits = {
    pf_resonator_group_fun
   }
-  randomizable = {
-   has_global_flag = game_started
-   has_global_flag = pf_resonator_portraits_unlocked
-  }
+  randomizable = no
  }
  non_randomized_portraits = {
   pf_resonator_group_fun
@@ -293,10 +248,7 @@ pf_resonator_look_plant = {
   portraits = {
    pf_resonator_group_plant
   }
-  randomizable = {
-   has_global_flag = game_started
-   has_global_flag = pf_resonator_portraits_unlocked
-  }
+  randomizable = no
  }
  non_randomized_portraits = {
   pf_resonator_group_plant
@@ -312,10 +264,7 @@ pf_resonator_look_lithoid = {
   portraits = {
    pf_resonator_group_lithoid
   }
-  randomizable = {
-   has_global_flag = game_started
-   has_global_flag = pf_resonator_portraits_unlocked
-  }
+  randomizable = no
  }
  non_randomized_portraits = {
   pf_resonator_group_lithoid
@@ -331,10 +280,7 @@ pf_resonator_look_necroid = {
   portraits = {
    pf_resonator_group_necroid
   }
-  randomizable = {
-   has_global_flag = game_started
-   has_global_flag = pf_resonator_portraits_unlocked
-  }
+  randomizable = no
  }
  non_randomized_portraits = {
   pf_resonator_group_necroid
@@ -350,10 +296,7 @@ pf_resonator_look_aquatic = {
   portraits = {
    pf_resonator_group_aquatic
   }
-  randomizable = {
-   has_global_flag = game_started
-   has_global_flag = pf_resonator_portraits_unlocked
-  }
+  randomizable = no
  }
  non_randomized_portraits = {
   pf_resonator_group_aquatic
@@ -369,10 +312,7 @@ pf_resonator_look_tox = {
   portraits = {
    pf_resonator_group_tox
   }
-  randomizable = {
-   has_global_flag = game_started
-   has_global_flag = pf_resonator_portraits_unlocked
-  }
+  randomizable = no
  }
  non_randomized_portraits = {
   pf_resonator_group_tox
@@ -388,10 +328,7 @@ pf_resonator_look_biogenesis_01 = {
   portraits = {
    pf_resonator_group_biogenesis_01
   }
-  randomizable = {
-   has_global_flag = game_started
-   has_global_flag = pf_resonator_portraits_unlocked
-  }
+  randomizable = no
  }
  non_randomized_portraits = {
   pf_resonator_group_biogenesis_01
@@ -407,10 +344,7 @@ pf_resonator_look_mindwarden = {
   portraits = {
    pf_resonator_group_mindwarden
   }
-  randomizable = {
-   has_global_flag = game_started
-   has_global_flag = pf_resonator_portraits_unlocked
-  }
+  randomizable = no
  }
  non_randomized_portraits = {
   pf_resonator_group_mindwarden
@@ -426,10 +360,7 @@ pf_resonator_look_inf = {
   portraits = {
    pf_resonator_group_inf
   }
-  randomizable = {
-   has_global_flag = game_started
-   has_global_flag = pf_resonator_portraits_unlocked
-  }
+  randomizable = no
  }
  non_randomized_portraits = {
   pf_resonator_group_inf

@@ -4,3 +4,4 @@ on_leader_hired = { events = { Phrolova_event.10403 } }
 on_survey_planet = { events = { Phrolova_event.10470 } }
 on_leader_assigned = { events = { Phrolova_event.10404 } }
 on_leader_unassigned = { events = { Phrolova_event.10404 } }
+on_single_player_save_game_load = { events = { Phrolova_event.10405 } }

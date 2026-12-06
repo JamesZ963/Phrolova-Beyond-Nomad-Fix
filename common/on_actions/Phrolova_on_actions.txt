@@ -3,11 +3,13 @@ on_monthly_pulse_country = { events = { Phrolova_event.9 Phrolova_event.930 Phro
 on_leader_fired = {
  events = {
   Phrolova_event.11100
+  pf_dania.91
  }
 }
 on_leader_death = {
  events = {
   Phrolova_event.11100
+  pf_dania.91
  }
 }
 on_tech_increased = { events = { Phrolova_event.9 } }
@@ -15,5 +17,7 @@ on_entering_system_fleet = { events = { Phrolova_event.415 Phrolova_event.417 Ph
 on_fleet_destroyed_victim = { events = { Phrolova_event.625 } }
 on_first_contact_stage_1_no_path = { events = { Phrolova_event.907 } }
 on_first_contact_finished = { events = { Phrolova_event.920 } }
-on_leader_assigned = { events = { Phrolova_event.931 } }
+on_leader_assigned = { events = { Phrolova_event.931 pf_dania.90 } }
 on_leader_unassigned = { events = { Phrolova_event.931 } }
+on_post_leader_unassigned = { events = { pf_dania.90 } }
+on_single_player_save_game_load = { events = { pf_dania.93 } }

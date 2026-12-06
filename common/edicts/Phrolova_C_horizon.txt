@@ -1,0 +1,50 @@
+pf_c_horizon_offering = {
+    length = 1
+    icon = GFX_pf_edict_horizon_offering
+    potential = {
+        is_ai = no
+        pf_c_horizon_offering_available = yes
+    }
+    effect = { country_event = { id = pf_c.420 } }
+    ai_weight = { weight = 0 }
+}
+pf_c_unfading_finale = {
+    length = -1
+    icon = GFX_pf_edict_unfading_finale
+    potential = {
+        is_ai = no
+        OR = {
+            has_country_flag = pf_c_site2_archived
+            has_country_flag = pf_c_site2_resolved
+            has_technology = tech_pf_c_forced_jump
+        }
+    }
+    resources = {
+        category = edicts
+        cost = { unity = 30 energy = 20 multiplier = value:edict_size_effect }
+        upkeep = { unity = 30 energy = 20 multiplier = value:edict_size_effect }
+    }
+    modifier = {
+        planet_stability_add = 10
+        planet_amenities_mult = 0.15
+        planet_pops_upkeep_mult = -0.10
+        country_war_exhaustion_mult = -0.20
+    }
+    effect = {
+        hidden_effect = { country_event = { id = pf_c.183 } }
+    }
+    ai_weight = { weight = 0 }
+}
+
+pf_c_birthday_contact = {
+    length = 1
+    icon = GFX_pf_edict_denia
+    potential = {
+        is_ai = no
+        pf_c_birthday_can_resume = yes
+        pf_c_birthday_unlocked = yes
+        NOT = { any_owned_planet = { pf_c_birthday_solaris = yes } }
+    }
+    effect = { pf_c_resume_birthday = yes }
+    ai_weight = { weight = 0 }
+}

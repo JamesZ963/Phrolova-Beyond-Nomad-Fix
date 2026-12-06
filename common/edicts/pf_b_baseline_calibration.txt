@@ -11,7 +11,7 @@ pf_b_baseline_calibration = {
   }
  }
  effect = {
-  custom_tooltip = PF_B_BASELINE_CALIBRATION_EFFECT
+  custom_tooltip = pf_mornye_baseline_calibration_effect
   hidden_effect = {
    every_owned_leader = {
     limit = {

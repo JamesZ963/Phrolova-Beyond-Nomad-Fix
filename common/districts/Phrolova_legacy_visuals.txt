@@ -34,7 +34,7 @@ Phrolova_Beyond_physics_district = {
     }
 
     triggered_name = {
-        text = Phrolova_physics_label
+        text = pf_phrolova_physics_label
     }
 }
 
@@ -54,7 +54,7 @@ Phrolova_Beyond_society_district = {
     }
 
     triggered_name = {
-        text = Phrolova_society_label
+        text = pf_phrolova_society_label
     }
 }
 
@@ -74,6 +74,6 @@ Phrolova_Beyond_engineering_district = {
     }
 
     triggered_name = {
-        text = Phrolova_engineering_label
+        text = pf_phrolova_engineering_label
     }
 }

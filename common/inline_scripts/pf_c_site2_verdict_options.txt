@@ -1,0 +1,55 @@
+    option = {
+        name = { trigger = { NOT = { has_country_flag = pf_c_site1_lab_destroyed } } text = pf_denia_breakdown_site_2_keep }
+        name = { trigger = { has_country_flag = pf_c_site1_lab_destroyed } text = pf_denia_breakdown_site_2_keep_sealed }
+        custom_tooltip = pf_denia_breakdown_site_2_keep_effect
+        hidden_effect = {
+            if = {
+                limit = { pf_c_active = yes NOT = { has_country_flag = pf_c_site2_resolved } }
+                set_country_flag = pf_c_site2_resolved
+                pf_c_adopt_lament_civic = yes
+                set_country_flag = pf_c_military_civic_migrated
+                pf_c_refresh_archive_journal = { CREATED = pf_c_site2_created RESOLVED = pf_c_site2_resolved JOURNAL = pf_c_site2_journal }
+                country_event = { id = pf_c.181 }
+            }
+        }
+    }
+    option = {
+        name = pf_denia_breakdown_site_2_adopt_reopen
+        trigger = { has_country_flag = pf_c_site1_lab_destroyed }
+        allow = { has_resource = { type = sr_dark_matter amount >= 2500 } }
+        custom_tooltip = pf_denia_breakdown_site_2_reopen_effect
+        hidden_effect = {
+            if = {
+                limit = {
+                    pf_c_active = yes has_country_flag = pf_c_site1_lab_destroyed
+                    NOT = { has_country_flag = pf_c_site2_resolved }
+                    has_resource = { type = sr_dark_matter amount >= 2500 }
+                }
+                add_resource = { sr_dark_matter = -2500 }
+                export_resource_stockpile_to_variable = { resource = unity variable = pf_c_red_case_unity }
+                add_resource = { unity = -0.75 mult = pf_c_red_case_unity }
+                clear_variable = pf_c_red_case_unity
+                pf_c_adopt_lab = yes
+                pf_c_adopt_lament_civic = yes
+                set_country_flag = pf_c_site2_resolved
+                set_country_flag = pf_c_military_civic_migrated
+                pf_c_refresh_archive_journal = { CREATED = pf_c_site2_created RESOLVED = pf_c_site2_resolved JOURNAL = pf_c_site2_journal }
+                country_event = { id = pf_c.182 }
+            }
+        }
+    }
+    option = {
+        name = pf_denia_breakdown_site_2_burn
+        custom_tooltip = pf_denia_breakdown_site_2_burn_effect
+        hidden_effect = {
+            if = {
+                limit = { pf_c_active = yes NOT = { has_country_flag = pf_c_site2_resolved } }
+                set_country_flag = pf_c_site2_resolved
+                set_country_flag = pf_c_site2_civic_destroyed
+                add_modifier = { modifier = pf_c_calm_finale days = -1 }
+                pf_c_refresh_archive_journal = { CREATED = pf_c_site2_created RESOLVED = pf_c_site2_resolved JOURNAL = pf_c_site2_journal }
+                country_event = { id = pf_c.181 }
+            }
+        }
+    }
+    option = { name = pf_denia_breakdown_site_defer }

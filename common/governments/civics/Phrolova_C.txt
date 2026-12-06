@@ -1,0 +1,29 @@
+civic_pf_c_lament = {
+    icon = "gfx/interface/icons/jobs/job_pf_c_echo_tuner.dds"
+    modification = no
+    potential = { civics = { value = civic_pf_c_lament } }
+    pickable_at_start = no
+    description = pf_denia_breakdown_civic_effect
+    random_weight = { base = 0 }
+    modifier = { country_war_exhaustion_mult = -0.30 diplo_weight_mult = -0.50 country_government_civic_points_add = 1 }
+}
+
+civic_pf_c_lament_hive = {
+    icon = "gfx/interface/icons/jobs/job_pf_c_echo_tuner.dds"
+    modification = no
+    potential = { civics = { value = civic_pf_c_lament_hive } }
+    pickable_at_start = no
+    description = pf_denia_breakdown_civic_effect
+    random_weight = { base = 0 }
+    modifier = { country_war_exhaustion_mult = -0.30 diplo_weight_mult = -0.50 country_government_civic_points_add = 1 }
+}
+
+civic_pf_c_lament_machine = {
+    icon = "gfx/interface/icons/jobs/job_pf_c_echo_tuner.dds"
+    modification = no
+    potential = { civics = { value = civic_pf_c_lament_machine } }
+    pickable_at_start = no
+    description = pf_denia_breakdown_civic_effect
+    random_weight = { base = 0 }
+    modifier = { country_war_exhaustion_mult = -0.30 diplo_weight_mult = -0.50 country_government_civic_points_add = 1 }
+}
