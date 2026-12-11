@@ -4,15 +4,15 @@ country_event = {
  id = Phrolova_event.12110
  is_triggered_only = yes
  immediate = { set_country_flag = pf28_memory_seen_12110 }
- title = PF_AMX_AFTER_TITLE
- desc = PF_AMX_AFTER_DESC
+ title = pf_aemeath_after_title
+ desc = pf_aemeath_after_desc
  trigger = { has_country_flag = pf44_ame_final_started NOT = { has_country_flag = pf075_ame_final_done } }
  diplomatic = yes
  picture = GFX_pf_art_044_aemeath_terrace
  custom_gui = pf_ui_pf_art_044_aemeath_terrace
  custom_gui_option = pf_cinematic_option
  option = {
- name = PF_AMX_AFTER_NEXT
+ name = pf_aemeath_after_next
  hidden_effect = {
   country_event = {
    id = Phrolova_event.12111
@@ -25,8 +25,8 @@ country_event = {
  id = Phrolova_event.12111
  is_triggered_only = yes
  immediate = { set_country_flag = pf28_memory_seen_12111 }
- title = PF_AMX_PLANE_TITLE
- desc = PF_AMX_PLANE_DESC
+ title = pf_aemeath_plane_title
+ desc = pf_aemeath_plane_desc
  trigger = {
   has_country_flag = pf44_ame_final_started
   NOT = {
@@ -38,9 +38,9 @@ country_event = {
  custom_gui = pf_ui_pf_art_044_aemeath_terrace
  custom_gui_option = pf_cinematic_option
  option = {
-  name = PF_AMX_PLANE_OPT_1
-  custom_tooltip = PF_AMX_PLANE_TT_1
-  custom_tooltip = PF44_EVERSTAR_ROUTE_REWARD_TT
+  name = pf_aemeath_plane_opt_1
+  custom_tooltip = pf_aemeath_plane_tt_1
+  custom_tooltip = pf_aemeath_everstar_route_reward_tt
   hidden_effect = {
    if = {
     limit = {
@@ -55,9 +55,9 @@ country_event = {
   }
  }
  option = {
-  name = PF_AMX_PLANE_OPT_2
-  custom_tooltip = PF_AMX_PLANE_TT_2
-  custom_tooltip = PF44_EVERSTAR_ROUTE_REWARD_TT
+  name = pf_aemeath_plane_opt_2
+  custom_tooltip = pf_aemeath_plane_tt_2
+  custom_tooltip = pf_aemeath_everstar_route_reward_tt
   hidden_effect = {
    if = {
     limit = {
@@ -72,9 +72,9 @@ country_event = {
   }
  }
  option = {
-  name = PF_AMX_PLANE_OPT_3
-  custom_tooltip = PF_AMX_PLANE_TT_3
-  custom_tooltip = PF44_EVERSTAR_ROUTE_REWARD_TT
+  name = pf_aemeath_plane_opt_3
+  custom_tooltip = pf_aemeath_plane_tt_3
+  custom_tooltip = pf_aemeath_everstar_route_reward_tt
   hidden_effect = {
    if = {
     limit = {
@@ -89,9 +89,9 @@ country_event = {
   }
  }
  option = {
-  name = PF_AMX_PLANE_OPT_4
-  custom_tooltip = PF_AMX_PLANE_TT_4
-  custom_tooltip = PF44_EVERSTAR_ROUTE_REWARD_TT
+  name = pf_aemeath_plane_opt_4
+  custom_tooltip = pf_aemeath_plane_tt_4
+  custom_tooltip = pf_aemeath_everstar_route_reward_tt
   hidden_effect = {
    if = {
     limit = {
@@ -106,9 +106,9 @@ country_event = {
   }
  }
  option = {
-  name = PF_AMX_PLANE_OPT_5
-  custom_tooltip = PF_AMX_PLANE_TT_5
-  custom_tooltip = PF44_EVERSTAR_ROUTE_REWARD_TT
+  name = pf_aemeath_plane_opt_5
+  custom_tooltip = pf_aemeath_plane_tt_5
+  custom_tooltip = pf_aemeath_everstar_route_reward_tt
   hidden_effect = {
    if = {
     limit = {
@@ -127,15 +127,15 @@ country_event = {
 country_event = {
  id = Phrolova_event.12112
  is_triggered_only = yes
- title = PF_AMX_AFTER_TITLE
- desc = PF_AMX_AFTER_DESC
+ title = pf_aemeath_after_title
+ desc = pf_aemeath_after_desc
  trigger = { OR = { has_country_flag = pf28_memory_seen_12110 has_country_flag = pf075_ame_final_done } }
  diplomatic = yes
  picture = GFX_pf_art_044_aemeath_terrace
  custom_gui = pf_ui_pf_art_044_aemeath_terrace
  custom_gui_option = pf_cinematic_option
  option = {
-  name = PF_AMX_AFTER_NEXT
+  name = pf_aemeath_after_next
   trigger = { OR = { has_country_flag = pf28_memory_seen_12111 has_country_flag = pf075_ame_final_done } }
   hidden_effect = { country_event = { id = Phrolova_event.12113 } }
  }
@@ -149,8 +149,8 @@ country_event = {
 country_event = {
  id = Phrolova_event.12113
  is_triggered_only = yes
- title = PF_AMX_PLANE_TITLE
- desc = PF_AMX_PLANE_DESC
+ title = pf_aemeath_plane_title
+ desc = pf_aemeath_plane_desc
  trigger = { OR = { has_country_flag = pf28_memory_seen_12111 has_country_flag = pf075_ame_final_done } }
  diplomatic = yes
  picture = GFX_pf_art_044_aemeath_terrace

@@ -1,3 +1,5 @@
+namespace = Phrolova_event
+
 country_event = {
  id = Phrolova_event.9833
  is_triggered_only = yes

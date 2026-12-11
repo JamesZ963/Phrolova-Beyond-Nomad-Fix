@@ -18,3 +18,44 @@ country_event = {
  trigger = { is_ai = no has_ascension_perk = ap_pf_resonator NOT = { has_global_flag = pf_resonator_portraits_unlocked } }
  immediate = { set_global_flag = pf_resonator_portraits_unlocked refresh_portraits = character }
 }
+# Prescripted and saved empire designs can carry explicit portraits past the random blacklist.
+country_event = {
+ id = Phrolova_event.11952
+ is_triggered_only = yes
+ hide_window = yes
+ trigger = {
+  is_ai = yes
+  is_country_type = default
+  exists = species
+ }
+ immediate = {
+  species = {
+   switch = {
+    trigger = species_portrait
+    wuwa_species_all = { pf_restore_ai_species_portrait = { PORTRAIT = human } }
+    pf_resonator_group_robot = { pf_restore_ai_species_portrait = { PORTRAIT = sd_hum_robot } }
+    pf_resonator_group_machine = { pf_restore_ai_species_portrait = { PORTRAIT = sd_hum_robot } }
+    pf_resonator_group_salvager = { pf_restore_ai_species_portrait = { PORTRAIT = salvager01 } }
+    pf_resonator_group_shroudwalker = { pf_restore_ai_species_portrait = { PORTRAIT = shroudwalker01 } }
+    pf_resonator_group_mindwarden_enclave = { pf_restore_ai_species_portrait = { PORTRAIT = mindwarden_01 } }
+    pf_resonator_group_paragon = { pf_restore_ai_species_portrait = { PORTRAIT = paragon01 } }
+    pf_resonator_group_msi_slaver = { pf_restore_ai_species_portrait = { PORTRAIT = msi_slaver1_male } }
+    pf_resonator_group_solarpunk = { pf_restore_ai_species_portrait = { PORTRAIT = fun3 } }
+    pf_resonator_group_mam = { pf_restore_ai_species_portrait = { PORTRAIT = mam5 } }
+    pf_resonator_group_rep = { pf_restore_ai_species_portrait = { PORTRAIT = rep2 } }
+    pf_resonator_group_avi = { pf_restore_ai_species_portrait = { PORTRAIT = avi1 } }
+    pf_resonator_group_art = { pf_restore_ai_species_portrait = { PORTRAIT = art14 } }
+    pf_resonator_group_mol = { pf_restore_ai_species_portrait = { PORTRAIT = mol3 } }
+    pf_resonator_group_fun = { pf_restore_ai_species_portrait = { PORTRAIT = fun2 } }
+    pf_resonator_group_plant = { pf_restore_ai_species_portrait = { PORTRAIT = pla17 } }
+    pf_resonator_group_lithoid = { pf_restore_ai_species_portrait = { PORTRAIT = lith_human } }
+    pf_resonator_group_necroid = { pf_restore_ai_species_portrait = { PORTRAIT = nec1 } }
+    pf_resonator_group_aquatic = { pf_restore_ai_species_portrait = { PORTRAIT = aqu1 } }
+    pf_resonator_group_tox = { pf_restore_ai_species_portrait = { PORTRAIT = tox1 } }
+    pf_resonator_group_biogenesis_01 = { pf_restore_ai_species_portrait = { PORTRAIT = bio10 } }
+    pf_resonator_group_mindwarden = { pf_restore_ai_species_portrait = { PORTRAIT = mindwarden_01 } }
+    pf_resonator_group_inf = { pf_restore_ai_species_portrait = { PORTRAIT = inf1 } }
+   }
+  }
+ }
+}

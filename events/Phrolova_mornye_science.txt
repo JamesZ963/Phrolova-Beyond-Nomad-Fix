@@ -1,0 +1,64 @@
+namespace = pf_mornye_science
+
+country_event = {
+    id = pf_mornye_science.1
+    is_triggered_only = yes
+    hide_window = yes
+    trigger = { OR = {
+            has_country_flag = pf_morin_recruited
+            any_owned_fleet = {
+                OR = {
+                    has_modifier = pf_mornye_science_fleet_navigation
+                    has_modifier = pf_mornye_science_fleet_excavation
+                }
+            }
+        } }
+    immediate = { pf_mornye_refresh_science_fleets = yes }
+}
+
+leader_event = {
+    id = pf_mornye_science.2
+    is_triggered_only = yes
+    hide_window = yes
+    trigger = { exists = owner has_leader_flag = pf_morin }
+    immediate = { owner = { country_event = { id = pf_mornye_science.1 days = 1 } } }
+}
+
+fleet_event = {
+    id = pf_mornye_science.3
+    is_triggered_only = yes
+    hide_window = yes
+    trigger = {
+        OR = {
+            is_ship_class = shipclass_science_ship
+            has_modifier = pf_mornye_science_fleet_navigation
+            has_modifier = pf_mornye_science_fleet_excavation
+        }
+        OR = {
+            owner? = { has_country_flag = pf_morin_recruited }
+            has_modifier = pf_mornye_science_fleet_navigation
+            has_modifier = pf_mornye_science_fleet_excavation
+        }
+    }
+    immediate = { pf_mornye_update_science_fleet = yes }
+}
+
+event = {
+    id = pf_mornye_science.4
+    is_triggered_only = yes
+    hide_window = yes
+    immediate = {
+        every_country = {
+            limit = { OR = {
+            has_country_flag = pf_morin_recruited
+            any_owned_fleet = {
+                OR = {
+                    has_modifier = pf_mornye_science_fleet_navigation
+                    has_modifier = pf_mornye_science_fleet_excavation
+                }
+            }
+        } }
+            pf_mornye_refresh_science_fleets = yes
+        }
+    }
+}

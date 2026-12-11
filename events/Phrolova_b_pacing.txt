@@ -1,3 +1,5 @@
+namespace = Phrolova_event
+
 # B-route pacing v7: no additional global on_action or daily country polling.
 country_event = {
  id = Phrolova_event.9840 is_triggered_only = yes hide_window = yes
@@ -68,8 +70,8 @@ country_event = {
 country_event = {
  id = Phrolova_event.9850
  is_triggered_only = yes
- title = PF_B_DEPART_TITLE
- desc = PF_B_DEPART_DESC
+ title = pf_mornye_depart_title
+ desc = pf_mornye_depart_desc
  picture = GFX_pf_art_morin_departure
  diplomatic = yes
  custom_gui = pf_ui_pf_art_morin_departure
@@ -84,7 +86,7 @@ country_event = {
   }
  }
  option = {
-  name = PF_B_DEPART_GO
+  name = pf_mornye_depart_go
   hidden_effect = {
    set_country_flag = pf_b_departure_confirmed
    country_event = {

@@ -1,0 +1,472 @@
+namespace = pf_c
+
+country_event = {
+    id = pf_c.160
+    is_triggered_only = yes
+    hide_window = yes
+    trigger = { pf_c_site1_ready = yes }
+    immediate = {
+        pf_c_place_residual_archive = {
+            SITE = pf_c_site_1
+            BODY = pf_c_site1_body
+            MARKER = pf_c_site1_reservoir
+            NAME = pf_denia_breakdown_site_1_body
+            DISTANCE = 315
+            ANGLE = 105
+        }
+        if = {
+            limit = {
+                exists = event_target:pf_c_site1_body
+                event_target:pf_c_site1_body = {
+                    exists = archaeological_site
+                    archaeological_site = { is_site_type = pf_c_site_1 }
+                }
+            }
+            set_country_flag = pf_c_site1_created
+            set_timed_country_flag = { flag = pf_c_resonance_wait days = 60 }
+            country_event = { id = pf_c.90 days = 60 }
+            set_timed_country_flag = { flag = pf_c_site1_interval days = 360 }
+            country_event = { id = pf_c.170 days = 360 }
+            pf_c_refresh_archive_journal = { CREATED = pf_c_site1_created RESOLVED = pf_c_site1_resolved JOURNAL = pf_c_site1_journal }
+            country_event = { id = pf_c.165 }
+        }
+    }
+}
+
+country_event = {
+    id = pf_c.165
+    is_triggered_only = yes
+    title = pf_denia_breakdown_site_1_found
+    desc = pf_denia_breakdown_scene_workshop_in_the_tides_desc
+    location = event_target:pf_c_site1_body
+    picture = GFX_pf_c_archive_site1
+    option = { name = pf_denia_breakdown_site_1_discovery_ack }
+}
+
+fleet_event = {
+    id = pf_c.161
+    is_triggered_only = yes
+    archaeology = yes
+    show_sound = event_default
+    location = from
+    title = pf_denia_breakdown_scene_dismantled_shipyard_title
+    desc = pf_denia_breakdown_scene_dismantled_shipyard_desc
+    picture = GFX_pf_c_archive_site1
+    immediate = { from = { set_site_progress_locked = yes } }
+    option = {
+        name = pf_denia_breakdown_site_1_ch1_ack
+        if = {
+            limit = {
+                pf_c_can_excavate_residual_archive = yes
+                owner = { NOT = { has_country_flag = pf_c_site1_chapter1_paid } }
+            }
+            owner = {
+                pf_c_archive_research_reward = { MONTHS = 12 MIN = 2000 MAX = 24000 }
+                hidden_effect = { set_country_flag = pf_c_site1_chapter1_paid }
+            }
+        }
+    }
+    after = {
+        hidden_effect = {
+            from = {
+                # If the ship changed commander before accepting, make the chapter available again.
+                if = {
+                    limit = {
+                        exists = root.owner
+                        root.owner = { NOT = { has_country_flag = pf_c_site1_chapter1_paid } }
+                        planet = { has_planet_flag = pf_c_digsite@root.owner }
+                    }
+                    set_current_stage = 0
+                }
+                set_site_progress_locked = no
+            }
+        }
+    }
+}
+
+fleet_event = {
+    id = pf_c.162
+    is_triggered_only = yes
+    archaeology = yes
+    show_sound = event_default
+    location = from
+    title = pf_denia_breakdown_scene_echo_catalyst_chamber_title
+    desc = pf_denia_breakdown_scene_echo_catalyst_chamber_desc
+    picture = GFX_pf_c_archive_site1
+    immediate = { from = { set_site_progress_locked = yes } }
+    option = {
+        name = pf_denia_breakdown_site_1_ch2_ack
+        if = {
+            limit = {
+                pf_c_can_excavate_residual_archive = yes
+                owner = { NOT = { has_country_flag = pf_c_site1_chapter2_paid } }
+            }
+            custom_tooltip = pf_denia_breakdown_site_1_reward_2
+            owner = { pf_c_archive_ambition_reward = { AMOUNT = 500 } }
+            hidden_effect = {
+                owner = {
+                    set_country_flag = pf_c_site1_chapter2_paid
+                    add_resource = { sr_dark_matter = 500 sr_zro = 250 }
+                }
+            }
+        }
+    }
+    after = {
+        hidden_effect = {
+            from = {
+                # If the ship changed commander before accepting, make the chapter available again.
+                if = {
+                    limit = {
+                        exists = root.owner
+                        root.owner = { NOT = { has_country_flag = pf_c_site1_chapter2_paid } }
+                        planet = { has_planet_flag = pf_c_digsite@root.owner }
+                    }
+                    set_current_stage = 1
+                }
+                set_site_progress_locked = no
+            }
+        }
+    }
+}
+
+fleet_event = {
+    id = pf_c.163
+    is_triggered_only = yes
+    archaeology = yes
+    show_sound = event_default
+    location = from
+    title = pf_denia_breakdown_scene_red_box_and_score_title
+    desc = pf_denia_breakdown_scene_red_box_and_score_desc
+    picture = GFX_pf_c_archive_site1
+    immediate = { from = { set_site_progress_locked = yes } }
+    option = {
+        name = pf_denia_breakdown_site_1_ch3_ack
+        if = {
+            limit = {
+                pf_c_can_excavate_residual_archive = yes
+                owner = { NOT = { has_country_flag = pf_c_site1_chapter3_paid } }
+            }
+            custom_tooltip = pf_denia_breakdown_site_1_reward_3
+            hidden_effect = {
+                owner = {
+                    set_country_flag = pf_c_site1_chapter3_paid
+                    add_resource = { minor_artifacts = 200 }
+                    give_technology = { tech = tech_pf_c_shipyard message = no }
+                    pf_c_refresh_shipyard_journal = yes
+                    set_country_flag = pf_c_site1_archived
+                    country_event = { id = pf_c.164 }
+                }
+            }
+        }
+    }
+    after = {
+        hidden_effect = {
+            from = {
+                # If the ship changed commander before accepting, make the chapter available again.
+                if = {
+                    limit = {
+                        exists = root.owner
+                        root.owner = { NOT = { has_country_flag = pf_c_site1_chapter3_paid } }
+                        planet = { has_planet_flag = pf_c_digsite@root.owner }
+                    }
+                    set_current_stage = 2
+                }
+                set_site_progress_locked = no
+            }
+        }
+    }
+}
+
+country_event = {
+    id = pf_c.164
+    is_triggered_only = yes
+    title = pf_denia_breakdown_site_1_verdict
+    desc = pf_denia_breakdown_site_1_verdict_desc
+    picture = Phrolova_events_yansuan
+    diplomatic = yes
+    event_window_type = leader_conversation
+    custom_gui = pf_scroll_dialogue_pf_c_164
+    custom_gui_option = pf_character_conversation_option
+    picture_event_data = { portrait = event_target:pf_speaker tooltip = no }
+    immediate = { pf_speaker_phrolova = yes }
+    trigger = {
+        pf_c_active = yes
+        has_country_flag = pf_c_site1_archived
+        NOT = { has_country_flag = pf_c_site1_resolved }
+    }
+    option = {
+        name = pf_denia_breakdown_site_1_keep
+        custom_tooltip = pf_denia_breakdown_site_1_keep_effect
+        hidden_effect = {
+            if = {
+                limit = { pf_c_active = yes NOT = { has_country_flag = pf_c_site1_resolved } }
+                set_country_flag = pf_c_site1_resolved
+                pf_c_adopt_lab = yes
+                pf_c_refresh_archive_journal = { CREATED = pf_c_site1_created RESOLVED = pf_c_site1_resolved JOURNAL = pf_c_site1_journal }
+                country_event = { id = pf_c.180 }
+            }
+        }
+    }
+    option = {
+        name = pf_denia_breakdown_site_1_burn
+        custom_tooltip = pf_denia_breakdown_site_1_burn_effect
+        hidden_effect = {
+            if = {
+                limit = { pf_c_active = yes NOT = { has_country_flag = pf_c_site1_resolved } }
+                set_country_flag = pf_c_site1_resolved
+                set_country_flag = pf_c_site1_lab_destroyed
+                add_modifier = { modifier = pf_c_unopened_red_case days = -1 }
+                pf_c_refresh_archive_journal = { CREATED = pf_c_site1_created RESOLVED = pf_c_site1_resolved JOURNAL = pf_c_site1_journal }
+                country_event = { id = pf_c.180 }
+            }
+        }
+    }
+    option = {
+        name = pf_denia_breakdown_site_defer
+        custom_tooltip = pf_denia_breakdown_reopen_red_case_hint
+        hidden_effect = { set_country_flag = pf_c_site1_verdict_deferred }
+    }
+}
+
+country_event = {
+    id = pf_c.170
+    is_triggered_only = yes
+    hide_window = yes
+    trigger = { pf_c_site2_ready = yes }
+    immediate = {
+        pf_c_place_residual_archive = {
+            SITE = pf_c_site_2
+            BODY = pf_c_site2_body
+            MARKER = pf_c_site2_reservoir
+            NAME = pf_denia_breakdown_site_2_body
+            DISTANCE = 350
+            ANGLE = 310
+        }
+        if = {
+            limit = {
+                exists = event_target:pf_c_site2_body
+                event_target:pf_c_site2_body = {
+                    exists = archaeological_site
+                    archaeological_site = { is_site_type = pf_c_site_2 }
+                }
+            }
+            set_country_flag = pf_c_site2_created
+            pf_c_refresh_archive_journal = { CREATED = pf_c_site2_created RESOLVED = pf_c_site2_resolved JOURNAL = pf_c_site2_journal }
+            country_event = { id = pf_c.175 }
+        }
+    }
+}
+
+country_event = {
+    id = pf_c.175
+    is_triggered_only = yes
+    title = pf_denia_breakdown_site_2_found
+    desc = pf_denia_breakdown_scene_accretion_theater_desc
+    location = event_target:pf_c_site2_body
+    picture = GFX_pf_c_archive_site2
+    option = { name = pf_denia_breakdown_site_2_discovery_ack }
+}
+
+fleet_event = {
+    id = pf_c.171
+    is_triggered_only = yes
+    archaeology = yes
+    show_sound = event_default
+    location = from
+    title = pf_denia_breakdown_scene_unperformed_prelude_title
+    desc = pf_denia_breakdown_scene_unperformed_prelude_desc
+    picture = GFX_pf_c_archive_site2
+    immediate = { from = { set_site_progress_locked = yes } }
+    option = {
+        name = pf_denia_breakdown_site_2_ch1_ack
+        if = {
+            limit = {
+                pf_c_can_excavate_residual_archive = yes
+                owner = { NOT = { has_country_flag = pf_c_site2_chapter1_paid } }
+            }
+            owner = {
+                pf_c_archive_research_reward = { MONTHS = 18 MIN = 3000 MAX = 36000 }
+                hidden_effect = { set_country_flag = pf_c_site2_chapter1_paid }
+            }
+        }
+    }
+    after = {
+        hidden_effect = {
+            from = {
+                # If the ship changed commander before accepting, make the chapter available again.
+                if = {
+                    limit = {
+                        exists = root.owner
+                        root.owner = { NOT = { has_country_flag = pf_c_site2_chapter1_paid } }
+                        planet = { has_planet_flag = pf_c_digsite@root.owner }
+                    }
+                    set_current_stage = 0
+                }
+                set_site_progress_locked = no
+            }
+        }
+    }
+}
+
+fleet_event = {
+    id = pf_c.172
+    is_triggered_only = yes
+    archaeology = yes
+    show_sound = event_default
+    location = from
+    title = pf_denia_breakdown_scene_backstage_title
+    desc = pf_denia_breakdown_scene_backstage_desc
+    picture = GFX_pf_c_archive_site2
+    immediate = { from = { set_site_progress_locked = yes } }
+    option = {
+        name = pf_denia_breakdown_site_2_ch2_ack
+        if = {
+            limit = {
+                pf_c_can_excavate_residual_archive = yes
+                owner = { NOT = { has_country_flag = pf_c_site2_chapter2_paid } }
+            }
+            custom_tooltip = pf_denia_breakdown_site_2_reward_2
+            owner = { pf_c_archive_ambition_reward = { AMOUNT = 1000 } }
+            hidden_effect = {
+                owner = {
+                    set_country_flag = pf_c_site2_chapter2_paid
+                    add_resource = { sr_dark_matter = 1200 sr_zro = 600 }
+                }
+            }
+        }
+    }
+    after = {
+        hidden_effect = {
+            from = {
+                # If the ship changed commander before accepting, make the chapter available again.
+                if = {
+                    limit = {
+                        exists = root.owner
+                        root.owner = { NOT = { has_country_flag = pf_c_site2_chapter2_paid } }
+                        planet = { has_planet_flag = pf_c_digsite@root.owner }
+                    }
+                    set_current_stage = 1
+                }
+                set_site_progress_locked = no
+            }
+        }
+    }
+}
+
+fleet_event = {
+    id = pf_c.173
+    is_triggered_only = yes
+    archaeology = yes
+    show_sound = event_default
+    location = from
+    title = pf_denia_breakdown_scene_last_act_script_title
+    desc = pf_denia_breakdown_scene_last_act_script_desc
+    picture = GFX_pf_c_archive_site2
+    immediate = { from = { set_site_progress_locked = yes } }
+    option = {
+        name = pf_denia_breakdown_site_2_ch3_ack
+        if = {
+            limit = {
+                pf_c_can_excavate_residual_archive = yes
+                owner = { NOT = { has_country_flag = pf_c_site2_chapter3_paid } }
+            }
+            custom_tooltip = pf_denia_breakdown_site_2_reward_3
+            hidden_effect = {
+                owner = {
+                    set_country_flag = pf_c_site2_chapter3_paid
+                    add_resource = { minor_artifacts = 200 }
+                    set_country_flag = pf_c_site2_archived
+                    if = { limit = { has_country_flag = pf_c_site1_lab_destroyed } country_event = { id = pf_c.176 } }
+                    else = { country_event = { id = pf_c.174 } }
+                }
+            }
+        }
+    }
+    after = {
+        hidden_effect = {
+            from = {
+                # If the ship changed commander before accepting, make the chapter available again.
+                if = {
+                    limit = {
+                        exists = root.owner
+                        root.owner = { NOT = { has_country_flag = pf_c_site2_chapter3_paid } }
+                        planet = { has_planet_flag = pf_c_digsite@root.owner }
+                    }
+                    set_current_stage = 2
+                }
+                set_site_progress_locked = no
+            }
+        }
+    }
+}
+
+country_event = {
+    id = pf_c.174
+    is_triggered_only = yes
+    title = pf_denia_breakdown_site_2_verdict
+    desc = pf_denia_breakdown_site_2_verdict_desc
+    picture = Phrolova_events_yansuan
+    diplomatic = yes
+    event_window_type = leader_conversation
+    custom_gui = pf_scroll_dialogue_pf_c_174
+    custom_gui_option = pf_character_conversation_option
+    picture_event_data = { portrait = event_target:pf_speaker tooltip = no }
+    immediate = { pf_speaker_phrolova = yes }
+    trigger = {
+        pf_c_active = yes
+        has_country_flag = pf_c_site2_archived
+        NOT = { has_country_flag = pf_c_site2_resolved }
+    }
+    inline_script = "pf_c_site2_verdict_options"
+}
+
+country_event = {
+    id = pf_c.176
+    is_triggered_only = yes
+    title = pf_denia_breakdown_site_2_verdict
+    desc = pf_denia_breakdown_site_2_verdict_red_case
+    picture = Phrolova_events_yansuan
+    diplomatic = yes
+    event_window_type = leader_conversation
+    custom_gui = pf_scroll_dialogue_pf_c_176
+    custom_gui_option = pf_character_conversation_option
+    picture_event_data = { portrait = event_target:pf_speaker tooltip = no }
+    immediate = { pf_speaker_phrolova = yes }
+    trigger = {
+        pf_c_active = yes
+        has_country_flag = pf_c_site2_archived
+        NOT = { has_country_flag = pf_c_site2_resolved }
+    }
+    inline_script = "pf_c_site2_verdict_options"
+}
+
+# Presentation only. The verdict has already been recorded when these windows open.
+country_event = {
+    id = pf_c.180
+    is_triggered_only = yes
+    title = pf_denia_breakdown_site_1_feedback_title
+    desc = { trigger = { has_country_flag = pf_c_site1_lab_adopted } text = pf_denia_breakdown_site_1_keep_reply }
+    desc = { trigger = { has_country_flag = pf_c_site1_lab_destroyed } text = pf_denia_breakdown_site_1_burn_reply }
+    picture = GFX_pf_c_archive_feedback1
+    option = { name = pf_denia_breakdown_site_report_ack hidden_effect = { country_event = { id = pf_c.170 } } }
+}
+
+country_event = {
+    id = pf_c.181
+    is_triggered_only = yes
+    title = pf_denia_breakdown_site_2_feedback_title
+    desc = { trigger = { has_country_flag = pf_c_site2_civic_adopted NOT = { has_country_flag = pf_c_site1_lab_destroyed } } text = pf_denia_breakdown_site_2_keep_reply }
+    desc = { trigger = { has_country_flag = pf_c_site2_civic_adopted has_country_flag = pf_c_site1_lab_destroyed } text = pf_denia_breakdown_site_2_keep_sealed_reply }
+    desc = { trigger = { has_country_flag = pf_c_site2_civic_destroyed } text = pf_denia_breakdown_site_2_burn_reply }
+    picture = GFX_pf_c_archive_feedback2
+    option = { name = pf_denia_breakdown_site_report_ack }
+}
+
+country_event = {
+    id = pf_c.183
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_edict_finale_title
+    desc = pf_denia_breakdown_scene_edict_finale_desc
+    picture = Phrolova_events_yansuan
+    option = { name = pf_denia_breakdown_finale_edict_close }
+}

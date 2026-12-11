@@ -47,8 +47,8 @@ country_event = {
 
  
  is_triggered_only = yes
- title = Phrolova_event.2.name
- desc = Phrolova_event.2.desc
+ title = pf_phrolova_recruit_title
+ desc = pf_phrolova_recruit_desc
  picture = GFX_leader_recruitment_bg_renowned
  trigger = { is_ai = no NOT = { has_country_flag = researched_leaders_Phrolova } }
 
@@ -56,13 +56,13 @@ country_event = {
  event_window_type = leader_recruit
  auto_opens = yes
  picture_event_data = { portrait = event_target:pf_speaker room = shroud_room }
-option = { name = PF17_branch_phrolova trigger = { NOT = { has_country_flag = pf17_question_phrolova } } response_text = PF17_branch_phrolova_reply is_dialog_only = yes set_country_flag = pf17_question_phrolova }
-option = { name = PF17_branch_phrolova_0 trigger = { has_country_flag = pf17_question_phrolova } response_text = PF17_branch_phrolova_0_reply is_dialog_only = yes }
-option = { name = PF17_branch_phrolova_1 trigger = { has_country_flag = pf17_question_phrolova } response_text = PF17_branch_phrolova_1_reply is_dialog_only = yes }
-option = { name = PF17_branch_phrolova_back trigger = { has_country_flag = pf17_question_phrolova } response_text = PF17_branch_phrolova_back_reply is_dialog_only = yes remove_country_flag = pf17_question_phrolova }
-option = { name = PF17_phrolova_q0 trigger = { NOT = { has_country_flag = pf17_question_phrolova } } response_text = PF17_phrolova_q0_reply is_dialog_only = yes }
-option = { name = PF17_phrolova_q1 trigger = { NOT = { has_country_flag = pf17_question_phrolova } } response_text = PF17_phrolova_q1_reply is_dialog_only = yes }
-option = { name = PF17_phrolova_q2 trigger = { NOT = { has_country_flag = pf17_question_phrolova } } response_text = PF17_phrolova_q2_reply is_dialog_only = yes }
+option = { name = pf_phrolova_branch trigger = { NOT = { has_country_flag = pf17_question_phrolova } } response_text = pf_phrolova_branch_reply is_dialog_only = yes set_country_flag = pf17_question_phrolova }
+option = { name = pf_phrolova_branch_0 trigger = { has_country_flag = pf17_question_phrolova } response_text = pf_phrolova_branch_0_reply is_dialog_only = yes }
+option = { name = pf_phrolova_branch_1 trigger = { has_country_flag = pf17_question_phrolova } response_text = pf_phrolova_branch_1_reply is_dialog_only = yes }
+option = { name = pf_phrolova_branch_back trigger = { has_country_flag = pf17_question_phrolova } response_text = pf_phrolova_branch_back_reply is_dialog_only = yes remove_country_flag = pf17_question_phrolova }
+option = { name = pf_phrolova_q0 trigger = { NOT = { has_country_flag = pf17_question_phrolova } } response_text = pf_phrolova_q0_reply is_dialog_only = yes }
+option = { name = pf_phrolova_q1 trigger = { NOT = { has_country_flag = pf17_question_phrolova } } response_text = pf_phrolova_q1_reply is_dialog_only = yes }
+option = { name = pf_phrolova_q2 trigger = { NOT = { has_country_flag = pf17_question_phrolova } } response_text = pf_phrolova_q2_reply is_dialog_only = yes }
 
  option = { name = PF_recruit tag = hire_leader hidden_effect = { pf_hire_phrolova = yes country_event = {
  id = Phrolova_event.3
@@ -82,12 +82,12 @@ immediate = { set_country_flag = researched_leaders_Phrolova create_Phrolova_lea
 country_event = {
  id = Phrolova_event.201
  is_triggered_only = yes
- title = Phrolova_event.201.name
- desc = Phrolova_event.201.desc
+ title = pf_phrolova_edict_contact
+ desc = pf_phrolova_contact_desc
  picture = GFX_leader_recruitment_bg_renowned
  diplomatic = yes
  event_window_type = leader_conversation
- custom_gui_option = pf_character_conversation_option
+ custom_gui_option = pf_contact_menu_option
  picture_event_data = {
   portrait = event_target:pf_speaker
   tooltip = no
@@ -113,7 +113,7 @@ country_event = {
   }
  }
  option = {
-  name = PF_full_201_3
+  name = pf_phrolova_full_201_3
   trigger = {
    has_Phrolova_leader = yes
   }
@@ -126,7 +126,7 @@ country_event = {
  option = {
   name = PF_CONTACT_BYE
  }
- custom_gui = pf_phrolova_conversation
+ custom_gui = pf_phrolova_contact_menu
 }
 
 country_event = {
@@ -135,7 +135,7 @@ country_event = {
   pf_speaker_phrolova = yes
  }
  is_triggered_only = yes
- title = Phrolova_event.210.name
+ title = pf_phrolova_topic_recent_days_title
  picture = GFX_leader_recruitment_bg_renowned
  desc = {
   trigger = {
@@ -143,7 +143,7 @@ country_event = {
     has_country_flag = Phrolova_bond_1
    }
   }
-  text = PF_daily_0_0
+  text = pf_phrolova_daily_0_0
  }
  diplomatic = yes
  event_window_type = leader_conversation
@@ -153,7 +153,7 @@ country_event = {
   tooltip = no
  }
  option = {
-  name = PF_daily_0_0_a
+  name = pf_phrolova_daily_0_0_a
   trigger = {
    NOT = {
     has_country_flag = Phrolova_bond_1
@@ -172,10 +172,10 @@ country_event = {
     has_country_flag = Phrolova_bond_2
    }
   }
-  text = PF_daily_1_0
+  text = pf_phrolova_daily_1_0
  }
  option = {
-  name = PF_daily_1_0_a
+  name = pf_phrolova_daily_1_0_a
   trigger = {
    has_country_flag = Phrolova_bond_1
    NOT = {
@@ -195,10 +195,10 @@ country_event = {
     has_country_flag = Phrolova_bond_3
    }
   }
-  text = PF_daily_2_0
+  text = pf_phrolova_daily_2_0
  }
  option = {
-  name = PF_daily_2_0_a
+  name = pf_phrolova_daily_2_0_a
   trigger = {
    has_country_flag = Phrolova_bond_2
    NOT = {
@@ -218,10 +218,10 @@ country_event = {
     has_country_flag = Phrolova_bond_4
    }
   }
-  text = PF_daily_3_0
+  text = pf_phrolova_daily_3_0
  }
  option = {
-  name = PF_daily_3_0_a
+  name = pf_phrolova_daily_3_0_a
   trigger = {
    has_country_flag = Phrolova_bond_3
    NOT = {
@@ -241,10 +241,10 @@ country_event = {
     has_country_flag = Phrolova_bond_5
    }
   }
-  text = PF_daily_4_0
+  text = pf_phrolova_daily_4_0
  }
  option = {
-  name = PF_daily_4_0_a
+  name = pf_phrolova_daily_4_0_a
   trigger = {
    has_country_flag = Phrolova_bond_4
    NOT = {
@@ -261,10 +261,10 @@ country_event = {
   trigger = {
    has_country_flag = Phrolova_bond_5
   }
-  text = PF_daily_5_0
+  text = pf_phrolova_daily_5_0
  }
  option = {
-  name = PF_daily_5_0_a
+  name = pf_phrolova_daily_5_0_a
   trigger = {
    has_country_flag = Phrolova_bond_5
   }
@@ -282,34 +282,30 @@ country_event = {
  
  immediate = { pf_speaker_phrolova = yes   }
  is_triggered_only = yes
- title = Phrolova_event.211.name
+ title = pf_phrolova_topic_interlude_title
  picture = GFX_leader_recruitment_bg_renowned
 
-desc = { trigger = { NOT = { has_country_flag = Phrolova_bond_1 } } text = PF_daily_0_1 }
  event_window_type = leader_conversation
  custom_gui_option = pf_character_conversation_option
  picture_event_data = { portrait = event_target:pf_speaker tooltip = no }
- option = { name = PF_daily_0_1_a trigger = { NOT = { has_country_flag = Phrolova_bond_1 } } hidden_effect = { country_event = {
+desc = { trigger = { has_country_flag = Phrolova_bond_1 NOT = { has_country_flag = Phrolova_bond_2 } } text = pf_phrolova_daily_1_1 }
+ option = { name = pf_phrolova_daily_1_1_a trigger = { has_country_flag = Phrolova_bond_1 NOT = { has_country_flag = Phrolova_bond_2 } } hidden_effect = { country_event = {
  id = Phrolova_event.202
   } } }
-desc = { trigger = { has_country_flag = Phrolova_bond_1 NOT = { has_country_flag = Phrolova_bond_2 } } text = PF_daily_1_1 }
- option = { name = PF_daily_1_1_a trigger = { has_country_flag = Phrolova_bond_1 NOT = { has_country_flag = Phrolova_bond_2 } } hidden_effect = { country_event = {
+desc = { trigger = { has_country_flag = Phrolova_bond_2 NOT = { has_country_flag = Phrolova_bond_3 } } text = pf_phrolova_daily_2_1 }
+ option = { name = pf_phrolova_daily_2_1_a trigger = { has_country_flag = Phrolova_bond_2 NOT = { has_country_flag = Phrolova_bond_3 } } hidden_effect = { country_event = {
  id = Phrolova_event.202
   } } }
-desc = { trigger = { has_country_flag = Phrolova_bond_2 NOT = { has_country_flag = Phrolova_bond_3 } } text = PF_daily_2_1 }
- option = { name = PF_daily_2_1_a trigger = { has_country_flag = Phrolova_bond_2 NOT = { has_country_flag = Phrolova_bond_3 } } hidden_effect = { country_event = {
+desc = { trigger = { has_country_flag = Phrolova_bond_3 NOT = { has_country_flag = Phrolova_bond_4 } } text = pf_phrolova_daily_3_1 }
+ option = { name = pf_phrolova_daily_3_1_a trigger = { has_country_flag = Phrolova_bond_3 NOT = { has_country_flag = Phrolova_bond_4 } } hidden_effect = { country_event = {
  id = Phrolova_event.202
   } } }
-desc = { trigger = { has_country_flag = Phrolova_bond_3 NOT = { has_country_flag = Phrolova_bond_4 } } text = PF_daily_3_1 }
- option = { name = PF_daily_3_1_a trigger = { has_country_flag = Phrolova_bond_3 NOT = { has_country_flag = Phrolova_bond_4 } } hidden_effect = { country_event = {
+desc = { trigger = { has_country_flag = Phrolova_bond_4 NOT = { has_country_flag = Phrolova_bond_5 } } text = pf_phrolova_daily_4_1 }
+ option = { name = pf_phrolova_daily_4_1_a trigger = { has_country_flag = Phrolova_bond_4 NOT = { has_country_flag = Phrolova_bond_5 } } hidden_effect = { country_event = {
  id = Phrolova_event.202
   } } }
-desc = { trigger = { has_country_flag = Phrolova_bond_4 NOT = { has_country_flag = Phrolova_bond_5 } } text = PF_daily_4_1 }
- option = { name = PF_daily_4_1_a trigger = { has_country_flag = Phrolova_bond_4 NOT = { has_country_flag = Phrolova_bond_5 } } hidden_effect = { country_event = {
- id = Phrolova_event.202
-  } } }
-desc = { trigger = { has_country_flag = Phrolova_bond_5 } text = PF_daily_5_1 }
- option = { name = PF_daily_5_1_a trigger = { has_country_flag = Phrolova_bond_5 } hidden_effect = { country_event = {
+desc = { trigger = { has_country_flag = Phrolova_bond_5 } text = pf_phrolova_daily_5_1 }
+ option = { name = pf_phrolova_daily_5_1_a trigger = { has_country_flag = Phrolova_bond_5 } hidden_effect = { country_event = {
  id = Phrolova_event.202
   } } }
 
@@ -322,58 +318,14 @@ country_event = {
   pf_speaker_phrolova = yes
  }
  is_triggered_only = yes
- title = Phrolova_event.212.name
+ title = pf_phrolova_topic_collection_title
  picture = GFX_leader_recruitment_bg_renowned
- desc = {
-  trigger = {
-   NOT = {
-    has_country_flag = Phrolova_bond_1
-   }
-  }
-  text = PF_daily_0_2
- }
  diplomatic = yes
  event_window_type = leader_conversation
  custom_gui_option = pf_character_conversation_option
  picture_event_data = {
   portrait = event_target:pf_speaker
   tooltip = no
- }
- option = {
-  name = PF_daily_0_2_a
-  trigger = {
-   NOT = {
-    has_country_flag = Phrolova_bond_1
-   }
-  }
-  hidden_effect = {
-   country_event = {
-    id = Phrolova_event.202
-   }
-  }
- }
- desc = {
-  trigger = {
-   has_country_flag = Phrolova_bond_1
-   NOT = {
-    has_country_flag = Phrolova_bond_2
-   }
-  }
-  text = PF_daily_1_2
- }
- option = {
-  name = PF_daily_1_2_a
-  trigger = {
-   has_country_flag = Phrolova_bond_1
-   NOT = {
-    has_country_flag = Phrolova_bond_2
-   }
-  }
-  hidden_effect = {
-   country_event = {
-    id = Phrolova_event.202
-   }
-  }
  }
  desc = {
   trigger = {
@@ -382,10 +334,10 @@ country_event = {
     has_country_flag = Phrolova_bond_3
    }
   }
-  text = PF_daily_2_2
+  text = pf_phrolova_daily_2_2
  }
  option = {
-  name = PF_daily_2_2_a
+  name = pf_phrolova_daily_2_2_a
   trigger = {
    has_country_flag = Phrolova_bond_2
    NOT = {
@@ -405,10 +357,10 @@ country_event = {
     has_country_flag = Phrolova_bond_4
    }
   }
-  text = PF_daily_3_2
+  text = pf_phrolova_daily_3_2
  }
  option = {
-  name = PF_daily_3_2_a
+  name = pf_phrolova_daily_3_2_a
   trigger = {
    has_country_flag = Phrolova_bond_3
    NOT = {
@@ -428,10 +380,10 @@ country_event = {
     has_country_flag = Phrolova_bond_5
    }
   }
-  text = PF_daily_4_2
+  text = pf_phrolova_daily_4_2
  }
  option = {
-  name = PF_daily_4_2_a
+  name = pf_phrolova_daily_4_2_a
   trigger = {
    has_country_flag = Phrolova_bond_4
    NOT = {
@@ -448,10 +400,10 @@ country_event = {
   trigger = {
    has_country_flag = Phrolova_bond_5
   }
-  text = PF_daily_5_2
+  text = pf_phrolova_daily_5_2
  }
  option = {
-  name = PF_daily_5_2_a
+  name = pf_phrolova_daily_5_2_a
   trigger = {
    has_country_flag = Phrolova_bond_5
   }
@@ -469,81 +421,14 @@ country_event = {
   pf_speaker_phrolova = yes
  }
  is_triggered_only = yes
- title = Phrolova_event.213.name
+ title = pf_phrolova_topic_companions_title
  picture = GFX_leader_recruitment_bg_renowned
- desc = {
-  trigger = {
-   NOT = {
-    has_country_flag = Phrolova_bond_1
-   }
-  }
-  text = PF_daily_0_3
- }
  diplomatic = yes
  event_window_type = leader_conversation
  custom_gui_option = pf_character_conversation_option
  picture_event_data = {
   portrait = event_target:pf_speaker
   tooltip = no
- }
- option = {
-  name = PF_daily_0_3_a
-  trigger = {
-   NOT = {
-    has_country_flag = Phrolova_bond_1
-   }
-  }
-  hidden_effect = {
-   country_event = {
-    id = Phrolova_event.202
-   }
-  }
- }
- desc = {
-  trigger = {
-   has_country_flag = Phrolova_bond_1
-   NOT = {
-    has_country_flag = Phrolova_bond_2
-   }
-  }
-  text = PF_daily_1_3
- }
- option = {
-  name = PF_daily_1_3_a
-  trigger = {
-   has_country_flag = Phrolova_bond_1
-   NOT = {
-    has_country_flag = Phrolova_bond_2
-   }
-  }
-  hidden_effect = {
-   country_event = {
-    id = Phrolova_event.202
-   }
-  }
- }
- desc = {
-  trigger = {
-   has_country_flag = Phrolova_bond_2
-   NOT = {
-    has_country_flag = Phrolova_bond_3
-   }
-  }
-  text = PF_daily_2_3
- }
- option = {
-  name = PF_daily_2_3_a
-  trigger = {
-   has_country_flag = Phrolova_bond_2
-   NOT = {
-    has_country_flag = Phrolova_bond_3
-   }
-  }
-  hidden_effect = {
-   country_event = {
-    id = Phrolova_event.202
-   }
-  }
  }
  desc = {
   trigger = {
@@ -552,10 +437,10 @@ country_event = {
     has_country_flag = Phrolova_bond_4
    }
   }
-  text = PF_daily_3_3
+  text = pf_phrolova_daily_3_3
  }
  option = {
-  name = PF_daily_3_3_a
+  name = pf_phrolova_daily_3_3_a
   trigger = {
    has_country_flag = Phrolova_bond_3
    NOT = {
@@ -575,10 +460,10 @@ country_event = {
     has_country_flag = Phrolova_bond_5
    }
   }
-  text = PF_daily_4_3
+  text = pf_phrolova_daily_4_3
  }
  option = {
-  name = PF_daily_4_3_a
+  name = pf_phrolova_daily_4_3_a
   trigger = {
    has_country_flag = Phrolova_bond_4
    NOT = {
@@ -595,10 +480,10 @@ country_event = {
   trigger = {
    has_country_flag = Phrolova_bond_5
   }
-  text = PF_daily_5_3
+  text = pf_phrolova_daily_5_3
  }
  option = {
-  name = PF_daily_5_3_a
+  name = pf_phrolova_daily_5_3_a
   trigger = {
    has_country_flag = Phrolova_bond_5
   }
@@ -616,7 +501,7 @@ country_event = {
   pf_speaker_phrolova = yes
  }
  is_triggered_only = yes
- title = Phrolova_event.215.name
+ title = pf_phrolova_topic_aside_title
  picture = GFX_leader_recruitment_bg_renowned
  desc = {
   trigger = {
@@ -624,7 +509,7 @@ country_event = {
     has_country_flag = Phrolova_bond_1
    }
   }
-  text = PF_daily_0_4
+  text = pf_phrolova_daily_0_4
  }
  diplomatic = yes
  event_window_type = leader_conversation
@@ -634,7 +519,7 @@ country_event = {
   tooltip = no
  }
  option = {
-  name = PF_daily_0_4_a
+  name = pf_phrolova_daily_0_4_a
   trigger = {
    NOT = {
     has_country_flag = Phrolova_bond_1
@@ -653,10 +538,10 @@ country_event = {
     has_country_flag = Phrolova_bond_2
    }
   }
-  text = PF_daily_1_4
+  text = pf_phrolova_daily_1_4
  }
  option = {
-  name = PF_daily_1_4_a
+  name = pf_phrolova_daily_1_4_a
   trigger = {
    has_country_flag = Phrolova_bond_1
    NOT = {
@@ -676,10 +561,10 @@ country_event = {
     has_country_flag = Phrolova_bond_3
    }
   }
-  text = PF_daily_2_4
+  text = pf_phrolova_daily_2_4
  }
  option = {
-  name = PF_daily_2_4_a
+  name = pf_phrolova_daily_2_4_a
   trigger = {
    has_country_flag = Phrolova_bond_2
    NOT = {
@@ -699,10 +584,10 @@ country_event = {
     has_country_flag = Phrolova_bond_4
    }
   }
-  text = PF_daily_3_4
+  text = pf_phrolova_daily_3_4
  }
  option = {
-  name = PF_daily_3_4_a
+  name = pf_phrolova_daily_3_4_a
   trigger = {
    has_country_flag = Phrolova_bond_3
    NOT = {
@@ -722,10 +607,10 @@ country_event = {
     has_country_flag = Phrolova_bond_5
    }
   }
-  text = PF_daily_4_4
+  text = pf_phrolova_daily_4_4
  }
  option = {
-  name = PF_daily_4_4_a
+  name = pf_phrolova_daily_4_4_a
   trigger = {
    has_country_flag = Phrolova_bond_4
    NOT = {
@@ -742,10 +627,10 @@ country_event = {
   trigger = {
    has_country_flag = Phrolova_bond_5
   }
-  text = PF_daily_5_4
+  text = pf_phrolova_daily_5_4
  }
  option = {
-  name = PF_daily_5_4_a
+  name = pf_phrolova_daily_5_4_a
   trigger = {
    has_country_flag = Phrolova_bond_5
   }
@@ -866,8 +751,8 @@ country_event = {
   pf_speaker_phrolova = yes
  }
  is_triggered_only = yes
- title = Phrolova_event.231.name
- desc = Phrolova_event.231.desc
+ title = pf_phrolova_bond_visit_title
+ desc = pf_phrolova_bond_visit_desc
  picture = GFX_leader_recruitment_bg_renowned
  diplomatic = yes
  event_window_type = leader_conversation
@@ -908,7 +793,7 @@ country_event = {
      has_country_flag = Phrolova_bond_1
     }
    }
-   custom_tooltip = PF49_RES_energy_2000_minerals_1500_unity_500
+   custom_tooltip = pf_phrolova_res_energy_2000_minerals_1500_unity_500
   }
  }
 }
@@ -921,8 +806,8 @@ country_event = {
   pf_speaker_phrolova = yes
  }
  is_triggered_only = yes
- title = Phrolova_event.232.name
- desc = Phrolova_event.232.desc
+ title = pf_phrolova_bond_rhythm_title
+ desc = pf_phrolova_bond_rhythm_desc
  picture = GFX_leader_recruitment_bg_renowned
  diplomatic = yes
  event_window_type = leader_conversation
@@ -965,7 +850,7 @@ country_event = {
      has_country_flag = Phrolova_bond_2
     }
    }
-   custom_tooltip = PF49_RES_energy_2000_minerals_1500_unity_500
+   custom_tooltip = pf_phrolova_res_energy_2000_minerals_1500_unity_500
   }
  }
 }
@@ -978,8 +863,8 @@ country_event = {
   pf_speaker_phrolova = yes
  }
  is_triggered_only = yes
- title = Phrolova_event.233.name
- desc = Phrolova_event.233.desc
+ title = pf_phrolova_bond_answer_title
+ desc = pf_phrolova_bond_answer_desc
  picture = GFX_leader_recruitment_bg_renowned
  diplomatic = yes
  event_window_type = leader_conversation
@@ -1014,7 +899,7 @@ country_event = {
    }
    pf_begin_solaris_wait = yes
   }
-  custom_tooltip = PF_PHX_BOND3_TT
+  custom_tooltip = pf_phrolova_bond3_tt
  
  
 
@@ -1027,7 +912,7 @@ country_event = {
      has_country_flag = Phrolova_bond_3
     }
    }
-   custom_tooltip = PF49_RES_energy_2000_minerals_1500_unity_500
+   custom_tooltip = pf_phrolova_res_energy_2000_minerals_1500_unity_500
   }
  }
 }
@@ -1040,8 +925,8 @@ country_event = {
   pf_speaker_phrolova = yes
  }
  is_triggered_only = yes
- title = Phrolova_event.234.name
- desc = Phrolova_event.234.desc
+ title = pf_phrolova_reserved_seat_title
+ desc = pf_phrolova_reserved_seat_desc
  picture = GFX_leader_recruitment_bg_renowned
  diplomatic = yes
  event_window_type = leader_conversation
@@ -1052,7 +937,7 @@ country_event = {
  }
  option = {
   name = PF_bond_4_a
-  custom_tooltip = PF_PHX_HOME_REWARD_TT
+  custom_tooltip = pf_phrolova_home_reward_tt
   hidden_effect = {
    if = {
     limit = {
@@ -1088,7 +973,7 @@ country_event = {
      has_country_flag = pf075_home_awarded
     }
    }
-   custom_tooltip = PF49_RES_energy_2000_minerals_1500_unity_500
+   custom_tooltip = pf_phrolova_res_energy_2000_minerals_1500_unity_500
   }
  }
 }
@@ -1107,8 +992,8 @@ country_event = {
   pf_speaker_phrolova = yes
  }
  is_triggered_only = yes
- title = Phrolova_event.235.name
- desc = Phrolova_event.235.desc
+ title = pf_phrolova_finale_title
+ desc = pf_phrolova_finale_desc
  picture = GFX_leader_recruitment_bg_renowned
  diplomatic = yes
  event_window_type = leader_conversation
@@ -1119,7 +1004,7 @@ country_event = {
  }
  option = {
   name = PF_bond_5_a
-  custom_tooltip = PF_PHX_GRAND_REWARD_TT
+  custom_tooltip = pf_phrolova_grand_reward_tt
   hidden_effect = {
    if = {
     limit = {
@@ -1151,19 +1036,19 @@ country_event = {
   pf_speaker_phrolova = yes
  }
  is_triggered_only = yes
- title = Phrolova_event.250.name
- desc = Phrolova_event.802.desc
+ title = pf_phrolova_outfits_title
+ desc = pf_phrolova_outfits_desc
  picture = GFX_leader_recruitment_bg_renowned
  diplomatic = yes
  event_window_type = leader_conversation
- custom_gui_option = pf_character_conversation_option
+ custom_gui_option = pf_contact_menu_option
  picture_event_data = {
   portrait = event_target:pf_speaker
   tooltip = no
  }
  option = {
   name = PF_portrait_0
-  custom_tooltip = PF48_OUTFIT
+  custom_tooltip = pf_phrolova_outfit
   trigger = {
    always = yes
   }
@@ -1175,7 +1060,7 @@ country_event = {
  }
  option = {
   name = PF_portrait_1
-  custom_tooltip = PF48_OUTFIT
+  custom_tooltip = pf_phrolova_outfit
   hidden_effect = {
    remove_country_flag = pf_portrait_1
    remove_country_flag = pf_portrait_2
@@ -1188,7 +1073,7 @@ country_event = {
  }
  option = {
   name = PF_portrait_2
-  custom_tooltip = PF48_OUTFIT
+  custom_tooltip = pf_phrolova_outfit
   hidden_effect = {
    remove_country_flag = pf_portrait_1
    remove_country_flag = pf_portrait_2
@@ -1207,19 +1092,19 @@ country_event = {
    }
   }
  }
- custom_gui = pf_phrolova_conversation
+ custom_gui = pf_phrolova_contact_menu
 }
 country_event = {
  id = Phrolova_event.5
 
  
  is_triggered_only = yes
- title = Phrolova_event.5.name
- desc = Phrolova_event.5.desc
+ title = pf_phrolova_duties_title
+ desc = pf_phrolova_duties_desc
  picture = Phrolova_events_jieguan
 
- option = { name = PF_ruler custom_tooltip = PF48_APPOINT trigger = { has_Phrolova_leader = yes NOT = { ruler = { has_leader_flag = Phrolova_scientist } } } hidden_effect = { add_Phrolova_leader_ruler = yes } }
- option = { name = PF_restore_ruler custom_tooltip = PF48_SUCCESSOR trigger = { ruler = { has_leader_flag = Phrolova_scientist } any_owned_leader = { NOT = { has_leader_flag = Phrolova_scientist } } } hidden_effect = { remove_Phrolova_leader_ruler = yes } }
+ option = { name = PF_ruler custom_tooltip = pf_phrolova_appoint trigger = { has_Phrolova_leader = yes NOT = { ruler = { has_leader_flag = Phrolova_scientist } } } hidden_effect = { add_Phrolova_leader_ruler = yes } }
+ option = { name = PF_restore_ruler custom_tooltip = pf_phrolova_successor trigger = { ruler = { has_leader_flag = Phrolova_scientist } any_owned_leader = { NOT = { has_leader_flag = Phrolova_scientist } } } hidden_effect = { remove_Phrolova_leader_ruler = yes } }
  option = { name = PF_back hidden_effect = { country_event = {
  id = Phrolova_event.201
   } } }
@@ -1250,8 +1135,8 @@ country_event = {
 
  
  is_triggered_only = yes
- title = Phrolova_event.401.name
- desc = Phrolova_event.401.desc
+ title = pf_phrolova_duties_declined_title
+ desc = pf_phrolova_duties_declined_desc
  picture = Phrolova_events_bushi
 
  option = { name = PF_close }
@@ -1294,17 +1179,6 @@ immediate = {
 }
 }
 country_event = {
- id = Phrolova_event.6
-
- 
- is_triggered_only = yes
- hide_window = yes
-
-immediate = { country_event = {
- id = Phrolova_event.260
-  } }
-}
-country_event = {
  id = Phrolova_event.301
 
  
@@ -1321,12 +1195,12 @@ country_event = {
   pf_speaker_phrolova = yes
  }
  is_triggered_only = yes
- title = Phrolova_event.202.name
+ title = pf_contact_chat_title
  desc = Phrolova_event.202.desc
  picture = GFX_leader_recruitment_bg_renowned
  diplomatic = yes
  event_window_type = leader_conversation
- custom_gui_option = pf_character_conversation_option
+ custom_gui_option = pf_contact_menu_option
  picture_event_data = {
   portrait = event_target:pf_speaker
   tooltip = no
@@ -1343,7 +1217,16 @@ country_event = {
   }
  }
  option = {
-  name = PF17_phrolova_contact_q0
+  name = pf_denia_breakdown_phrolova_topic_menu
+  trigger = {
+   pf_c_active = yes
+   has_country_flag = pf_c_met
+   has_Phrolova_leader = yes
+  }
+  hidden_effect = { country_event = { id = pf_c.620 } }
+ }
+ option = {
+  name = pf_phrolova_contact_q0
   hidden_effect = {
    country_event = {
     id = Phrolova_event.11970
@@ -1359,7 +1242,7 @@ country_event = {
   }
  }
  option = {
-  name = PF17_phrolova_contact_q1
+  name = pf_phrolova_contact_q1
   hidden_effect = {
    country_event = {
     id = Phrolova_event.11971
@@ -1438,7 +1321,7 @@ country_event = {
   }
  }
  option = {
-  name = PF_PHX_RESUME
+  name = pf_phrolova_resume
   trigger = {
    OR = {
     has_country_flag = pf075_home_running
@@ -1451,7 +1334,12 @@ country_event = {
    }
   }
  }
- custom_gui = pf_phrolova_conversation
+ option = {
+  name = pf_phrolova_corner_topic
+  trigger = { pf_corner_available = yes NOT = { has_active_event = { pf_corner.1 } } }
+  hidden_effect = { country_event = { id = pf_corner.1 } }
+ }
+ custom_gui = pf_phrolova_contact_menu
 }
 
 country_event = {
@@ -1460,23 +1348,23 @@ country_event = {
  immediate = { pf_speaker_phrolova = yes }
 
  is_triggered_only = yes
- title = Phrolova_event.216.name
+ title = pf_phrolova_topic_past_title
  picture = GFX_leader_recruitment_bg_renowned
  event_window_type = leader_conversation
  custom_gui_option = pf_character_conversation_option
  picture_event_data = { portrait = event_target:pf_speaker tooltip = no }
- desc = { trigger = { NOT = { has_country_flag = Phrolova_bond_1 } } text = PF17_phrolova_d04_0 }
- option = { name = PF17_phrolova_d04_0_a trigger = { NOT = { has_country_flag = Phrolova_bond_1 } } hidden_effect = { country_event = { id = Phrolova_event.202 } } }
- desc = { trigger = { has_country_flag = Phrolova_bond_1 NOT = { has_country_flag = Phrolova_bond_2 } } text = PF17_phrolova_d04_1 }
- option = { name = PF17_phrolova_d04_1_a trigger = { has_country_flag = Phrolova_bond_1 NOT = { has_country_flag = Phrolova_bond_2 } } hidden_effect = { country_event = { id = Phrolova_event.202 } } }
- desc = { trigger = { has_country_flag = Phrolova_bond_2 NOT = { has_country_flag = Phrolova_bond_3 } } text = PF17_phrolova_d04_2 }
- option = { name = PF17_phrolova_d04_2_a trigger = { has_country_flag = Phrolova_bond_2 NOT = { has_country_flag = Phrolova_bond_3 } } hidden_effect = { country_event = { id = Phrolova_event.202 } } }
- desc = { trigger = { has_country_flag = Phrolova_bond_3 NOT = { has_country_flag = Phrolova_bond_4 } } text = PF17_phrolova_d04_3 }
- option = { name = PF17_phrolova_d04_3_a trigger = { has_country_flag = Phrolova_bond_3 NOT = { has_country_flag = Phrolova_bond_4 } } hidden_effect = { country_event = { id = Phrolova_event.202 } } }
- desc = { trigger = { has_country_flag = Phrolova_bond_4 NOT = { has_country_flag = Phrolova_bond_5 } } text = PF17_phrolova_d04_4 }
- option = { name = PF17_phrolova_d04_4_a trigger = { has_country_flag = Phrolova_bond_4 NOT = { has_country_flag = Phrolova_bond_5 } } hidden_effect = { country_event = { id = Phrolova_event.202 } } }
- desc = { trigger = { has_country_flag = Phrolova_bond_5 } text = PF17_phrolova_d04_5 }
- option = { name = PF17_phrolova_d04_5_a trigger = { has_country_flag = Phrolova_bond_5 } hidden_effect = { country_event = { id = Phrolova_event.202 } } }
+ desc = { trigger = { NOT = { has_country_flag = Phrolova_bond_1 } } text = pf_phrolova_d04_0 }
+ option = { name = pf_phrolova_d04_0_a trigger = { NOT = { has_country_flag = Phrolova_bond_1 } } hidden_effect = { country_event = { id = Phrolova_event.202 } } }
+ desc = { trigger = { has_country_flag = Phrolova_bond_1 NOT = { has_country_flag = Phrolova_bond_2 } } text = pf_phrolova_d04_1 }
+ option = { name = pf_phrolova_d04_1_a trigger = { has_country_flag = Phrolova_bond_1 NOT = { has_country_flag = Phrolova_bond_2 } } hidden_effect = { country_event = { id = Phrolova_event.202 } } }
+ desc = { trigger = { has_country_flag = Phrolova_bond_2 NOT = { has_country_flag = Phrolova_bond_3 } } text = pf_phrolova_d04_2 }
+ option = { name = pf_phrolova_d04_2_a trigger = { has_country_flag = Phrolova_bond_2 NOT = { has_country_flag = Phrolova_bond_3 } } hidden_effect = { country_event = { id = Phrolova_event.202 } } }
+ desc = { trigger = { has_country_flag = Phrolova_bond_3 NOT = { has_country_flag = Phrolova_bond_4 } } text = pf_phrolova_d04_3 }
+ option = { name = pf_phrolova_d04_3_a trigger = { has_country_flag = Phrolova_bond_3 NOT = { has_country_flag = Phrolova_bond_4 } } hidden_effect = { country_event = { id = Phrolova_event.202 } } }
+ desc = { trigger = { has_country_flag = Phrolova_bond_4 NOT = { has_country_flag = Phrolova_bond_5 } } text = pf_phrolova_d04_4 }
+ option = { name = pf_phrolova_d04_4_a trigger = { has_country_flag = Phrolova_bond_4 NOT = { has_country_flag = Phrolova_bond_5 } } hidden_effect = { country_event = { id = Phrolova_event.202 } } }
+ desc = { trigger = { has_country_flag = Phrolova_bond_5 } text = pf_phrolova_d04_5 }
+ option = { name = pf_phrolova_d04_5_a trigger = { has_country_flag = Phrolova_bond_5 } hidden_effect = { country_event = { id = Phrolova_event.202 } } }
 
  custom_gui = pf_phrolova_conversation
 }

@@ -1,0 +1,91 @@
+namespace = pf_corner
+
+country_event = {
+    id = pf_corner.1
+    is_triggered_only = yes
+    title = pf_phrolova_corner_signal_title
+    desc = pf_phrolova_corner_signal_desc
+    picture = GFX_leader_recruitment_bg_renowned
+    diplomatic = yes
+    event_window_type = leader_conversation
+    custom_gui = pf_phrolova_conversation
+    custom_gui_option = pf_character_conversation_option
+    picture_event_data = { portrait = event_target:pf_speaker tooltip = no }
+    trigger = { pf_corner_available = yes }
+    immediate = { pf_speaker_phrolova = yes }
+    option = {
+        name = pf_phrolova_corner_signal_ack
+        custom_tooltip = pf_phrolova_corner_found_site
+        hidden_effect = {
+            if = {
+                limit = { pf_corner_available = yes }
+                pf_corner_create_site = yes
+            }
+        }
+    }
+}
+
+fleet_event = {
+    id = pf_corner.2
+    is_triggered_only = yes
+    archaeology = yes
+    show_sound = event_default
+    location = from
+    title = pf_phrolova_corner_chapter_one_title
+    desc = pf_phrolova_corner_chapter_one_desc
+    picture = GFX_pf_corner
+    option = { name = pf_phrolova_corner_chapter_one_ack }
+}
+
+fleet_event = {
+    id = pf_corner.3
+    is_triggered_only = yes
+    archaeology = yes
+    show_sound = event_default
+    location = from
+    title = pf_phrolova_corner_chapter_two_title
+    desc = pf_phrolova_corner_chapter_two_desc
+    picture = GFX_pf_corner
+    immediate = { from = { set_site_progress_locked = yes } }
+    option = {
+        name = pf_phrolova_corner_take_nuonuo
+        custom_tooltip = pf_phrolova_corner_get_nuonuo
+        hidden_effect = { pf_corner_award = { RELIC = r_pf_corner_nuonuo } }
+    }
+    option = {
+        name = pf_phrolova_corner_take_chirpy
+        custom_tooltip = pf_phrolova_corner_get_chirpy
+        hidden_effect = { pf_corner_award = { RELIC = r_pf_corner_chirpy } }
+    }
+    after = {
+        hidden_effect = {
+            from = {
+                if = {
+                    limit = { NOT = { has_archaeology_flag = pf_corner_choice_made } }
+                    set_current_stage = 1
+                }
+                set_site_progress_locked = no
+            }
+        }
+    }
+}
+
+country_event = {
+    id = pf_corner.10
+    is_triggered_only = yes
+    title = r_pf_corner_nuonuo
+    desc = r_pf_corner_nuonuo_desc
+    picture = GFX_pf_corner
+    option = { name = pf_phrolova_corner_feed_nuonuo }
+    after = { hidden_effect = { pf_corner_draw_relic = yes } }
+}
+
+country_event = {
+    id = pf_corner.11
+    is_triggered_only = yes
+    title = r_pf_corner_chirpy
+    desc = r_pf_corner_chirpy_desc
+    picture = GFX_pf_corner
+    option = { name = pf_phrolova_corner_feed_chirpy }
+    after = { hidden_effect = { pf_corner_draw_specimen = yes } }
+}

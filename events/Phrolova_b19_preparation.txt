@@ -1,3 +1,5 @@
+namespace = Phrolova_event
+
 country_event = {
  id = Phrolova_event.9861 is_triggered_only = yes hide_window = yes
  trigger = { has_country_flag = pf_b19_preparing NOT = { has_country_flag = pf_b19_won } }

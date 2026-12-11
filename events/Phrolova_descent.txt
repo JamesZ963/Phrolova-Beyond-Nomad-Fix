@@ -1,0 +1,492 @@
+namespace = Phrolova_event
+
+namespace = pf_descent
+
+country_event = {
+    id = pf_descent.10
+    is_triggered_only = yes
+    title = PF_DESCENT_WARNING_TITLE
+    desc = PF_DESCENT_WARNING_DESC
+    picture = GFX_leader_recruitment_bg_renowned
+    diplomatic = yes
+    event_window_type = leader_conversation
+    custom_gui = pf_scroll_dialogue_pf_descent_10
+    custom_gui_option = pf_character_conversation_option
+    picture_event_data = { portrait = event_target:pf_speaker tooltip = no }
+    trigger = { pf_descent_warning_ready = yes }
+    immediate = { pf_speaker_phrolova = yes }
+    option = {
+        name = PF_DESCENT_WARNING_REPLY
+        custom_tooltip = PF_DESCENT_WARNING_EFFECT
+        hidden_effect = {
+            if = {
+                limit = { NOT = { has_country_flag = pf_descent_started } }
+                set_country_flag = pf_descent_started
+                pf_descent_refresh_warning_journal = yes
+                set_country_flag = pf_descent_defense
+                set_country_flag = pf_descent_due
+                set_variable = { which = pf_descent_wave value = 0 }
+                pf_find_targets = yes
+                if = {
+                    limit = { exists = event_target:pf_solaris }
+                    start_situation = { type = pf_descent_situation target = event_target:pf_solaris }
+                }
+                pf_descent_check_clock = yes
+                pf_refresh_local_defense = yes
+                pf_refresh_starbase_defense = yes
+            }
+        }
+    }
+}
+
+country_event = {
+    id = pf_descent.20
+    is_triggered_only = yes
+    hide_window = yes
+    trigger = { has_country_flag = pf_descent_registered }
+    immediate = {
+        pf_descent_refresh_warning_journal = yes
+        if = {
+            limit = { pf_descent_warning_ready = yes }
+            country_event = { id = pf_descent.10 }
+        }
+        if = {
+            limit = { has_country_flag = pf_descent_defense }
+            if = {
+                limit = { NOT = { any_situation = { is_situation_type = pf_descent_situation } } }
+                pf_find_targets = yes
+                if = {
+                    limit = { exists = event_target:pf_solaris }
+                    start_situation = { type = pf_descent_situation target = event_target:pf_solaris }
+                }
+            }
+            pf_descent_check_clock = yes
+            pf_descent_check_upkeep = yes
+            pf_refresh_local_defense = yes
+            pf_refresh_starbase_defense = yes
+        }
+        if = {
+            limit = {
+                has_country_flag = pf_descent_choice_pending
+                NOT = { has_active_event = { pf_descent.105 } }
+                NOR = {
+                    has_active_event = { pf_descent.110 }
+                    has_active_event = { pf_descent.111 }
+                    has_active_event = { pf_descent.112 }
+                    has_active_event = { pf_descent.113 }
+                    has_active_event = { pf_descent.114 }
+                    has_active_event = { pf_descent.115 }
+                }
+            }
+            if = {
+                limit = { has_country_flag = pf_descent_reward_seen }
+                country_event = { id = pf_descent.110 }
+            }
+            else = { country_event = { id = pf_descent.105 } }
+        }
+        if = {
+            limit = { has_country_flag = pf_descent_outcome_pending }
+            if = {
+                limit = { has_country_flag = pf_c_signed NOT = { has_active_event = { pf_descent.116 } } }
+                country_event = { id = pf_descent.116 }
+            }
+            else_if = {
+                limit = { has_country_flag = pf_descent_d_route NOT = { has_active_event = { pf_descent.117 } } }
+                country_event = { id = pf_descent.117 }
+            }
+            else_if = {
+                limit = { has_country_flag = pf_descent_b_redirect NOT = { has_active_event = { pf_descent.118 } } }
+                country_event = { id = pf_descent.118 }
+            }
+        }
+        if = {
+            limit = {
+                has_country_flag = pf_descent_d_route
+                NOR = { has_country_flag = pf_descent_d_wait has_country_flag = pf_descent_outcome_pending }
+                check_variable = { which = pf_descent_wave value = 4 }
+                NOT = { has_country_flag = pf_descent_engaged }
+            }
+            pf_descent_spawn_due = yes
+        }
+    }
+}
+
+# Refresh the warning or convert an active situation when opening an older save.
+event = {
+    id = pf_descent.21
+    is_triggered_only = yes
+    hide_window = yes
+    immediate = {
+        every_playable_country = {
+            limit = {
+                is_ai = no
+                has_country_flag = pf_descent_registered
+                OR = {
+                    NOT = { has_country_flag = pf_descent_started }
+                    has_country_flag = pf_descent_defense
+                }
+            }
+            country_event = { id = pf_descent.20 }
+        }
+    }
+}
+
+situation_event = {
+    id = pf_descent.23
+    is_triggered_only = yes
+    hide_window = yes
+    trigger = {
+        has_situation_flag = pf_descent_single_cycle
+        owner = {
+            has_country_flag = pf_descent_engaged
+            NOT = { has_country_flag = pf_descent_due }
+            check_variable = { which = pf_descent_wave value < 4 }
+        }
+    }
+    immediate = { owner = { pf_descent_add_battle_progress = { AMOUNT = 3 } } }
+}
+
+country_event = {
+    id = pf_descent.90
+    is_triggered_only = yes
+    hide_window = yes
+    trigger = { is_country_type = pf_malevolent fromfrom = { has_fleet_flag = pf_descent_projection } }
+    immediate = {
+        fromfrom = { remove_fleet_flag = pf_descent_projection }
+        save_event_target_as = pf_descent_dead_actor
+        every_playable_country = {
+            limit = {
+                has_country_flag = pf_descent_engaged
+                event_target:pf_descent_dead_actor = { has_country_flag = pf_descent_enemy@prev }
+            }
+            change_variable = { which = pf_descent_remaining value = -1 }
+            if = {
+                limit = { check_variable = { which = pf_descent_remaining value <= 0 } }
+                pf_descent_finish_battle = yes
+            }
+        }
+    }
+}
+
+country_event = {
+    id = pf_descent.101
+    is_triggered_only = yes
+    title = PF_DESCENT_101_TITLE
+    desc = PF_DESCENT_101_DESC
+    picture = GFX_pf_art_entity_small
+    option = { name = PF_DESCENT_101_REPLY }
+}
+
+country_event = {
+    id = pf_descent.102
+    is_triggered_only = yes
+    title = PF_DESCENT_102_TITLE
+    desc = PF_DESCENT_102_DESC
+    picture = GFX_pf_art_entity_small
+    option = { name = PF_DESCENT_102_REPLY }
+}
+
+country_event = {
+    id = pf_descent.103
+    is_triggered_only = yes
+    title = PF_DESCENT_103_TITLE
+    desc = PF_DESCENT_103_DESC
+    picture = GFX_pf_art_entity_small
+    option = { name = PF_DESCENT_103_REPLY }
+}
+
+country_event = {
+    id = pf_descent.104
+    is_triggered_only = yes
+    title = PF_DESCENT_104_TITLE
+    desc = PF_DESCENT_104_DESC
+    picture = GFX_pf_art_entity_small
+    option = { name = PF_DESCENT_104_REPLY }
+}
+
+country_event = {
+    id = pf_descent.120
+    is_triggered_only = yes
+    title = PF_DESCENT_120_TITLE
+    desc = PF_DESCENT_120_DESC
+    picture = GFX_pf_art_entity_small
+    option = { name = PF_DESCENT_120_REPLY }
+}
+
+country_event = {
+    id = pf_descent.105
+    is_triggered_only = yes
+    title = PF_DESCENT_105_TITLE
+    desc = PF_DESCENT_105_DESC
+    picture = GFX_pf_c_descent_reward
+    diplomatic = yes
+    custom_gui = pf_c_cinematic_descent_reward
+    custom_gui_option = pf_cinematic_option
+    trigger = { has_country_flag = pf_descent_choice_pending }
+    option = { name = PF_DESCENT_TO_CHAMBER hidden_effect = { set_country_flag = pf_descent_reward_seen country_event = { id = pf_descent.110 } } }
+}
+
+country_event = {
+    id = pf_descent.106
+    is_triggered_only = yes
+    title = pf_denia_breakdown_projection_defeated_title
+    desc = pf_denia_breakdown_projection_defeated_desc
+    location = event_target:pf_solaris
+    picture = GFX_pf17_death
+    diplomatic = yes
+    custom_gui = pf_cinematic_death
+    custom_gui_option = pf_cinematic_option
+    option = {
+        name = pf_denia_breakdown_projection_defeated_reply
+        custom_tooltip = pf_denia_breakdown_projection_defeated_rebuild
+        add_resource = { unity = 500 }
+    }
+}
+
+country_event = {
+    id = pf_descent.110
+    is_triggered_only = yes
+    title = PF_DESCENT_110_TITLE
+    desc = PF_DESCENT_110_DESC
+    picture = GFX_evt_black_hole
+    trigger = { has_country_flag = pf_descent_choice_pending }
+    option = { name = PF_DESCENT_REVIEW_SIGN hidden_effect = { country_event = { id = pf_descent.111 } } }
+    option = {
+        name = PF_DESCENT_REVIEW_SEAL
+        allow = { custom_tooltip = { fail_text = PF_DESCENT_SEAL_LOCKED always = no } }
+        hidden_effect = {
+            if = { limit = { NOT = { has_country_flag = pf_descent_used_remnant } } country_event = { id = pf_descent.112 } }
+            else = { country_event = { id = pf_descent.114 } }
+        }
+    }
+    option = {
+        name = PF_DESCENT_REVIEW_REJECT
+        hidden_effect = {
+            if = { limit = { has_country_flag = pf_descent_used_remnant } country_event = { id = pf_descent.113 } }
+            else = { country_event = { id = pf_descent.115 } }
+        }
+    }
+}
+
+country_event = {
+    id = pf_descent.111
+    is_triggered_only = yes
+    title = PF_DESCENT_111_TITLE
+    desc = PF_DESCENT_111_DESC
+    picture = GFX_leader_recruitment_bg_renowned
+    diplomatic = yes
+    event_window_type = leader_conversation
+    custom_gui = pf_scroll_dialogue_pf_descent_111
+    custom_gui_option = pf_character_conversation_option
+    picture_event_data = { portrait = event_target:pf_speaker tooltip = no }
+    trigger = { has_country_flag = pf_descent_choice_pending }
+    immediate = { pf_speaker_phrolova = yes }
+    option = {
+        name = PF_DESCENT_SIGN
+        allow = { custom_tooltip = { fail_text = pf_denia_breakdown_route_unavailable pf_c_can_sign = yes } }
+        custom_tooltip = PF_DESCENT_SIGN_EFFECT
+        hidden_effect = {
+            if = {
+                limit = { pf_c_can_sign = yes has_country_flag = pf_descent_choice_pending }
+                set_country_flag = pf_c_signed
+                remove_country_flag = pf_descent_choice_pending
+                set_country_flag = pf_c_denia_arrival_wait
+                set_country_flag = pf_descent_outcome_pending
+                country_event = { id = pf_descent.116 }
+            }
+        }
+    }
+    option = { name = PF_DESCENT_REVIEW_BACK hidden_effect = { country_event = { id = pf_descent.110 } } }
+}
+
+country_event = {
+    id = pf_descent.112
+    is_triggered_only = yes
+    title = PF_DESCENT_112_TITLE
+    desc = PF_DESCENT_112_DESC
+    picture = GFX_leader_recruitment_bg_renowned
+    diplomatic = yes
+    event_window_type = leader_conversation
+    custom_gui = pf_scroll_dialogue_pf_descent_112
+    custom_gui_option = pf_character_conversation_option
+    picture_event_data = { portrait = event_target:pf_speaker tooltip = no }
+    trigger = { has_country_flag = pf_descent_choice_pending }
+    immediate = { pf_speaker_phrolova = yes }
+    option = {
+        name = PF_DESCENT_SEAL
+        allow = { custom_tooltip = { fail_text = PF_DESCENT_SEAL_LOCKED always = no } }
+        custom_tooltip = PF_DESCENT_SEAL_EFFECT
+        hidden_effect = {
+            if = {
+                limit = { always = no }
+                remove_country_flag = pf_descent_choice_pending
+                set_country_flag = pf_descent_d_route
+                remove_relic = r_phrolova_void_god_remnant
+                set_country_flag = pf_descent_outcome_pending
+                country_event = { id = pf_descent.117 }
+            }
+        }
+    }
+    option = { name = PF_DESCENT_REVIEW_BACK hidden_effect = { country_event = { id = pf_descent.110 } } }
+}
+
+country_event = {
+    id = pf_descent.114
+    is_triggered_only = yes
+    title = PF_DESCENT_112_TITLE
+    desc = PF_DESCENT_112_BLOCKED
+    picture = GFX_leader_recruitment_bg_renowned
+    diplomatic = yes
+    event_window_type = leader_conversation
+    custom_gui = pf_phrolova_conversation
+    custom_gui_option = pf_character_conversation_option
+    picture_event_data = { portrait = event_target:pf_speaker tooltip = no }
+    trigger = { has_country_flag = pf_descent_choice_pending }
+    immediate = { pf_speaker_phrolova = yes }
+    option = {
+        name = PF_DESCENT_SEAL
+        allow = { custom_tooltip = { fail_text = PF_DESCENT_SEAL_LOCKED always = no } }
+        custom_tooltip = PF_DESCENT_SEAL_EFFECT
+    }
+    option = { name = PF_DESCENT_REVIEW_BACK hidden_effect = { country_event = { id = pf_descent.110 } } }
+}
+
+country_event = {
+    id = pf_descent.113
+    is_triggered_only = yes
+    title = PF_DESCENT_113_TITLE
+    desc = PF_DESCENT_113_DESC
+    picture = GFX_leader_recruitment_bg_renowned
+    diplomatic = yes
+    event_window_type = leader_conversation
+    custom_gui = pf_scroll_dialogue_pf_descent_113
+    custom_gui_option = pf_character_conversation_option
+    picture_event_data = { portrait = event_target:pf_speaker tooltip = no }
+    trigger = { has_country_flag = pf_descent_choice_pending }
+    immediate = { pf_speaker_phrolova = yes }
+    option = {
+        name = PF_DESCENT_REJECT
+        allow = { custom_tooltip = { fail_text = PF_DESCENT_REJECT_UNAVAILABLE has_country_flag = pf_descent_used_remnant } }
+        custom_tooltip = PF_DESCENT_REJECT_EFFECT
+        hidden_effect = {
+            if = {
+                limit = {
+                    has_country_flag = pf_descent_choice_pending
+                    has_country_flag = pf_descent_used_remnant
+                }
+                remove_country_flag = pf_descent_choice_pending
+                set_country_flag = pf_descent_b_redirect
+                set_country_flag = pf_heart_abandoned
+                remove_relic = r_phrolova_heart
+                remove_modifier = pf_heart_active
+                remove_relic = r_phrolova_void_god_remnant
+                remove_modifier = pf_void_active
+                set_country_flag = pf_descent_outcome_pending
+                country_event = { id = pf_descent.118 }
+            }
+        }
+    }
+    option = { name = PF_DESCENT_REVIEW_BACK hidden_effect = { country_event = { id = pf_descent.110 } } }
+}
+
+country_event = {
+    id = pf_descent.115
+    is_triggered_only = yes
+    title = PF_DESCENT_113_TITLE
+    desc = PF_DESCENT_113_BLOCKED
+    picture = GFX_leader_recruitment_bg_renowned
+    diplomatic = yes
+    event_window_type = leader_conversation
+    custom_gui = pf_phrolova_conversation
+    custom_gui_option = pf_character_conversation_option
+    picture_event_data = { portrait = event_target:pf_speaker tooltip = no }
+    trigger = { has_country_flag = pf_descent_choice_pending }
+    immediate = { pf_speaker_phrolova = yes }
+    option = {
+        name = PF_DESCENT_REJECT
+        allow = { custom_tooltip = { fail_text = PF_DESCENT_REJECT_UNAVAILABLE always = no } }
+        custom_tooltip = PF_DESCENT_REJECT_EFFECT
+    }
+    option = { name = PF_DESCENT_REVIEW_BACK hidden_effect = { country_event = { id = pf_descent.110 } } }
+}
+
+country_event = {
+    id = pf_descent.119
+    is_triggered_only = yes
+    hide_window = yes
+    trigger = {
+        has_country_flag = pf_descent_d_route
+        NOT = { has_country_flag = pf_descent_engaged }
+        NOT = { has_country_flag = pf_descent_d_wait }
+        check_variable = { which = pf_descent_wave value = 4 }
+    }
+    immediate = { pf_descent_spawn_due = yes }
+}
+country_event = {
+    id = pf_descent.121
+    is_triggered_only = yes
+    title = PF_DESCENT_121_TITLE
+    desc = PF_DESCENT_121_DESC
+    picture = GFX_evt_star_chart
+    option = { name = PF_DESCENT_121_REPLY }
+}
+
+country_event = {
+    id = pf_descent.116
+    is_triggered_only = yes
+    title = PF_DESCENT_116_TITLE
+    desc = PF_DESCENT_116_DESC
+    picture = GFX_pf_c_descent_reward_small
+    trigger = { has_country_flag = pf_c_signed has_country_flag = pf_descent_outcome_pending }
+    option = {
+        name = PF_DESCENT_116_REPLY
+        hidden_effect = {
+            if = {
+                limit = { has_country_flag = pf_descent_outcome_pending }
+                remove_country_flag = pf_descent_outcome_pending
+                remove_country_flag = pf_c_denia_arrival_wait
+                set_timed_country_flag = { flag = pf_c_denia_arrival_wait days = 2 }
+                country_event = { id = pf_c.99 days = 2 }
+            }
+        }
+    }
+}
+
+country_event = {
+    id = pf_descent.117
+    is_triggered_only = yes
+    title = PF_DESCENT_117_TITLE
+    desc = PF_DESCENT_117_DESC
+    picture = GFX_pf_art_relic_1782_small
+    trigger = { has_country_flag = pf_descent_d_route has_country_flag = pf_descent_outcome_pending }
+    option = {
+        name = PF_DESCENT_117_REPLY
+        hidden_effect = {
+            if = {
+                limit = { has_country_flag = pf_descent_outcome_pending }
+                remove_country_flag = pf_descent_outcome_pending
+                set_timed_country_flag = { flag = pf_descent_d_wait days = 1800 }
+                country_event = { id = pf_descent.119 days = 1800 }
+            }
+        }
+    }
+}
+
+country_event = {
+    id = pf_descent.118
+    is_triggered_only = yes
+    title = PF_DESCENT_118_TITLE
+    desc = PF_DESCENT_118_DESC
+    picture = GFX_pf_art_heart_repaired_small
+    trigger = { has_country_flag = pf_descent_b_redirect has_country_flag = pf_descent_outcome_pending }
+    option = {
+        name = PF_DESCENT_118_REPLY
+        hidden_effect = {
+            if = {
+                limit = { has_country_flag = pf_descent_outcome_pending }
+                remove_country_flag = pf_descent_outcome_pending
+                country_event = { id = Phrolova_event.9400 }
+            }
+        }
+    }
+}

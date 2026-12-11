@@ -283,8 +283,8 @@ namespace = Phrolova_event
 country_event = {
     id = Phrolova_event.10410
     is_triggered_only = yes
-    title = PF_SK_STAGE_1_TITLE
-    desc = PF_SK_STAGE_1_DESC
+    title = pf_shorekeeper_stage_1_title
+    desc = pf_shorekeeper_stage_1_desc
     picture = GFX_leader_recruitment_bg_renowned
     event_window_type = leader_conversation
     custom_gui = pf_scroll_dialogue_10410
@@ -303,7 +303,7 @@ country_event = {
         pf_speaker_shorekeeper = yes
     }
     option = {
-        name = PF_SK_STAGE_1_APPROVE
+        name = pf_shorekeeper_stage_1_approve
         trigger = {
             NOT = {
                 has_country_flag = pf_sk_stage_1_started
@@ -325,7 +325,7 @@ country_event = {
                 }
             }
         }
-        custom_tooltip = PF_SK_STAGE_1_EFFECT
+        custom_tooltip = pf_shorekeeper_stage_1_effect
         hidden_effect = {
             if = {
                 limit = {
@@ -371,15 +371,15 @@ country_event = {
         }
     }
     option = {
-        name = PF_SK_LATER
+        name = pf_shorekeeper_later
     }
 }
 
 country_event = {
     id = Phrolova_event.10411
     is_triggered_only = yes
-    title = PF_SK_STAGE_1_DONE_TITLE
-    desc = PF_SK_STAGE_1_DONE_DESC
+    title = pf_shorekeeper_stage_1_done_title
+    desc = pf_shorekeeper_stage_1_done_desc
     picture = GFX_leader_recruitment_bg_renowned
     event_window_type = leader_conversation
     custom_gui = "pf_character_conversation"
@@ -389,7 +389,7 @@ country_event = {
     immediate = { pf_speaker_shorekeeper = yes set_country_flag = pf_sk_stage_1_done remove_country_flag = pf_sk_stage_1_started end_event_chain = pf_sk_stage_1
         pf_sk_find_solaris = yes
         begin_event_chain = { event_chain = pf_sk_central_build target = this } }
-    option = { name = PF_SK_STAGE_1_DONE_REPLY custom_tooltip = PF_SK_STAGE_1_DONE_EFFECT hidden_effect = { if = { limit = { NOT = { has_country_flag = pf_shorekeeper_bond_1 } }
+    option = { name = pf_shorekeeper_stage_1_done_reply custom_tooltip = pf_shorekeeper_stage_1_done_effect hidden_effect = { if = { limit = { NOT = { has_country_flag = pf_shorekeeper_bond_1 } }
                 set_country_flag = pf_shorekeeper_bond_pending
                 country_event = { id = Phrolova_event.9723 }
             } } }
@@ -398,8 +398,8 @@ country_event = {
 country_event = {
     id = Phrolova_event.10420
     is_triggered_only = yes
-    title = PF_SK_STAGE_2_TITLE
-    desc = PF_SK_STAGE_2_DESC
+    title = pf_shorekeeper_stage_2_title
+    desc = pf_shorekeeper_stage_2_desc
     picture = GFX_leader_recruitment_bg_renowned
     event_window_type = leader_conversation
     custom_gui = pf_scroll_dialogue_10420
@@ -418,7 +418,7 @@ country_event = {
         pf_speaker_shorekeeper = yes
     }
     option = {
-        name = PF_SK_STAGE_2_APPROVE
+        name = pf_shorekeeper_stage_2_approve
         trigger = {
             NOT = {
                 has_country_flag = pf_sk_stage_2_started
@@ -452,9 +452,9 @@ country_event = {
                 }
             }
         }
-        if = { limit = { has_country_flag = pf_sk_stage_2_funded } custom_tooltip = PF48_SK_STAGE_2_PAID }
-        else_if = { limit = { is_gestalt = yes } custom_tooltip = PF48_SK_STAGE_2_GESTALT }
-        else = { custom_tooltip = PF_SK_STAGE_2_EFFECT }
+        if = { limit = { has_country_flag = pf_sk_stage_2_funded } custom_tooltip = pf_shorekeeper_stage_2_paid }
+        else_if = { limit = { is_gestalt = yes } custom_tooltip = pf_shorekeeper_stage_2_gestalt }
+        else = { custom_tooltip = pf_shorekeeper_stage_2_effect }
         hidden_effect = {
             if = {
                 limit = {
@@ -524,15 +524,15 @@ country_event = {
         }
     }
     option = {
-        name = PF_SK_LATER
+        name = pf_shorekeeper_later
     }
 }
 
 country_event = {
     id = Phrolova_event.10421
     is_triggered_only = yes
-    title = PF_SK_STAGE_2_DONE_TITLE
-    desc = PF_SK_STAGE_2_DONE_DESC
+    title = pf_shorekeeper_stage_2_done_title
+    desc = pf_shorekeeper_stage_2_done_desc
     picture = GFX_leader_recruitment_bg_renowned
     event_window_type = leader_conversation
     custom_gui = pf_scroll_dialogue_10421
@@ -544,7 +544,7 @@ country_event = {
         add_research_option = tech_pf_blackshore_nodes
         if = { limit = { NOT = { has_technology = tech_pf_blackshore_nodes } } add_tech_progress = { tech = tech_pf_blackshore_nodes progress = 0.25 } }
         begin_event_chain = { event_chain = pf_sk_network target = this } }
-    option = { name = PF_SK_STAGE_2_DONE_REPLY custom_tooltip = PF_SK_STAGE_2_DONE_EFFECT hidden_effect = { if = { limit = { NOT = { has_country_flag = pf_shorekeeper_bond_2 } }
+    option = { name = pf_shorekeeper_stage_2_done_reply custom_tooltip = pf_shorekeeper_stage_2_done_effect hidden_effect = { if = { limit = { NOT = { has_country_flag = pf_shorekeeper_bond_2 } }
                 set_country_flag = pf_shorekeeper_bond_pending
                 country_event = { id = Phrolova_event.9723 }
             } } }
@@ -553,8 +553,8 @@ country_event = {
 country_event = {
     id = Phrolova_event.10430
     is_triggered_only = yes
-    title = PF_SK_STAGE_3_TITLE
-    desc = PF_SK_STAGE_3_DESC
+    title = pf_shorekeeper_stage_3_title
+    desc = pf_shorekeeper_stage_3_desc
     picture = GFX_leader_recruitment_bg_renowned
     event_window_type = leader_conversation
     custom_gui = pf_scroll_dialogue_10430
@@ -573,7 +573,7 @@ country_event = {
         pf_speaker_shorekeeper = yes
     }
     option = {
-        name = PF_SK_STAGE_3_APPROVE
+        name = pf_shorekeeper_stage_3_approve
         trigger = {
             NOT = {
                 has_country_flag = pf_sk_stage_3_started
@@ -595,7 +595,7 @@ country_event = {
                 }
             }
         }
-        custom_tooltip = PF_SK_STAGE_3_EFFECT
+        custom_tooltip = pf_shorekeeper_stage_3_effect
         hidden_effect = {
             if = {
                 limit = {
@@ -641,15 +641,15 @@ country_event = {
         }
     }
     option = {
-        name = PF_SK_LATER
+        name = pf_shorekeeper_later
     }
 }
 
 country_event = {
  id = Phrolova_event.10431
  is_triggered_only = yes
- title = PF_SK_STAGE_3_DONE_TITLE
- desc = PF_SK_STAGE_3_DONE_DESC
+ title = pf_shorekeeper_stage_3_done_title
+ desc = pf_shorekeeper_stage_3_done_desc
  picture = GFX_pf_sk_network
  diplomatic = yes
  custom_gui = pf_ui_pf_sk_network
@@ -662,8 +662,8 @@ country_event = {
   pf_sk_has_solaris = yes
  }
  option = {
-  name = PF_SK_STAGE_3_DONE_REPLY
-  custom_tooltip = PF_SK_STAGE_3_DONE_EFFECT
+  name = pf_shorekeeper_stage_3_done_reply
+  custom_tooltip = pf_shorekeeper_stage_3_done_effect
   hidden_effect = {
    if = {
     limit = {
@@ -702,8 +702,8 @@ country_event = {
 country_event = {
     id = Phrolova_event.10440
     is_triggered_only = yes
-    title = PF_SK_STAGE_4_TITLE
-    desc = PF_SK_STAGE_4_DESC
+    title = pf_shorekeeper_stage_4_title
+    desc = pf_shorekeeper_stage_4_desc
     picture = GFX_leader_recruitment_bg_renowned
     event_window_type = leader_conversation
     custom_gui = pf_scroll_dialogue_10440
@@ -722,7 +722,7 @@ country_event = {
         pf_speaker_shorekeeper = yes
     }
     option = {
-        name = PF_SK_STAGE_4_APPROVE
+        name = pf_shorekeeper_stage_4_approve
         trigger = {
             NOT = {
                 has_country_flag = pf_sk_stage_4_started
@@ -748,7 +748,7 @@ country_event = {
                 }
             }
         }
-        custom_tooltip = PF_SK_STAGE_4_EFFECT
+        custom_tooltip = pf_shorekeeper_stage_4_effect
         hidden_effect = {
             if = {
                 limit = {
@@ -799,15 +799,15 @@ country_event = {
         }
     }
     option = {
-        name = PF_SK_LATER
+        name = pf_shorekeeper_later
     }
 }
 
 country_event = {
     id = Phrolova_event.10441
     is_triggered_only = yes
-    title = PF_SK_STAGE_4_DONE_TITLE
-    desc = PF_SK_STAGE_4_DONE_DESC
+    title = pf_shorekeeper_stage_4_done_title
+    desc = pf_shorekeeper_stage_4_done_desc
     picture = GFX_leader_recruitment_bg_renowned
     event_window_type = leader_conversation
     custom_gui = "pf_character_conversation"
@@ -816,14 +816,14 @@ country_event = {
     trigger = { has_country_flag = pf_sk_stage_4_finished NOT = { has_country_flag = pf_sk_stage_4_done } pf_sk_has_solaris = yes }
     immediate = { pf_speaker_shorekeeper = yes set_country_flag = pf_sk_stage_4_done remove_country_flag = pf_sk_stage_4_started end_event_chain = pf_sk_stage_4
         pf_sk_refresh_network = yes }
-    option = { name = PF_SK_STAGE_4_DONE_REPLY custom_tooltip = PF_SK_STAGE_4_DONE_EFFECT hidden_effect = { country_event = { id = Phrolova_event.10442 } } }
+    option = { name = pf_shorekeeper_stage_4_done_reply custom_tooltip = pf_shorekeeper_stage_4_done_effect hidden_effect = { country_event = { id = Phrolova_event.10442 } } }
 }
 
 country_event = {
     id = Phrolova_event.10480
     is_triggered_only = yes
-    title = PF_SK_OVERVIEW_TITLE
-    desc = PF_SK_OVERVIEW_DESC
+    title = pf_shorekeeper_overview_title
+    desc = pf_shorekeeper_overview_desc
     picture = GFX_leader_recruitment_bg_renowned
     event_window_type = leader_conversation
     custom_gui = pf_character_conversation
@@ -838,9 +838,9 @@ country_event = {
     immediate = {
         pf_speaker_shorekeeper = yes
     }
-    option = { name = PF48_VIEW_NETWORK hidden_effect = { country_event = { id = Phrolova_event.11480 } } }
+    option = { name = pf_shorekeeper_view_network hidden_effect = { country_event = { id = Phrolova_event.11480 } } }
  option = {
-        name = PF_SK_STAGE_1_TITLE
+        name = pf_shorekeeper_stage_1_title
         trigger = {
             has_country_flag = pf_sk_stage_1_unlocked
             NOT = {
@@ -857,7 +857,7 @@ country_event = {
         }
     }
     option = {
-        name = PF_SK_STAGE_2_TITLE
+        name = pf_shorekeeper_stage_2_title
         trigger = {
             has_country_flag = pf_sk_stage_2_unlocked
             NOT = {
@@ -874,7 +874,7 @@ country_event = {
         }
     }
     option = {
-        name = PF_SK_STAGE_3_TITLE
+        name = pf_shorekeeper_stage_3_title
         trigger = {
             has_country_flag = pf_sk_stage_3_unlocked
             NOT = {
@@ -891,7 +891,7 @@ country_event = {
         }
     }
     option = {
-        name = PF_SK_STAGE_4_TITLE
+        name = pf_shorekeeper_stage_4_title
         trigger = {
             has_country_flag = pf_sk_stage_4_unlocked
             NOT = {
@@ -908,7 +908,7 @@ country_event = {
         }
     }
     option = {
-        name = PF_SK_RELIC_GIFT_TITLE
+        name = pf_shorekeeper_relic_gift_title
         trigger = {
             has_country_flag = pf_sk_stage_4_done
             NOT = {
@@ -922,7 +922,7 @@ country_event = {
         }
     }
     option = {
-        name = PF_SK_INVITATION_OPEN
+        name = pf_shorekeeper_invitation_open
         trigger = {
             has_country_flag = pf_sk_highest_invited
             NOT = {
@@ -936,7 +936,7 @@ country_event = {
         }
     }
     option = {
-        name = PF_SK_REPLAY
+        name = pf_shorekeeper_replay
         trigger = {
             has_country_flag = pf_shorekeeper_bond_4
         }
@@ -947,7 +947,8 @@ country_event = {
         }
     }
     option = {
-        name = PF_SK_DEBUG_OPEN
+        name = pf_shorekeeper_debug_open
+        trigger = { has_country_flag = pf_character_debug_mode }
         hidden_effect = {
             country_event = {
                 id = Phrolova_event.10490
@@ -967,8 +968,8 @@ country_event = {
 country_event = {
     id = Phrolova_event.10460
     is_triggered_only = yes
-    title = PF_SK_INVITATION_TITLE
-    desc = PF_SK_INVITATION_DESC
+    title = pf_shorekeeper_invitation_title
+    desc = pf_shorekeeper_invitation_desc
     picture = GFX_leader_recruitment_bg_renowned
     event_window_type = leader_conversation
     custom_gui = "pf_character_conversation"
@@ -977,16 +978,16 @@ country_event = {
     trigger = { has_country_flag = pf_sk_highest_invited }
     immediate = { pf_speaker_shorekeeper = yes  }
     
-    option = { name = PF_SK_ACCEPT_INVITATION hidden_effect = { country_event = { id = Phrolova_event.10461 } } }
-    option = { name = PF_SK_LATER }
+    option = { name = pf_shorekeeper_accept_invitation hidden_effect = { country_event = { id = Phrolova_event.10461 } } }
+    option = { name = pf_shorekeeper_later }
 
 }
 
 country_event = {
  id = Phrolova_event.10461
  is_triggered_only = yes
- title = PF_SK_HIGHEST_TITLE
- desc = PF_SK_HIGHEST_DESC
+ title = pf_shorekeeper_highest_title
+ desc = pf_shorekeeper_highest_desc
  trigger = {
   has_country_flag = pf_sk_ascension_completed
  }
@@ -995,8 +996,8 @@ country_event = {
  custom_gui = pf_ui_pf_sk_highest
  custom_gui_option = pf_cinematic_option
  option = {
-  name = PF_SK_HIGHEST_REPLY
-  custom_tooltip = PF_SK_HIGHEST_EFFECT
+  name = pf_shorekeeper_highest_reply
+  custom_tooltip = pf_shorekeeper_highest_effect
   hidden_effect = {
    set_country_flag = pf_shorekeeper_bond_4
    end_event_chain = pf_sk_highest_invitation
@@ -1013,14 +1014,14 @@ country_event = {
 country_event = {
  id = Phrolova_event.10412
  is_triggered_only = yes
- title = PF_SK_ACTIVATION_TITLE
- desc = PF_SK_ACTIVATION_DESC
+ title = pf_shorekeeper_activation_title
+ desc = pf_shorekeeper_activation_desc
  picture = GFX_pf_sk_activation
  diplomatic = yes
  custom_gui = pf_ui_pf_sk_activation
  custom_gui_option = pf_cinematic_option
  option = {
-  name = PF_SK_ACTIVATION_REPLY
+  name = pf_shorekeeper_activation_reply
  }
  immediate = {
   end_event_chain = pf_sk_central_build
@@ -1034,8 +1035,8 @@ country_event = {
 country_event = {
     id = Phrolova_event.10435
     is_triggered_only = yes
-    title = PF_SK_MEMBERS_TITLE
-    desc = PF_SK_MEMBERS_DESC
+    title = pf_shorekeeper_members_title
+    desc = pf_shorekeeper_members_desc
     picture = GFX_leader_recruitment_bg_renowned
     event_window_type = leader_conversation
     custom_gui = "pf_character_conversation"
@@ -1043,14 +1044,14 @@ country_event = {
     picture_event_data = { portrait = event_target:pf_speaker tooltip = no }
     trigger = {  }
     immediate = { pf_speaker_shorekeeper = yes  }
-    option = { name = PF_SK_MEMBERS_REPLY }
+    option = { name = pf_shorekeeper_members_reply }
 }
 
 country_event = {
     id = Phrolova_event.10436
     is_triggered_only = yes
-    title = PF_SK_RECORDING_TITLE
-    desc = PF_SK_RECORDING_DESC
+    title = pf_shorekeeper_recording_title
+    desc = pf_shorekeeper_recording_desc
     picture = GFX_leader_recruitment_bg_renowned
     event_window_type = leader_conversation
     custom_gui = "pf_character_conversation"
@@ -1058,14 +1059,14 @@ country_event = {
     picture_event_data = { portrait = event_target:pf_speaker tooltip = no }
     trigger = {  }
     immediate = { pf_speaker_shorekeeper = yes  }
-    option = { name = PF_SK_RECORDING_REPLY }
+    option = { name = pf_shorekeeper_recording_reply }
 }
 
 country_event = {
     id = Phrolova_event.10490
     is_triggered_only = yes
-    title = PF_SK_DEBUG_TITLE
-    desc = PF_SK_DEBUG_DESC
+    title = pf_shorekeeper_debug_title
+    desc = pf_shorekeeper_debug_desc
     picture = GFX_leader_recruitment_bg_renowned
     event_window_type = leader_conversation
     custom_gui = "pf_character_conversation"
@@ -1073,50 +1074,92 @@ country_event = {
     picture_event_data = { portrait = event_target:pf_speaker tooltip = no }
     trigger = {  }
     immediate = { pf_speaker_shorekeeper = yes  }
-    option = { name = PF_SK_DEBUG_RESOURCES hidden_effect = { add_resource = { energy = 50000 minerals = 50000 alloys = 25000 consumer_goods = 10000 unity = 25000 } country_event = { id = Phrolova_event.10490 } } 
+    option = { name = pf_shorekeeper_debug_resources hidden_effect = { add_resource = { energy = 50000 minerals = 50000 alloys = 25000 consumer_goods = 10000 unity = 25000 } country_event = { id = Phrolova_event.10490 } } 
  
 
  tooltip = {
-  custom_tooltip = PF49_RES_energy_50000_minerals_50000_alloys_25000_consumer_goods_10000_unity_25000
+  custom_tooltip = pf_shorekeeper_res_energy_50000_minerals_50000_alloys_25000_consumer_goods_10000_unity_25000
  }
 }
-    option = { name = PF_SK_DEBUG_WAIT custom_tooltip = PF_SK_DEBUG_WAIT_EFFECT hidden_effect = {
+    option = { name = pf_shorekeeper_debug_wait custom_tooltip = pf_shorekeeper_debug_wait_effect hidden_effect = {
         remove_country_flag = pf_shorekeeper_bond_wait remove_country_flag = pf_sk_tethys_wait
         remove_country_flag = pf_sk_four_wait remove_country_flag = pf_sk_eight_wait
         remove_country_flag = pf_sk_after_2_wait remove_country_flag = pf_sk_after_3_wait remove_country_flag = pf_sk_highest_wait
         country_event = { id = Phrolova_event.10400 }
     } }
     option = {
-        name = PF_SK_DEBUG_STAGE_1
+        name = pf_shorekeeper_debug_stage_1
         trigger = { NOT = { has_country_flag = pf_sk_stage_1_done } }
-        custom_tooltip = PF_SK_DEBUG_MUTATION
+        custom_tooltip = pf_shorekeeper_debug_mutation
         hidden_effect = { set_country_flag = pf_sk_stage_1_funded set_country_flag = pf_sk_stage_1_finished country_event = { id = Phrolova_event.10411 } }
     }
     option = {
-        name = PF_SK_DEBUG_STAGE_2
+        name = pf_shorekeeper_debug_stage_2
         trigger = { NOT = { has_country_flag = pf_sk_stage_2_done } }
-        custom_tooltip = PF_SK_DEBUG_MUTATION
+        custom_tooltip = pf_shorekeeper_debug_mutation
         hidden_effect = { set_country_flag = pf_sk_stage_2_funded set_country_flag = pf_sk_stage_2_finished country_event = { id = Phrolova_event.10421 } }
     }
     option = {
-        name = PF_SK_DEBUG_STAGE_3
+        name = pf_shorekeeper_debug_stage_3
         trigger = { NOT = { has_country_flag = pf_sk_stage_3_done } }
-        custom_tooltip = PF_SK_DEBUG_MUTATION
+        custom_tooltip = pf_shorekeeper_debug_mutation
         hidden_effect = { set_country_flag = pf_sk_stage_3_funded set_country_flag = pf_sk_stage_3_finished country_event = { id = Phrolova_event.10431 } }
     }
     option = {
-        name = PF_SK_DEBUG_STAGE_4
+        name = pf_shorekeeper_debug_stage_4
         trigger = { NOT = { has_country_flag = pf_sk_stage_4_done } }
-        custom_tooltip = PF_SK_DEBUG_MUTATION
+        custom_tooltip = pf_shorekeeper_debug_mutation
         hidden_effect = { set_country_flag = pf_sk_stage_4_funded set_country_flag = pf_sk_stage_4_finished country_event = { id = Phrolova_event.10441 } }
     }
-    option = { name = PF_SK_DEBUG_TECH hidden_effect = { give_technology = { tech = tech_pf_blackshore_nodes message = no } country_event = { id = Phrolova_event.10490 } } }
+    option = { name = pf_shorekeeper_debug_tech hidden_effect = { give_technology = { tech = tech_pf_blackshore_nodes message = no } country_event = { id = Phrolova_event.10490 } } }
     option = { name = PF_back hidden_effect = { country_event = { id = Phrolova_event.10480 } } }
 }
 
 leader_event = {
     id = Phrolova_event.10404
     is_triggered_only = yes hide_window = yes
-    trigger = { exists = owner owner = { has_country_flag = pf_sk_stage_4_done } }
+    trigger = {
+        exists = owner
+        OR = {
+            has_trait = leader_trait_pf_shorekeeper_4
+            owner = { has_country_flag = pf_sk_stage_4_done }
+        }
+    }
     immediate = { owner = { country_event = { id = Phrolova_event.10401 days = 1 } } }
+}
+
+country_event = {
+    id = Phrolova_event.10445
+    is_triggered_only = yes
+    title = pf_shorekeeper_tide_ascension_title
+    desc = pf_shorekeeper_tide_ascension_desc
+    picture = GFX_pf_sk_tide_ascension
+    show_sound = event_default
+    trigger = {
+        is_ai = no
+        has_ascension_perk = ap_pf_resonator
+        NOT = { has_country_flag = pf_sk_tide_ascension_seen }
+    }
+    immediate = { set_country_flag = pf_sk_tide_ascension_seen }
+    option = { name = pf_shorekeeper_tide_ascension_reply }
+}
+
+event = {
+    id = Phrolova_event.10405
+    is_triggered_only = yes
+    hide_window = yes
+    immediate = {
+        every_country = {
+            pf_sk_restore_projects = yes
+            pf_sk_clear_companion_awakening = yes
+            every_owned_fleet = {
+                limit = {
+                    has_modifier = pf_sk_science_mia
+                    exists = leader
+                    leader = { pf_sk_is_companion = yes }
+                }
+                remove_modifier = pf_sk_science_mia
+            }
+        }
+    }
 }

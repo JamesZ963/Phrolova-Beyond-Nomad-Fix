@@ -9,7 +9,7 @@ country_event = {
   pf_speaker_phrolova = yes
  }
  event_window_type = leader_conversation
- custom_gui_option = pf_character_conversation_option
+ custom_gui_option = pf_contact_menu_option
  picture_event_data = {
   portrait = event_target:pf_speaker
   tooltip = no
@@ -44,7 +44,7 @@ country_event = {
   }
  }
  option = {
-  name = PF_MEMORY_LABEL_9701
+  name = pf_phrolova_meeting_cg_memory_label
   trigger = {
    OR = {
     has_country_flag = pf28_memory_seen_9701
@@ -58,7 +58,7 @@ country_event = {
   }
  }
  option = {
-  name = PF_MEMORY_LABEL_9704
+  name = pf_phrolova_memory_cg_memory_label
   trigger = {
    OR = {
     has_country_flag = pf28_memory_seen_9704
@@ -72,7 +72,7 @@ country_event = {
   }
  }
  option = {
-  name = PF_MEMORY_LABEL_9740
+  name = pf_phrolova_performance_cg_memory_label
   trigger = {
    OR = {
     has_country_flag = pf28_memory_seen_9740
@@ -85,7 +85,7 @@ country_event = {
   }
  }
  option = {
-  name = PF_MEMORY_LABEL_11020
+  name = pf_phrolova_hometown_memory_label
   trigger = {
    OR = {
     has_country_flag = pf28_memory_seen_11020
@@ -99,7 +99,7 @@ country_event = {
   }
  }
  option = {
-  name = PF_MEMORY_LABEL_11021
+  name = pf_phrolova_after_the_curtain_memory_label
   trigger = {
    OR = {
     has_country_flag = pf28_memory_seen_11021
@@ -120,7 +120,7 @@ country_event = {
    }
   }
  }
- custom_gui = pf_phrolova_conversation
+ custom_gui = pf_phrolova_contact_menu
 }
 country_event = {
  id = Phrolova_event.11310
@@ -132,8 +132,8 @@ country_event = {
   pf_speaker_denia = yes
  }
  event_window_type = leader_conversation
- custom_gui = pf_character_conversation
- custom_gui_option = pf_character_conversation_option
+ custom_gui = pf_character_contact_menu
+ custom_gui_option = pf_contact_menu_option
  picture_event_data = {
   portrait = event_target:pf_speaker
   tooltip = no
@@ -154,7 +154,7 @@ country_event = {
   }
  }
  option = {
-  name = PF_MEMORY_LABEL_9711
+  name = pf_denia_meeting_cg_memory_label
   trigger = {
    OR = {
     has_country_flag = pf28_memory_seen_9711
@@ -168,7 +168,7 @@ country_event = {
   }
  }
  option = {
-  name = PF_MEMORY_LABEL_9714
+  name = pf_denia_memory_cg_memory_label
   trigger = {
    OR = {
     has_country_flag = pf28_memory_seen_9714
@@ -180,6 +180,16 @@ country_event = {
     id = Phrolova_event.12024
    }
   }
+ }
+ option = {
+  name = PF_MEMORY_LABEL_12232
+  trigger = { has_country_flag = pf_dania_chapter_2 }
+  hidden_effect = { country_event = { id = pf_dania.132 } }
+ }
+ option = {
+  name = PF_MEMORY_LABEL_12250
+  trigger = { has_country_flag = pf_dania_ending_seen }
+  hidden_effect = { country_event = { id = pf_dania.150 } }
  }
  option = {
   name = PF_back
@@ -200,8 +210,8 @@ country_event = {
   pf_speaker_shorekeeper = yes
  }
  event_window_type = leader_conversation
- custom_gui = pf_character_conversation
- custom_gui_option = pf_character_conversation_option
+ custom_gui = pf_character_contact_menu
+ custom_gui_option = pf_contact_menu_option
  picture_event_data = {
   portrait = event_target:pf_speaker
   tooltip = no
@@ -222,7 +232,7 @@ country_event = {
   }
  }
  option = {
-  name = PF_MEMORY_LABEL_9721
+  name = pf_shorekeeper_meeting_cg_memory_label
   trigger = {
    OR = {
     has_country_flag = pf28_memory_seen_9721
@@ -236,7 +246,7 @@ country_event = {
   }
  }
  option = {
-  name = PF_MEMORY_LABEL_9724
+  name = pf_shorekeeper_memory_cg_memory_label
   trigger = {
    OR = {
     has_country_flag = pf28_memory_seen_9724
@@ -250,7 +260,7 @@ country_event = {
   }
  }
  option = {
-  name = PF_MEMORY_LABEL_10412
+  name = pf_shorekeeper_tethys_restored_memory_label
   trigger = {
    OR = {
     has_country_flag = pf28_memory_seen_10412
@@ -264,7 +274,7 @@ country_event = {
   }
  }
  option = {
-  name = PF_MEMORY_LABEL_10461
+  name = pf_shorekeeper_shore_finale_memory_label
   trigger = {
    OR = {
     has_country_flag = pf28_memory_seen_10461
@@ -296,8 +306,8 @@ country_event = {
   pf_speaker_aemeath = yes
  }
  event_window_type = leader_conversation
- custom_gui = pf_character_conversation
- custom_gui_option = pf_character_conversation_option
+ custom_gui = pf_aemeath_contact_menu
+ custom_gui_option = pf_contact_menu_option
  picture_event_data = {
   portrait = event_target:pf_speaker
   tooltip = no
@@ -318,7 +328,7 @@ country_event = {
   }
  }
  option = {
-  name = PF_MEMORY_LABEL_9731
+  name = pf_aemeath_meeting_cg_memory_label
   trigger = {
    OR = {
     has_country_flag = pf28_memory_seen_9731
@@ -332,7 +342,7 @@ country_event = {
   }
  }
  option = {
-  name = PF_MEMORY_LABEL_9734
+  name = pf_aemeath_memory_cg_memory_label
   trigger = {
    OR = {
     has_country_flag = pf28_memory_seen_9734
@@ -346,7 +356,7 @@ country_event = {
   }
  }
  option = {
-  name = PF_MEMORY_LABEL_11010
+  name = pf_aemeath_touch_the_world_memory_label
   trigger = {
    OR = {
     has_country_flag = pf28_memory_seen_11010
@@ -360,7 +370,7 @@ country_event = {
   }
  }
  option = {
-  name = PF_MEMORY_LABEL_11014
+  name = pf_aemeath_response_memory_label
   trigger = {
    OR = {
     has_country_flag = pf28_memory_seen_11014
@@ -374,7 +384,7 @@ country_event = {
   }
  }
  option = {
-  name = PF_MEMORY_LABEL_11018
+  name = pf_aemeath_homecoming_memory_label
   trigger = {
    OR = {
     has_country_flag = pf28_memory_seen_11018
@@ -386,6 +396,16 @@ country_event = {
     id = Phrolova_event.12041
    }
   }
+ }
+ option = {
+  name = pf_aemeath_ambition_answer_memory_label
+  trigger = { has_country_flag = pf28_memory_seen_11031 }
+  hidden_effect = { country_event = { id = Phrolova_event.12114 } }
+ }
+ option = {
+  name = pf_aemeath_distant_frequency_memory_label
+  trigger = { has_country_flag = pf28_memory_seen_11033 }
+  hidden_effect = { country_event = { id = Phrolova_event.12115 } }
  }
  option = {
   name = PF_back
@@ -406,15 +426,15 @@ country_event = {
   pf_speaker_morin = yes
  }
  event_window_type = leader_conversation
- custom_gui = pf_morin_conversation
- custom_gui_option = pf_character_conversation_option
+ custom_gui = pf_morin_contact_menu
+ custom_gui_option = pf_contact_menu_option
  picture_event_data = {
   portrait = event_target:pf_speaker
   tooltip = no
  }
  desc = PF_MEMORY_DESC
  option = {
-  name = PF_MEMORY_LABEL_9417
+  name = pf_mornye_meeting_cg_memory_label
   trigger = {
    OR = {
     has_country_flag = pf28_memory_seen_9417
@@ -428,7 +448,7 @@ country_event = {
   }
  }
  option = {
-  name = PF_MEMORY_LABEL_9434
+  name = pf_mornye_unrecorded_reply_memory_label
   trigger = {
    OR = {
     has_country_flag = pf28_memory_seen_9434
@@ -442,7 +462,7 @@ country_event = {
   }
  }
  option = {
-  name = PF_MEMORY_LABEL_9468
+  name = pf_mornye_finale_memory_label
   trigger = {
    OR = {
     has_country_flag = pf28_memory_seen_9468
@@ -456,7 +476,7 @@ country_event = {
   }
  }
  option = {
-  name = PF_MEMORY_LABEL_9470
+  name = pf_mornye_event_9470_memory_label
   trigger = {
    OR = {
     has_country_flag = pf28_memory_seen_9470
@@ -470,7 +490,7 @@ country_event = {
   }
  }
  option = {
-  name = PF_MEMORY_LABEL_9471
+  name = pf_mornye_event_9471_memory_label
   trigger = {
    OR = {
     has_country_flag = pf28_memory_seen_9471
@@ -484,7 +504,7 @@ country_event = {
   }
  }
  option = {
-  name = PF_MEMORY_LABEL_9473
+  name = pf_mornye_memory_cg_memory_label
   trigger = {
    OR = {
     has_country_flag = pf28_memory_seen_9473
@@ -498,7 +518,7 @@ country_event = {
   }
  }
  option = {
-  name = PF_MEMORY_LABEL_9836
+  name = pf_mornye_event_9836_memory_label
   trigger = {
    OR = {
     has_country_flag = pf28_memory_seen_9836
@@ -512,7 +532,7 @@ country_event = {
   }
  }
  option = {
-  name = PF_MEMORY_LABEL_9850
+  name = pf_mornye_event_9850_memory_label
   trigger = {
    OR = {
     has_country_flag = pf28_memory_seen_9850
@@ -661,8 +681,8 @@ country_event = {
 country_event = {
  id = Phrolova_event.12014
  is_triggered_only = yes
- title = PF_cg_morin_meet_title
- desc = PF_cg_morin_meet_desc
+ title = pf_mornye_cg_meet_title
+ desc = pf_mornye_cg_meet_desc
  picture = GFX_pf_art_morin_meet
  diplomatic = yes
  custom_gui = pf_ui_pf_art_morin_meet
@@ -685,8 +705,8 @@ country_event = {
 country_event = {
  id = Phrolova_event.12015
  is_triggered_only = yes
- title = PF_B09_COMPLETE_TITLE
- desc = PF_B09_COMPLETE_DESC
+ title = pf_mornye_unrecorded_reply_complete_title
+ desc = pf_mornye_unrecorded_reply_complete_desc
  picture = GFX_pf_art_morin_record
  diplomatic = yes
  custom_gui = pf_ui_pf_art_morin_record
@@ -709,8 +729,8 @@ country_event = {
 country_event = {
  id = Phrolova_event.12017
  is_triggered_only = yes
- title = PF_B21_TITLE
- desc = PF_B21_DESC
+ title = pf_mornye_finale_title
+ desc = pf_mornye_finale_desc
  picture = GFX_pf_art_morin_ending
  diplomatic = yes
  custom_gui = pf_ui_pf_art_morin_ending
@@ -736,8 +756,8 @@ country_event = {
 country_event = {
  id = Phrolova_event.12018
  is_triggered_only = yes
- title = PF_B22_DENIA_TITLE
- desc = PF_B22_DENIA_DESC
+ title = pf_denia_mornye_epilogue_title
+ desc = pf_denia_mornye_epilogue_desc
  picture = GFX_pf_art_morin_ending_denia
  diplomatic = yes
  custom_gui = pf_ui_pf_art_morin_ending_denia
@@ -760,8 +780,8 @@ country_event = {
 country_event = {
  id = Phrolova_event.12019
  is_triggered_only = yes
- title = PF_B22_SHORE_TITLE
- desc = PF_B22_SHORE_DESC
+ title = pf_shorekeeper_mornye_epilogue_title
+ desc = pf_shorekeeper_mornye_epilogue_desc
  picture = GFX_pf_art_morin_ending_shore
  diplomatic = yes
  custom_gui = pf_ui_pf_art_morin_ending_shore
@@ -784,8 +804,8 @@ country_event = {
 country_event = {
  id = Phrolova_event.12020
  is_triggered_only = yes
- title = PF_MORIN_MEMORY_TITLE
- desc = PF_MORIN_MEMORY_DESC
+ title = pf_mornye_memory_snowfall_title
+ desc = pf_mornye_memory_snowfall_desc
  picture = GFX_pf_art_morin_memory
  diplomatic = yes
  custom_gui = pf_ui_pf_art_morin_memory
@@ -808,8 +828,8 @@ country_event = {
 country_event = {
  id = Phrolova_event.12021
  is_triggered_only = yes
- title = PF_cg_phrolova_meet_title
- desc = PF_cg_phrolova_meet_desc
+ title = pf_phrolova_cg_meet_title
+ desc = pf_phrolova_cg_meet_desc
  picture = GFX_pf_art_phrolova_meet
  diplomatic = yes
  custom_gui = pf_ui_pf_art_phrolova_meet
@@ -832,8 +852,8 @@ country_event = {
 country_event = {
  id = Phrolova_event.12022
  is_triggered_only = yes
- title = PF_cg_phrolova_memory_title
- desc = PF_cg_phrolova_memory_desc
+ title = pf_phrolova_cg_memory_title
+ desc = pf_phrolova_cg_memory_desc
  picture = GFX_pf_art_phrolova_memory
  diplomatic = yes
  custom_gui = pf_ui_pf_art_phrolova_memory
@@ -856,8 +876,8 @@ country_event = {
 country_event = {
  id = Phrolova_event.12023
  is_triggered_only = yes
- title = PF_cg_denia_meet_title
- desc = PF_cg_denia_meet_desc
+ title = pf_denia_cg_meet_title
+ desc = pf_denia_cg_meet_desc
  picture = GFX_pf_art_denia_meet
  diplomatic = yes
  custom_gui = pf_ui_pf_art_denia_meet
@@ -880,8 +900,8 @@ country_event = {
 country_event = {
  id = Phrolova_event.12024
  is_triggered_only = yes
- title = PF_cg_denia_memory_title
- desc = PF_cg_denia_memory_desc
+ title = pf_denia_cg_memory_title
+ desc = pf_denia_cg_memory_desc
  picture = GFX_pf_art_denia_memory
  diplomatic = yes
  custom_gui = pf_ui_pf_art_denia_memory
@@ -904,8 +924,8 @@ country_event = {
 country_event = {
  id = Phrolova_event.12025
  is_triggered_only = yes
- title = PF_cg_shorekeeper_meet_title
- desc = PF_cg_shorekeeper_meet_desc
+ title = pf_shorekeeper_cg_meet_title
+ desc = pf_shorekeeper_cg_meet_desc
  picture = GFX_pf_art_shorekeeper_meet
  diplomatic = yes
  custom_gui = pf_ui_pf_art_shorekeeper_meet
@@ -928,8 +948,8 @@ country_event = {
 country_event = {
  id = Phrolova_event.12026
  is_triggered_only = yes
- title = PF_cg_shorekeeper_memory_title
- desc = PF_cg_shorekeeper_memory_desc
+ title = pf_shorekeeper_cg_memory_title
+ desc = pf_shorekeeper_cg_memory_desc
  picture = GFX_pf_art_shorekeeper_memory
  diplomatic = yes
  custom_gui = pf_ui_pf_art_shorekeeper_memory
@@ -952,8 +972,8 @@ country_event = {
 country_event = {
  id = Phrolova_event.12027
  is_triggered_only = yes
- title = PF_cg_aemeath_meet_title
- desc = PF_cg_aemeath_meet_desc
+ title = pf_aemeath_cg_meet_title
+ desc = pf_aemeath_cg_meet_desc
  picture = GFX_pf_art_aemeath_meet
  diplomatic = yes
  custom_gui = pf_ui_pf_art_aemeath_meet
@@ -976,8 +996,8 @@ country_event = {
 country_event = {
  id = Phrolova_event.12028
  is_triggered_only = yes
- title = PF_cg_aemeath_memory_title
- desc = PF_cg_aemeath_memory_desc
+ title = pf_aemeath_cg_memory_title
+ desc = pf_aemeath_cg_memory_desc
  picture = GFX_pf_art_aemeath_memory
  diplomatic = yes
  custom_gui = pf_ui_pf_art_aemeath_memory
@@ -1023,8 +1043,8 @@ country_event = {
 country_event = {
  id = Phrolova_event.12031
  is_triggered_only = yes
- title = PF_B22_PHROLOVA_TITLE
- desc = PF_B22_PHROLOVA_DESC
+ title = pf_phrolova_mornye_epilogue_title
+ desc = pf_phrolova_mornye_epilogue_desc
  picture = GFX_pf_art_morin_ending_phrolova
  diplomatic = yes
  custom_gui = pf_ui_pf_art_morin_ending_phrolova
@@ -1047,8 +1067,8 @@ country_event = {
 country_event = {
  id = Phrolova_event.12032
  is_triggered_only = yes
- title = PF_B_DEPART_TITLE
- desc = PF_B_DEPART_DESC
+ title = pf_mornye_depart_title
+ desc = pf_mornye_depart_desc
  picture = GFX_pf_art_morin_departure
  diplomatic = yes
  custom_gui = pf_ui_pf_art_morin_departure
@@ -1071,8 +1091,8 @@ country_event = {
 country_event = {
  id = Phrolova_event.12033
  is_triggered_only = yes
- title = PF_SK_ACTIVATION_TITLE
- desc = PF_SK_ACTIVATION_DESC
+ title = pf_shorekeeper_activation_title
+ desc = pf_shorekeeper_activation_desc
  picture = GFX_pf_sk_activation
  diplomatic = yes
  custom_gui = pf_ui_pf_sk_activation
@@ -1096,8 +1116,8 @@ country_event = {
 country_event = {
  id = Phrolova_event.12036
  is_triggered_only = yes
- title = PF_SK_HIGHEST_TITLE
- desc = PF_SK_HIGHEST_DESC
+ title = pf_shorekeeper_highest_title
+ desc = pf_shorekeeper_highest_desc
  picture = GFX_pf_sk_highest
  diplomatic = yes
  custom_gui = pf_ui_pf_sk_highest
@@ -1123,8 +1143,8 @@ country_event = {
 country_event = {
  id = Phrolova_event.12037
  is_triggered_only = yes
- title = PF_AMX_LIFE_TITLE
- desc = PF_AMX_LIFE_DESC
+ title = pf_aemeath_life_title
+ desc = pf_aemeath_life_desc
  diplomatic = yes
  picture = GFX_pf_art_075_aemeath_life2
  custom_gui = pf_ui_pf_art_075_aemeath_life2
@@ -1147,8 +1167,8 @@ country_event = {
 country_event = {
  id = Phrolova_event.12038
  is_triggered_only = yes
- title = PF_AMX_RESTARTED_TITLE
- desc = PF_AMX_RESTARTED_DESC
+ title = pf_aemeath_restarted_title
+ desc = pf_aemeath_restarted_desc
  diplomatic = yes
  picture = GFX_pf_art_075_suizhe_restart
  custom_gui = pf_ui_pf_art_075_suizhe_restart
@@ -1176,8 +1196,8 @@ country_event = {
 country_event = {
  id = Phrolova_event.12041
  is_triggered_only = yes
- title = PF_AMX_FINAL_TITLE
- desc = PF_AMX_FINAL_DESC
+ title = pf_aemeath_final_title
+ desc = pf_aemeath_final_desc
  diplomatic = yes
  picture = GFX_pf_art_075_aemeath_final
  custom_gui = pf_ui_pf_art_075_aemeath_final
@@ -1189,7 +1209,7 @@ country_event = {
   }
  }
  option = {
-  name = PF_AMX_FINAL_NEXT
+  name = pf_aemeath_final_next
   trigger = { OR = { has_country_flag = pf28_memory_seen_12110 has_country_flag = pf075_ame_final_done } }
   hidden_effect = { country_event = { id = Phrolova_event.12112 } }
  }
@@ -1205,8 +1225,8 @@ country_event = {
 country_event = {
  id = Phrolova_event.12042
  is_triggered_only = yes
- title = PF_PHX_HOME_TITLE
- desc = PF_PHX_HOME_DESC
+ title = pf_phrolova_home_title
+ desc = pf_phrolova_home_desc
  diplomatic = yes
  picture = GFX_pf_art_075_phrolova_home
  custom_gui = pf_ui_pf_art_075_phrolova_home
@@ -1232,8 +1252,8 @@ country_event = {
 country_event = {
  id = Phrolova_event.12043
  is_triggered_only = yes
- title = PF_PHX_GRAND_TITLE
- desc = PF_PHX_GRAND_DESC
+ title = pf_phrolova_grand_title
+ desc = pf_phrolova_grand_desc
  diplomatic = yes
  picture = GFX_pf_art_075_phrolova_grand
  custom_gui = pf_ui_pf_art_075_phrolova_grand
@@ -1254,5 +1274,37 @@ country_event = {
     id = Phrolova_event.11300
    }
   }
+ }
+}
+
+country_event = {
+ id = Phrolova_event.12114
+ is_triggered_only = yes
+ title = pf_aemeath_defender_1_title
+ desc = pf_aemeath_defender_1_desc
+ picture = GFX_pf_art_ame_defender_intro
+ diplomatic = yes
+ custom_gui = pf_ui_pf_art_ame_defender_intro
+ custom_gui_option = pf_cinematic_option
+ trigger = { has_country_flag = pf28_memory_seen_11031 }
+ option = {
+  name = PF_MEMORY_BACK
+  hidden_effect = { country_event = { id = Phrolova_event.11330 } }
+ }
+}
+
+country_event = {
+ id = Phrolova_event.12115
+ is_triggered_only = yes
+ title = pf_aemeath_will_first_title
+ desc = pf_aemeath_will_first_desc
+ picture = GFX_pf_art_ame_will_intro
+ diplomatic = yes
+ custom_gui = pf_ui_pf_art_ame_will_intro
+ custom_gui_option = pf_cinematic_option
+ trigger = { has_country_flag = pf28_memory_seen_11033 }
+ option = {
+  name = PF_MEMORY_BACK
+  hidden_effect = { country_event = { id = Phrolova_event.11330 } }
  }
 }

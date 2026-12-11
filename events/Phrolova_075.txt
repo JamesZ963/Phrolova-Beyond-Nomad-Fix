@@ -5,8 +5,8 @@ country_event = { id = Phrolova_event.11000 is_triggered_only = yes hide_window 
 country_event = {
  id = Phrolova_event.11010
  is_triggered_only = yes
- title = PF_AMX_LIFE_TITLE
- desc = PF_AMX_LIFE_DESC
+ title = pf_aemeath_life_title
+ desc = pf_aemeath_life_desc
  trigger = {
   has_country_flag = pf_aemeath_recruited
   NOT = {
@@ -32,8 +32,8 @@ country_event = {
 country_event = {
  id = Phrolova_event.11011
  is_triggered_only = yes
- title = PF_AMX_PREPARED_TITLE
- desc = PF_AMX_PREPARED_DESC
+ title = pf_aemeath_prepared_title
+ desc = pf_aemeath_prepared_desc
  trigger = {
   has_country_flag = pf075_prepare_finished
   NOT = {
@@ -45,7 +45,7 @@ country_event = {
  }
  diplomatic = yes
  event_window_type = leader_conversation
- custom_gui = pf_character_conversation
+ custom_gui = pf_scroll_dialogue_Phrolova_event_11011
  custom_gui_option = pf_character_conversation_option
  picture = GFX_leader_recruitment_bg_renowned
  picture_event_data = {
@@ -54,7 +54,7 @@ country_event = {
  }
  option = {
   name = PF075_CONTINUE
-  custom_tooltip = PF46_REWARD_fire_control
+  custom_tooltip = pf_aemeath_reward_fire_control
   hidden_effect = {
    if = {
     limit = {
@@ -79,8 +79,8 @@ country_event = {
 country_event = {
     id = Phrolova_event.11012
     is_triggered_only = yes
-    title = PF_AMX_CHOICE_TITLE
-    desc = PF_AMX_CHOICE_DESC
+    title = pf_aemeath_choice_title
+    desc = pf_aemeath_choice_desc
     trigger = {
         has_country_flag = pf075_prepare_finished
         NOT = {
@@ -92,7 +92,7 @@ country_event = {
     }
     diplomatic = yes
     event_window_type = leader_conversation
-    custom_gui = pf_character_conversation
+    custom_gui = pf_aemeath_conversation
     custom_gui_option = pf_character_conversation_option
     picture = GFX_leader_recruitment_bg_renowned
     picture_event_data = {
@@ -100,8 +100,8 @@ country_event = {
         tooltip = no
     }
     option = {
-        name = PF_AMX_CHOOSE_MELEE
-        custom_tooltip = PF_AMX_MELEE_TT
+        name = pf_aemeath_choose_melee
+        custom_tooltip = pf_aemeath_melee_tt
         hidden_effect = {
             if = {
                 limit = {
@@ -116,8 +116,8 @@ country_event = {
         }
     }
     option = {
-        name = PF_AMX_CHOOSE_IMPERIAL
-        custom_tooltip = PF_AMX_IMPERIAL_TT
+        name = pf_aemeath_choose_imperial
+        custom_tooltip = pf_aemeath_imperial_tt
         hidden_effect = {
             if = {
                 limit = {
@@ -136,8 +136,8 @@ country_event = {
 country_event = {
  id = Phrolova_event.11014
  is_triggered_only = yes
- title = PF_AMX_RESTARTED_TITLE
- desc = PF_AMX_RESTARTED_DESC
+ title = pf_aemeath_restarted_title
+ desc = pf_aemeath_restarted_desc
  trigger = {
   has_country_flag = pf075_restart_finished
   has_country_flag = pf075_restart_paid
@@ -146,9 +146,8 @@ country_event = {
  diplomatic = yes
  option = {
   name = PF075_CONTINUE
-  custom_tooltip = PF46_REWARD_light_array
-  custom_tooltip = PF44_JOURNEY_GROWTH_TT
-  custom_tooltip = PF_AMX_LAUNCH_TT
+  custom_tooltip = pf_aemeath_launch_tt
+  custom_tooltip = pf_aemeath_reward_light_array
   hidden_effect = {
    pf075_spawn_suizhe = yes
    if = {
@@ -177,8 +176,8 @@ country_event = {
 country_event = {
  id = Phrolova_event.11015
  is_triggered_only = yes
- title = PF_AMX_REBUILT_TITLE
- desc = PF_AMX_REBUILT_DESC
+ title = pf_aemeath_rebuilt_title
+ desc = pf_aemeath_rebuilt_desc
  trigger = {
   has_country_flag = pf075_rebuild_finished
   has_country_flag = pf075_rebuild_paid
@@ -186,7 +185,7 @@ country_event = {
  diplomatic = yes
  option = {
   name = PF075_CONTINUE
-  custom_tooltip = PF_AMX_REBUILD_TT
+  custom_tooltip = pf_aemeath_rebuild_tt
   hidden_effect = {
    pf075_spawn_suizhe = yes
   }
@@ -202,8 +201,8 @@ country_event = {
 country_event = {
  id = Phrolova_event.11016
  is_triggered_only = yes
- title = PF_AMX_RETURN_TITLE
- desc = PF_AMX_RETURN_DESC
+ title = pf_aemeath_return_title
+ desc = pf_aemeath_return_desc
  trigger = {
   has_country_flag = pf075_daily_invited
   has_country_flag = pf_aemeath_bond_2
@@ -241,8 +240,8 @@ country_event = {
 country_event = {
  id = Phrolova_event.11018
  is_triggered_only = yes
- title = PF_AMX_FINAL_TITLE
- desc = PF_AMX_FINAL_DESC
+ title = pf_aemeath_final_title
+ desc = pf_aemeath_final_desc
  trigger = {
   has_country_flag = pf075_ame_final_invited
   NOT = {
@@ -262,7 +261,7 @@ country_event = {
   set_country_flag = pf44_ame_final_started
  }
  option = {
-  name = PF_AMX_FINAL_NEXT
+  name = pf_aemeath_final_next
   hidden_effect = {
    country_event = {
     id = Phrolova_event.12110
@@ -274,8 +273,8 @@ country_event = {
 country_event = {
  id = Phrolova_event.11020
  is_triggered_only = yes
- title = PF_PHX_HOME_TITLE
- desc = PF_PHX_HOME_DESC
+ title = pf_phrolova_home_title
+ desc = pf_phrolova_home_desc
  trigger = {
   has_country_flag = pf075_home_running
  }
@@ -300,8 +299,8 @@ country_event = {
 country_event = {
  id = Phrolova_event.11021
  is_triggered_only = yes
- title = PF_PHX_GRAND_TITLE
- desc = PF_PHX_GRAND_DESC
+ title = pf_phrolova_grand_title
+ desc = pf_phrolova_grand_desc
  trigger = {
   has_country_flag = pf075_grand_running
  }
@@ -328,30 +327,63 @@ country_event = {
 
 
 country_event = { id = Phrolova_event.11030 is_triggered_only = yes
- title = PF_AMX_AID_FIRST_TITLE desc = PF_AMX_AID_FIRST_DESC
+ title = pf_aemeath_aid_first_title desc = pf_aemeath_aid_first_desc
  trigger = {  } immediate = { pf_speaker_aemeath = yes }
  diplomatic = yes event_window_type = leader_conversation
- custom_gui = "pf_character_conversation" custom_gui_option = "pf_character_conversation_option"
+ custom_gui = pf_aemeath_conversation custom_gui_option = "pf_character_conversation_option"
  picture = GFX_leader_recruitment_bg_renowned picture_event_data = { portrait = event_target:pf_speaker tooltip = no }
- option = { name = PF075_CONTINUE custom_tooltip = PF_AMX_AID_TT hidden_effect = { pf075_sync_aid_trait = yes } }
+ option = { name = PF075_CONTINUE custom_tooltip = pf_aemeath_aid_tt hidden_effect = { pf075_sync_aid_trait = yes } }
 }
 
-country_event = { id = Phrolova_event.11031 is_triggered_only = yes
- title = PF_AMX_DEFENDER_1_TITLE desc = PF_AMX_DEFENDER_1_DESC
- trigger = { has_country_flag = pf_aemeath_recruited NOT = { has_country_flag = pf075_defender_1_seen } } immediate = { pf_speaker_aemeath = yes set_country_flag = pf075_defender_1_seen }
- diplomatic = yes event_window_type = leader_conversation
- custom_gui = "pf_character_conversation" custom_gui_option = "pf_character_conversation_option"
- picture = GFX_leader_recruitment_bg_renowned picture_event_data = { portrait = event_target:pf_speaker tooltip = no }
- option = { name = PF075_CONTINUE hidden_effect = { set_country_flag = pf075_defender_1_seen } }
+country_event = {
+    id = Phrolova_event.11031
+    is_triggered_only = yes
+    title = pf_aemeath_defender_1_title
+    desc = pf_aemeath_defender_1_desc
+    trigger = { pf_ame_defender_intro_available = yes }
+    immediate = {
+        set_country_flag = pf28_memory_seen_11031
+        set_country_flag = pf075_defender_1_seen
+        set_country_flag = pf_ame_defender_intro_open
+    }
+    diplomatic = yes
+    custom_gui = pf_ui_pf_art_ame_defender_intro
+    custom_gui_option = pf_cinematic_option
+    picture = GFX_pf_art_ame_defender_intro
+    option = {
+        name = pf_aemeath_defender_confirm
+        custom_tooltip = pf_aemeath_defender_unlock
+        hidden_effect = {
+            remove_country_flag = pf_ame_defender_intro_open
+            set_timed_country_flag = { flag = pf_ame_defender_final_wait days = 30 }
+        }
+    }
 }
 
-country_event = { id = Phrolova_event.11032 is_triggered_only = yes
- title = PF_AMX_DEFENDER_5_TITLE desc = PF_AMX_DEFENDER_5_DESC
- trigger = { has_country_flag = pf_aemeath_recruited NOT = { has_country_flag = pf075_defender_5_seen } } immediate = { pf_speaker_aemeath = yes set_country_flag = pf075_defender_5_seen set_country_flag = pf075_defender_1_seen }
- diplomatic = yes event_window_type = leader_conversation
- custom_gui = "pf_character_conversation" custom_gui_option = "pf_character_conversation_option"
- picture = GFX_leader_recruitment_bg_renowned picture_event_data = { portrait = event_target:pf_speaker tooltip = no }
- option = { name = PF075_CONTINUE hidden_effect = { set_country_flag = pf075_defender_1_seen set_country_flag = pf075_defender_5_seen set_country_flag = pf075_defender_1_seen } }
+country_event = {
+    id = Phrolova_event.11032
+    is_triggered_only = yes
+    title = pf_aemeath_defender_5_title
+    desc = {
+        trigger = { has_country_flag = pf075_first_aid_seen }
+        text = pf_aemeath_defender_aid_desc
+    }
+    desc = {
+        trigger = { NOT = { has_country_flag = pf075_first_aid_seen } }
+        text = pf_aemeath_defender_5_desc
+    }
+    trigger = { pf_ame_defender_final_available = yes }
+    immediate = {
+        pf_speaker_aemeath = yes
+        set_country_flag = pf075_defender_5_seen
+    }
+    diplomatic = yes
+    event_window_type = leader_conversation
+    custom_gui = pf_aemeath_conversation
+    custom_gui_option = pf_character_conversation_option
+    picture = GFX_leader_recruitment_bg_renowned
+    picture_event_data = { portrait = event_target:pf_speaker tooltip = no }
+    option = { name = pf_aemeath_defender_final_confirm }
 }
 
 country_event = { id = Phrolova_event.11060 is_triggered_only = yes hide_window = yes trigger = { is_ai = no } immediate = { 
@@ -511,8 +543,8 @@ country_event = { id = Phrolova_event.11023 is_triggered_only = yes hide_window 
 country_event = {
  id = Phrolova_event.11480
  is_triggered_only = yes
- title = PF_SK_OVERVIEW_TITLE
- desc = PF_SK_OVERVIEW_DESC
+ title = pf_shorekeeper_overview_title
+ desc = pf_shorekeeper_overview_desc
  diplomatic = yes
  event_window_type = leader_conversation
  custom_gui = pf_character_conversation
@@ -540,6 +572,6 @@ country_event = {
             }
         }
     } }
- option = { name = PF48_SK_RECORDS is_dialog_only = yes response_text = PF48_SK_RECORDS_DESC custom_tooltip = PF48_SK_RECORDS_DESC }
+ option = { name = pf_shorekeeper_records is_dialog_only = yes response_text = pf_shorekeeper_records_desc custom_tooltip = pf_shorekeeper_records_desc }
  option = { name = PF_back hidden_effect = { country_event = { id = Phrolova_event.1720 } } }
 }

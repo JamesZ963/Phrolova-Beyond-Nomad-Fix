@@ -1,0 +1,1311 @@
+namespace = pf_c
+
+# Read-only manuscript review windows. They do not use plot event IDs.
+
+country_event = {
+    id = pf_c.9300
+    is_triggered_only = yes
+    title = pf_denia_breakdown_draft_title
+    desc = pf_denia_breakdown_draft_desc
+    picture = GFX_pf_art_mystery_small
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_plot hidden_effect = { country_event = { id = pf_c.9301 } } }
+    option = { name = pf_denia_breakdown_draft_extra hidden_effect = { country_event = { id = pf_c.9302 } } }
+    option = { name = pf_denia_breakdown_back hidden_effect = { country_event = { id = pf_c.900 } } }
+}
+
+country_event = {
+    id = pf_c.9401
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_workshop_in_the_tides_title
+    desc = pf_denia_breakdown_scene_workshop_in_the_tides_desc
+    picture = GFX_pf_c_archive_site1
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9303 } } }
+}
+
+country_event = {
+    id = pf_c.9402
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_dismantled_shipyard_title
+    desc = pf_denia_breakdown_scene_dismantled_shipyard_desc
+    picture = GFX_pf_c_archive_site1
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9303 } } }
+}
+
+country_event = {
+    id = pf_c.9403
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_echo_catalyst_chamber_title
+    desc = pf_denia_breakdown_scene_echo_catalyst_chamber_desc
+    picture = GFX_pf_c_archive_site1
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9303 } } }
+}
+
+country_event = {
+    id = pf_c.9404
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_red_box_and_score_title
+    desc = pf_denia_breakdown_scene_red_box_and_score_desc
+    picture = GFX_pf_c_archive_site1
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9303 } } }
+}
+
+country_event = {
+    id = pf_c.9405
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_first_site_verdict_title
+    desc = pf_denia_breakdown_scene_first_site_verdict_desc
+    picture = Phrolova_events_yansuan
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9303 } } }
+}
+
+country_event = {
+    id = pf_c.9303
+    is_triggered_only = yes
+    title = pf_denia_breakdown_draft_group_9303
+    desc = pf_denia_breakdown_draft_survey
+    picture = GFX_pf_c_archive_site1
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_scene_workshop_in_the_tides_title hidden_effect = { country_event = { id = pf_c.9401 } } }
+    option = { name = pf_denia_breakdown_scene_dismantled_shipyard_title hidden_effect = { country_event = { id = pf_c.9402 } } }
+    option = { name = pf_denia_breakdown_scene_echo_catalyst_chamber_title hidden_effect = { country_event = { id = pf_c.9403 } } }
+    option = { name = pf_denia_breakdown_scene_red_box_and_score_title hidden_effect = { country_event = { id = pf_c.9404 } } }
+    option = { name = pf_denia_breakdown_scene_first_site_verdict_title hidden_effect = { country_event = { id = pf_c.9405 } } }
+    option = { name = pf_denia_breakdown_back hidden_effect = { country_event = { id = pf_c.9301 } } }
+}
+
+country_event = {
+    id = pf_c.9406
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_accretion_theater_title
+    desc = pf_denia_breakdown_scene_accretion_theater_desc
+    picture = GFX_pf_c_archive_site2
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9304 } } }
+}
+
+country_event = {
+    id = pf_c.9407
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_unperformed_prelude_title
+    desc = pf_denia_breakdown_scene_unperformed_prelude_desc
+    picture = GFX_pf_c_archive_site2
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9304 } } }
+}
+
+country_event = {
+    id = pf_c.9408
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_backstage_title
+    desc = pf_denia_breakdown_scene_backstage_desc
+    picture = GFX_pf_c_archive_site2
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9304 } } }
+}
+
+country_event = {
+    id = pf_c.9409
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_last_act_script_title
+    desc = pf_denia_breakdown_scene_last_act_script_desc
+    picture = GFX_pf_c_archive_site2
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9304 } } }
+}
+
+country_event = {
+    id = pf_c.9410
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_second_site_verdict_title
+    desc = pf_denia_breakdown_scene_second_site_verdict_desc
+    picture = Phrolova_events_yansuan
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9304 } } }
+}
+
+country_event = {
+    id = pf_c.9304
+    is_triggered_only = yes
+    title = pf_denia_breakdown_draft_group_9304
+    desc = pf_denia_breakdown_draft_survey
+    picture = GFX_pf_c_archive_site2
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_scene_accretion_theater_title hidden_effect = { country_event = { id = pf_c.9406 } } }
+    option = { name = pf_denia_breakdown_scene_unperformed_prelude_title hidden_effect = { country_event = { id = pf_c.9407 } } }
+    option = { name = pf_denia_breakdown_scene_backstage_title hidden_effect = { country_event = { id = pf_c.9408 } } }
+    option = { name = pf_denia_breakdown_scene_last_act_script_title hidden_effect = { country_event = { id = pf_c.9409 } } }
+    option = { name = pf_denia_breakdown_scene_second_site_verdict_title hidden_effect = { country_event = { id = pf_c.9410 } } }
+    option = { name = pf_denia_breakdown_back hidden_effect = { country_event = { id = pf_c.9301 } } }
+}
+
+country_event = {
+    id = pf_c.9411
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_horizon_boundary_title
+    desc = pf_denia_breakdown_scene_horizon_boundary_desc
+    picture = GFX_pf_c_shadow_project
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9305 } } }
+}
+
+country_event = {
+    id = pf_c.9412
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_anchor_first_ring_title
+    desc = pf_denia_breakdown_scene_anchor_first_ring_desc
+    picture = GFX_pf_c_anchor_engineering
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9305 } } }
+}
+
+country_event = {
+    id = pf_c.9413
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_anchor_echo_title
+    desc = pf_denia_breakdown_scene_anchor_echo_desc
+    picture = GFX_pf_c_anchor_engineering
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9305 } } }
+}
+
+country_event = {
+    id = pf_c.9414
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_anchor_axis_title
+    desc = pf_denia_breakdown_scene_anchor_axis_desc
+    picture = GFX_pf_c_anchor_engineering
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9305 } } }
+}
+
+country_event = {
+    id = pf_c.9416
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_shadow_first_loss_title
+    desc = pf_denia_breakdown_scene_shadow_first_loss_desc
+    picture = GFX_pf_c_anchor_engineering
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9305 } } }
+}
+
+country_event = {
+    id = pf_c.9417
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_shadow_first_recall_title
+    desc = pf_denia_breakdown_scene_shadow_first_recall_desc
+    picture = GFX_pf_c_anchor_engineering
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9305 } } }
+}
+
+country_event = {
+    id = pf_c.9305
+    is_triggered_only = yes
+    title = pf_denia_breakdown_draft_group_9305
+    desc = pf_denia_breakdown_draft_survey
+    picture = GFX_pf_c_anchor_engineering
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_scene_horizon_boundary_title hidden_effect = { country_event = { id = pf_c.9411 } } }
+    option = { name = pf_denia_breakdown_scene_anchor_first_ring_title hidden_effect = { country_event = { id = pf_c.9412 } } }
+    option = { name = pf_denia_breakdown_scene_anchor_echo_title hidden_effect = { country_event = { id = pf_c.9413 } } }
+    option = { name = pf_denia_breakdown_scene_anchor_axis_title hidden_effect = { country_event = { id = pf_c.9414 } } }
+    option = { name = pf_denia_breakdown_scene_shadow_first_loss_title hidden_effect = { country_event = { id = pf_c.9416 } } }
+    option = { name = pf_denia_breakdown_scene_shadow_first_recall_title hidden_effect = { country_event = { id = pf_c.9417 } } }
+    option = { name = pf_denia_breakdown_back hidden_effect = { country_event = { id = pf_c.9301 } } }
+}
+
+country_event = {
+    id = pf_c.9418
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_orbital_echo_title
+    desc = pf_denia_breakdown_scene_orbital_echo_desc
+    picture = GFX_pf_art_mystery_small
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9306 } } }
+}
+
+country_event = {
+    id = pf_c.9419
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_blockade_title
+    desc = pf_denia_breakdown_scene_blockade_desc
+    picture = GFX_pf_art_mystery_small
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9306 } } }
+}
+
+country_event = {
+    id = pf_c.9420
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_folded_habitat_title
+    desc = pf_denia_breakdown_scene_folded_habitat_desc
+    picture = GFX_pf_art_mystery_small
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9306 } } }
+}
+
+country_event = {
+    id = pf_c.9421
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_folded_ringworld_title
+    desc = pf_denia_breakdown_scene_folded_ringworld_desc
+    picture = GFX_pf_art_mystery_small
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9306 } } }
+}
+
+country_event = {
+    id = pf_c.9422
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_lost_starlight_title
+    desc = pf_denia_breakdown_scene_lost_starlight_desc
+    picture = GFX_pf_art_mystery_small
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9306 } } }
+}
+
+country_event = {
+    id = pf_c.9423
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_return_colony_title
+    desc = pf_denia_breakdown_scene_return_colony_desc
+    picture = GFX_pf_art_mystery_small
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9306 } } }
+}
+
+country_event = {
+    id = pf_c.9424
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_return_habitat_title
+    desc = pf_denia_breakdown_scene_return_habitat_desc
+    picture = GFX_pf_art_mystery_small
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9306 } } }
+}
+
+country_event = {
+    id = pf_c.9306
+    is_triggered_only = yes
+    title = pf_denia_breakdown_draft_group_9306
+    desc = pf_denia_breakdown_draft_survey
+    picture = GFX_pf_art_mystery_small
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_scene_orbital_echo_title hidden_effect = { country_event = { id = pf_c.9418 } } }
+    option = { name = pf_denia_breakdown_scene_blockade_title hidden_effect = { country_event = { id = pf_c.9419 } } }
+    option = { name = pf_denia_breakdown_scene_folded_habitat_title hidden_effect = { country_event = { id = pf_c.9420 } } }
+    option = { name = pf_denia_breakdown_scene_folded_ringworld_title hidden_effect = { country_event = { id = pf_c.9421 } } }
+    option = { name = pf_denia_breakdown_scene_lost_starlight_title hidden_effect = { country_event = { id = pf_c.9422 } } }
+    option = { name = pf_denia_breakdown_scene_return_colony_title hidden_effect = { country_event = { id = pf_c.9423 } } }
+    option = { name = pf_denia_breakdown_scene_return_habitat_title hidden_effect = { country_event = { id = pf_c.9424 } } }
+    option = { name = pf_denia_breakdown_back hidden_effect = { country_event = { id = pf_c.9301 } } }
+}
+
+country_event = {
+    id = pf_c.9425
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_return_ringworld_title
+    desc = pf_denia_breakdown_scene_return_ringworld_desc
+    picture = GFX_pf_art_mystery_small
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9307 } } }
+}
+
+country_event = {
+    id = pf_c.9426
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_return_anchor_title
+    desc = pf_denia_breakdown_scene_return_anchor_desc
+    picture = GFX_pf_art_mystery_small
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9307 } } }
+}
+
+country_event = {
+    id = pf_c.9427
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_own_roster_title
+    desc = pf_denia_breakdown_scene_own_roster_desc
+    picture = GFX_pf_art_mystery_small
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9307 } } }
+}
+
+country_event = {
+    id = pf_c.9307
+    is_triggered_only = yes
+    title = pf_denia_breakdown_draft_group_9307
+    desc = pf_denia_breakdown_draft_survey
+    picture = GFX_pf_art_mystery_small
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_scene_return_ringworld_title hidden_effect = { country_event = { id = pf_c.9425 } } }
+    option = { name = pf_denia_breakdown_scene_return_anchor_title hidden_effect = { country_event = { id = pf_c.9426 } } }
+    option = { name = pf_denia_breakdown_scene_own_roster_title hidden_effect = { country_event = { id = pf_c.9427 } } }
+    option = { name = pf_denia_breakdown_back hidden_effect = { country_event = { id = pf_c.9301 } } }
+}
+
+country_event = {
+    id = pf_c.9428
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_offer_dark_matter_title
+    desc = pf_denia_breakdown_scene_offer_dark_matter_desc
+    picture = GFX_pf_c_tilted_horizon
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9308 } } }
+}
+
+country_event = {
+    id = pf_c.9429
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_offer_population_title
+    desc = pf_denia_breakdown_scene_offer_population_desc
+    picture = GFX_pf_c_tilted_horizon
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9308 } } }
+}
+
+country_event = {
+    id = pf_c.9430
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_horizon_first_open_title
+    desc = pf_denia_breakdown_scene_horizon_first_open_desc
+    picture = GFX_pf_c_tilted_horizon
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9308 } } }
+}
+
+country_event = {
+    id = pf_c.9431
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_horizon_first_renewal_title
+    desc = pf_denia_breakdown_scene_horizon_first_renewal_desc
+    picture = GFX_pf_c_tilted_horizon
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9308 } } }
+}
+
+country_event = {
+    id = pf_c.9432
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_horizon_paused_title
+    desc = pf_denia_breakdown_scene_horizon_paused_desc
+    picture = GFX_pf_c_tilted_horizon
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9308 } } }
+}
+
+country_event = {
+    id = pf_c.9433
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_horizon_approach_title
+    desc = pf_denia_breakdown_scene_horizon_approach_desc
+    picture = GFX_pf_c_tilted_horizon
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9308 } } }
+}
+
+country_event = {
+    id = pf_c.9434
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_horizon_core_title
+    desc = pf_denia_breakdown_scene_horizon_core_desc
+    picture = GFX_pf_c_tilted_horizon
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9308 } } }
+}
+
+country_event = {
+    id = pf_c.9308
+    is_triggered_only = yes
+    title = pf_denia_breakdown_draft_group_9308
+    desc = pf_denia_breakdown_draft_survey
+    picture = GFX_pf_c_tilted_horizon
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_scene_offer_dark_matter_title hidden_effect = { country_event = { id = pf_c.9428 } } }
+    option = { name = pf_denia_breakdown_scene_offer_population_title hidden_effect = { country_event = { id = pf_c.9429 } } }
+    option = { name = pf_denia_breakdown_scene_horizon_first_open_title hidden_effect = { country_event = { id = pf_c.9430 } } }
+    option = { name = pf_denia_breakdown_scene_horizon_first_renewal_title hidden_effect = { country_event = { id = pf_c.9431 } } }
+    option = { name = pf_denia_breakdown_scene_horizon_paused_title hidden_effect = { country_event = { id = pf_c.9432 } } }
+    option = { name = pf_denia_breakdown_scene_horizon_approach_title hidden_effect = { country_event = { id = pf_c.9433 } } }
+    option = { name = pf_denia_breakdown_scene_horizon_core_title hidden_effect = { country_event = { id = pf_c.9434 } } }
+    option = { name = pf_denia_breakdown_back hidden_effect = { country_event = { id = pf_c.9301 } } }
+}
+
+country_event = {
+    id = pf_c.9435
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_horizon_backflow_title
+    desc = pf_denia_breakdown_scene_horizon_backflow_desc
+    picture = GFX_pf_c_horizon_backlash
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9309 } } }
+}
+
+country_event = {
+    id = pf_c.9436
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_horizon_aftermath_title
+    desc = pf_denia_breakdown_scene_horizon_aftermath_desc
+    picture = GFX_pf_c_horizon_backlash
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9309 } } }
+}
+
+country_event = {
+    id = pf_c.9309
+    is_triggered_only = yes
+    title = pf_denia_breakdown_draft_group_9309
+    desc = pf_denia_breakdown_draft_survey
+    picture = GFX_pf_c_tilted_horizon
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_scene_horizon_backflow_title hidden_effect = { country_event = { id = pf_c.9435 } } }
+    option = { name = pf_denia_breakdown_scene_horizon_aftermath_title hidden_effect = { country_event = { id = pf_c.9436 } } }
+    option = { name = pf_denia_breakdown_back hidden_effect = { country_event = { id = pf_c.9301 } } }
+}
+
+country_event = {
+    id = pf_c.9437
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_resonance_nemesis_title
+    desc = pf_denia_breakdown_scene_resonance_nemesis_desc
+    picture = GFX_pf_art_mystery_small
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9310 } } }
+}
+
+country_event = {
+    id = pf_c.9438
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_resonance_cosmogenesis_title
+    desc = pf_denia_breakdown_scene_resonance_cosmogenesis_desc
+    picture = GFX_pf_art_mystery_small
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9310 } } }
+}
+
+country_event = {
+    id = pf_c.9439
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_resonance_behemoth_title
+    desc = pf_denia_breakdown_scene_resonance_behemoth_desc
+    picture = GFX_pf_art_mystery_small
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9310 } } }
+}
+
+country_event = {
+    id = pf_c.9440
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_resonance_dendro_title
+    desc = pf_denia_breakdown_scene_resonance_dendro_desc
+    picture = GFX_pf_art_mystery_small
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9310 } } }
+}
+
+country_event = {
+    id = pf_c.9310
+    is_triggered_only = yes
+    title = pf_denia_breakdown_draft_group_9310
+    desc = pf_denia_breakdown_draft_survey
+    picture = GFX_pf_art_mystery_small
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_scene_resonance_nemesis_title hidden_effect = { country_event = { id = pf_c.9437 } } }
+    option = { name = pf_denia_breakdown_scene_resonance_cosmogenesis_title hidden_effect = { country_event = { id = pf_c.9438 } } }
+    option = { name = pf_denia_breakdown_scene_resonance_behemoth_title hidden_effect = { country_event = { id = pf_c.9439 } } }
+    option = { name = pf_denia_breakdown_scene_resonance_dendro_title hidden_effect = { country_event = { id = pf_c.9440 } } }
+    option = { name = pf_denia_breakdown_back hidden_effect = { country_event = { id = pf_c.9301 } } }
+}
+
+country_event = {
+    id = pf_c.9441
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_empty_census_title
+    desc = pf_denia_breakdown_scene_empty_census_desc
+    picture = GFX_pf_art_solaris_2_small
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9311 } } }
+}
+
+country_event = {
+    id = pf_c.9442
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_theater_title
+    desc = pf_denia_breakdown_scene_theater_desc
+    picture = GFX_pf_art_solaris_2_small
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9311 } } }
+}
+
+country_event = {
+    id = pf_c.9443
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_shorekeeper_chart_title
+    desc = pf_denia_breakdown_scene_shorekeeper_chart_desc
+    picture = GFX_pf_art_solaris_2_small
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9311 } } }
+}
+
+country_event = {
+    id = pf_c.9444
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_resonance_afterimage_title
+    desc = pf_denia_breakdown_scene_resonance_afterimage_desc
+    picture = GFX_pf_art_solaris_2_small
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9311 } } }
+}
+
+country_event = {
+    id = pf_c.9311
+    is_triggered_only = yes
+    title = pf_denia_breakdown_draft_group_9311
+    desc = pf_denia_breakdown_draft_survey
+    picture = GFX_pf_art_mystery_small
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_scene_empty_census_title hidden_effect = { country_event = { id = pf_c.9441 } } }
+    option = { name = pf_denia_breakdown_scene_theater_title hidden_effect = { country_event = { id = pf_c.9442 } } }
+    option = { name = pf_denia_breakdown_scene_shorekeeper_chart_title hidden_effect = { country_event = { id = pf_c.9443 } } }
+    option = { name = pf_denia_breakdown_scene_resonance_afterimage_title hidden_effect = { country_event = { id = pf_c.9444 } } }
+    option = { name = pf_denia_breakdown_back hidden_effect = { country_event = { id = pf_c.9301 } } }
+}
+
+country_event = {
+    id = pf_c.9445
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_faded_album_title
+    desc = pf_denia_breakdown_scene_faded_album_desc
+    picture = GFX_pf_c_birthday_small
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9312 } } }
+}
+
+country_event = {
+    id = pf_c.9446
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_birthday_invitation_title
+    desc = pf_denia_breakdown_scene_birthday_invitation_desc
+    picture = GFX_pf_c_birthday_small
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9312 } } }
+}
+
+country_event = {
+    id = pf_c.9447
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_phrolova_message_title
+    desc = pf_denia_breakdown_scene_phrolova_message_desc
+    picture = GFX_pf_c_birthday_small
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9312 } } }
+}
+
+country_event = {
+    id = pf_c.9448
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_birthday_alternate_invitation_title
+    desc = pf_denia_breakdown_scene_birthday_alternate_invitation_desc
+    picture = GFX_pf_c_birthday_small
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9312 } } }
+}
+
+country_event = {
+    id = pf_c.9312
+    is_triggered_only = yes
+    title = pf_denia_breakdown_draft_group_9312
+    desc = pf_denia_breakdown_draft_survey
+    picture = GFX_pf_art_mystery_small
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_scene_faded_album_title hidden_effect = { country_event = { id = pf_c.9445 } } }
+    option = { name = pf_denia_breakdown_scene_birthday_invitation_title hidden_effect = { country_event = { id = pf_c.9446 } } }
+    option = { name = pf_denia_breakdown_scene_phrolova_message_title hidden_effect = { country_event = { id = pf_c.9447 } } }
+    option = { name = pf_denia_breakdown_scene_birthday_alternate_invitation_title hidden_effect = { country_event = { id = pf_c.9448 } } }
+    option = { name = pf_denia_breakdown_back hidden_effect = { country_event = { id = pf_c.9301 } } }
+}
+
+country_event = {
+    id = pf_c.9449
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_finale_reply_1_title
+    desc = pf_denia_breakdown_scene_finale_reply_1_desc
+    picture = GFX_pf_c_birthday_close_small
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9313 } } }
+}
+
+country_event = {
+    id = pf_c.9450
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_finale_reply_2_title
+    desc = pf_denia_breakdown_scene_finale_reply_2_desc
+    picture = GFX_pf_c_birthday_close_small
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9313 } } }
+}
+
+country_event = {
+    id = pf_c.9451
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_finale_reply_3_title
+    desc = pf_denia_breakdown_scene_finale_reply_3_desc
+    picture = GFX_pf_c_birthday_close_small
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9313 } } }
+}
+
+country_event = {
+    id = pf_c.9452
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_finale_reply_4_title
+    desc = pf_denia_breakdown_scene_finale_reply_4_desc
+    picture = GFX_pf_c_birthday_close_small
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9313 } } }
+}
+
+country_event = {
+    id = pf_c.9453
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_finale_reply_5_title
+    desc = pf_denia_breakdown_scene_finale_reply_5_desc
+    picture = GFX_pf_c_birthday_close_small
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9313 } } }
+}
+
+country_event = {
+    id = pf_c.9313
+    is_triggered_only = yes
+    title = pf_denia_breakdown_draft_group_9313
+    desc = pf_denia_breakdown_draft_survey
+    picture = GFX_pf_art_mystery_small
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_scene_finale_reply_1_title hidden_effect = { country_event = { id = pf_c.9449 } } }
+    option = { name = pf_denia_breakdown_scene_finale_reply_2_title hidden_effect = { country_event = { id = pf_c.9450 } } }
+    option = { name = pf_denia_breakdown_scene_finale_reply_3_title hidden_effect = { country_event = { id = pf_c.9451 } } }
+    option = { name = pf_denia_breakdown_scene_finale_reply_4_title hidden_effect = { country_event = { id = pf_c.9452 } } }
+    option = { name = pf_denia_breakdown_scene_finale_reply_5_title hidden_effect = { country_event = { id = pf_c.9453 } } }
+    option = { name = pf_denia_breakdown_back hidden_effect = { country_event = { id = pf_c.9302 } } }
+}
+
+country_event = {
+    id = pf_c.9454
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_phrolova_blueprint_title
+    desc = pf_denia_breakdown_scene_phrolova_blueprint_desc
+    picture = Phrolova_events_yansuan
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9314 } } }
+}
+
+country_event = {
+    id = pf_c.9455
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_phrolova_manifesto_title
+    desc = pf_denia_breakdown_scene_phrolova_manifesto_desc
+    picture = Phrolova_events_yansuan
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9314 } } }
+}
+
+country_event = {
+    id = pf_c.9314
+    is_triggered_only = yes
+    title = pf_denia_breakdown_draft_group_9314
+    desc = pf_denia_breakdown_draft_survey
+    picture = GFX_pf_art_mystery_small
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_scene_phrolova_blueprint_title hidden_effect = { country_event = { id = pf_c.9454 } } }
+    option = { name = pf_denia_breakdown_scene_phrolova_manifesto_title hidden_effect = { country_event = { id = pf_c.9455 } } }
+    option = { name = pf_denia_breakdown_preview_1_burn_topic hidden_effect = { country_event = { id = pf_c.9493 } } }
+    option = { name = pf_denia_breakdown_preview_2_burn_topic hidden_effect = { country_event = { id = pf_c.9494 } } }
+    option = { name = pf_denia_breakdown_preview_reopen hidden_effect = { country_event = { id = pf_c.9495 } } }
+    option = { name = pf_denia_breakdown_preview_confirmations hidden_effect = { country_event = { id = pf_c.9496 } } }
+    option = { name = pf_denia_breakdown_back hidden_effect = { country_event = { id = pf_c.9302 } } }
+}
+
+country_event = {
+    id = pf_c.9457
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_edict_finale_title
+    desc = pf_denia_breakdown_scene_edict_finale_desc
+    picture = Phrolova_events_yansuan
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9315 } } }
+}
+
+country_event = {
+    id = pf_c.9458
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_situation_horizon_title
+    desc = pf_denia_breakdown_scene_situation_horizon_desc
+    picture = GFX_pf_c_tilted_horizon
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9315 } } }
+}
+
+country_event = {
+    id = pf_c.9459
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_decision_enter_horizon_title
+    desc = pf_denia_breakdown_scene_decision_enter_horizon_desc
+    picture = GFX_pf_art_mystery_small
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9315 } } }
+}
+
+country_event = {
+    id = pf_c.9460
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_bombardment_bubble_collapse_title
+    desc = pf_denia_breakdown_scene_bombardment_bubble_collapse_desc
+    picture = GFX_pf_art_mystery_small
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9315 } } }
+}
+
+country_event = {
+    id = pf_c.9461
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_modifier_enter_horizon_title
+    desc = pf_denia_breakdown_scene_modifier_enter_horizon_desc
+    picture = GFX_pf_art_mystery_small
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9315 } } }
+}
+
+country_event = {
+    id = pf_c.9462
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_shadow_warship_title
+    desc = pf_denia_breakdown_scene_shadow_warship_desc
+    picture = GFX_pf_art_mystery_small
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9315 } } }
+}
+
+country_event = {
+    id = pf_c.9463
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_technology_anchor_title
+    desc = pf_denia_breakdown_scene_technology_anchor_desc
+    picture = GFX_pf_c_anchor_engineering
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9315 } } }
+}
+
+country_event = {
+    id = pf_c.9315
+    is_triggered_only = yes
+    title = pf_denia_breakdown_draft_group_9315
+    desc = pf_denia_breakdown_draft_survey
+    picture = GFX_pf_art_mystery_small
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_scene_edict_finale_title hidden_effect = { country_event = { id = pf_c.9457 } } }
+    option = { name = pf_denia_breakdown_scene_situation_horizon_title hidden_effect = { country_event = { id = pf_c.9458 } } }
+    option = { name = pf_denia_breakdown_scene_decision_enter_horizon_title hidden_effect = { country_event = { id = pf_c.9459 } } }
+    option = { name = pf_denia_breakdown_scene_bombardment_bubble_collapse_title hidden_effect = { country_event = { id = pf_c.9460 } } }
+    option = { name = pf_denia_breakdown_scene_modifier_enter_horizon_title hidden_effect = { country_event = { id = pf_c.9461 } } }
+    option = { name = pf_denia_breakdown_scene_shadow_warship_title hidden_effect = { country_event = { id = pf_c.9462 } } }
+    option = { name = pf_denia_breakdown_scene_technology_anchor_title hidden_effect = { country_event = { id = pf_c.9463 } } }
+    option = { name = pf_denia_breakdown_back hidden_effect = { country_event = { id = pf_c.9302 } } }
+}
+
+country_event = {
+    id = pf_c.9464
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_anchor_stage_one_title
+    desc = pf_denia_breakdown_scene_anchor_stage_one_desc
+    picture = GFX_pf_c_anchor_engineering
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9316 } } }
+}
+
+country_event = {
+    id = pf_c.9465
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_anchor_stage_two_title
+    desc = pf_denia_breakdown_scene_anchor_stage_two_desc
+    picture = GFX_pf_c_anchor_engineering
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9316 } } }
+}
+
+country_event = {
+    id = pf_c.9466
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_anchor_stage_three_title
+    desc = pf_denia_breakdown_scene_anchor_stage_three_desc
+    picture = GFX_pf_c_anchor_engineering
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9316 } } }
+}
+
+country_event = {
+    id = pf_c.9467
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_remnant_upgrade_title
+    desc = pf_denia_breakdown_scene_remnant_upgrade_desc
+    picture = GFX_pf_art_mystery_small
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9316 } } }
+}
+
+country_event = {
+    id = pf_c.9468
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_anchor_stage_two_project_title
+    desc = pf_denia_breakdown_scene_anchor_stage_two_project_desc
+    picture = GFX_pf_c_anchor_engineering
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9316 } } }
+}
+
+country_event = {
+    id = pf_c.9469
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_anchor_stage_three_project_title
+    desc = pf_denia_breakdown_scene_anchor_stage_three_project_desc
+    picture = GFX_pf_c_anchor_engineering
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9316 } } }
+}
+
+country_event = {
+    id = pf_c.9470
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_anchor_final_project_title
+    desc = pf_denia_breakdown_scene_anchor_final_project_desc
+    picture = GFX_pf_c_anchor_engineering
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9316 } } }
+}
+
+country_event = {
+    id = pf_c.9316
+    is_triggered_only = yes
+    title = pf_denia_breakdown_draft_group_9316
+    desc = pf_denia_breakdown_draft_survey
+    picture = GFX_pf_art_mystery_small
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_scene_anchor_stage_one_title hidden_effect = { country_event = { id = pf_c.9464 } } }
+    option = { name = pf_denia_breakdown_scene_anchor_stage_two_title hidden_effect = { country_event = { id = pf_c.9465 } } }
+    option = { name = pf_denia_breakdown_scene_anchor_stage_three_title hidden_effect = { country_event = { id = pf_c.9466 } } }
+    option = { name = pf_denia_breakdown_scene_remnant_upgrade_title hidden_effect = { country_event = { id = pf_c.9467 } } }
+    option = { name = pf_denia_breakdown_scene_anchor_stage_two_project_title hidden_effect = { country_event = { id = pf_c.9468 } } }
+    option = { name = pf_denia_breakdown_scene_anchor_stage_three_project_title hidden_effect = { country_event = { id = pf_c.9469 } } }
+    option = { name = pf_denia_breakdown_scene_anchor_final_project_title hidden_effect = { country_event = { id = pf_c.9470 } } }
+    option = { name = pf_denia_breakdown_back hidden_effect = { country_event = { id = pf_c.9302 } } }
+}
+
+country_event = {
+    id = pf_c.9471
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_shadow_recall_project_title
+    desc = pf_denia_breakdown_scene_shadow_recall_project_desc
+    picture = GFX_pf_c_anchor_engineering
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9317 } } }
+}
+
+country_event = {
+    id = pf_c.9472
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_birthday_appointment_title
+    desc = pf_denia_breakdown_scene_birthday_appointment_desc
+    picture = GFX_pf_art_mystery_small
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9317 } } }
+}
+
+country_event = {
+    id = pf_c.9473
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_silent_finale_title
+    desc = pf_denia_breakdown_scene_silent_finale_desc
+    picture = GFX_pf_art_mystery_small
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9317 } } }
+}
+
+country_event = {
+    id = pf_c.9474
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_imperial_backflow_title
+    desc = pf_denia_breakdown_scene_imperial_backflow_desc
+    picture = GFX_pf_c_horizon_backlash
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9317 } } }
+}
+
+country_event = {
+    id = pf_c.9475
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_laboratory_site_title
+    desc = pf_denia_breakdown_scene_laboratory_site_desc
+    picture = GFX_pf_c_archive_site1
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9317 } } }
+}
+
+country_event = {
+    id = pf_c.9476
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_script_site_title
+    desc = pf_denia_breakdown_scene_script_site_desc
+    picture = GFX_pf_c_archive_site2
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9317 } } }
+}
+
+country_event = {
+    id = pf_c.9317
+    is_triggered_only = yes
+    title = pf_denia_breakdown_draft_group_9317
+    desc = pf_denia_breakdown_draft_survey
+    picture = GFX_pf_art_mystery_small
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_scene_shadow_recall_project_title hidden_effect = { country_event = { id = pf_c.9471 } } }
+    option = { name = pf_denia_breakdown_scene_birthday_appointment_title hidden_effect = { country_event = { id = pf_c.9472 } } }
+    option = { name = pf_denia_breakdown_scene_silent_finale_title hidden_effect = { country_event = { id = pf_c.9473 } } }
+    option = { name = pf_denia_breakdown_scene_imperial_backflow_title hidden_effect = { country_event = { id = pf_c.9474 } } }
+    option = { name = pf_denia_breakdown_scene_laboratory_site_title hidden_effect = { country_event = { id = pf_c.9475 } } }
+    option = { name = pf_denia_breakdown_scene_script_site_title hidden_effect = { country_event = { id = pf_c.9476 } } }
+    option = { name = pf_denia_breakdown_back hidden_effect = { country_event = { id = pf_c.9302 } } }
+}
+
+country_event = {
+    id = pf_c.9477
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_archive_shipyard_title
+    desc = pf_denia_breakdown_scene_archive_shipyard_desc
+    picture = GFX_pf_art_mystery_small
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9318 } } }
+}
+
+country_event = {
+    id = pf_c.9478
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_archive_lab_title
+    desc = pf_denia_breakdown_scene_archive_lab_desc
+    picture = GFX_pf_art_mystery_small
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9318 } } }
+}
+
+country_event = {
+    id = pf_c.9479
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_archive_jump_title
+    desc = pf_denia_breakdown_scene_archive_jump_desc
+    picture = GFX_pf_art_mystery_small
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9318 } } }
+}
+
+country_event = {
+    id = pf_c.9480
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_archive_civic_title
+    desc = pf_denia_breakdown_scene_archive_civic_desc
+    picture = GFX_pf_art_mystery_small
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9318 } } }
+}
+
+country_event = {
+    id = pf_c.9481
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_first_site_journal_title
+    desc = pf_denia_breakdown_scene_first_site_journal_desc
+    picture = GFX_pf_c_archive_site1
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9318 } } }
+}
+
+country_event = {
+    id = pf_c.9482
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_second_site_journal_title
+    desc = pf_denia_breakdown_scene_second_site_journal_desc
+    picture = GFX_pf_c_archive_site2
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9318 } } }
+}
+
+country_event = {
+    id = pf_c.9483
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_birthday_journal_title
+    desc = pf_denia_breakdown_scene_birthday_journal_desc
+    picture = GFX_pf_art_mystery_small
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9318 } } }
+}
+
+country_event = {
+    id = pf_c.9318
+    is_triggered_only = yes
+    title = pf_denia_breakdown_draft_group_9318
+    desc = pf_denia_breakdown_draft_survey
+    picture = GFX_pf_art_mystery_small
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_scene_archive_shipyard_title hidden_effect = { country_event = { id = pf_c.9477 } } }
+    option = { name = pf_denia_breakdown_scene_archive_lab_title hidden_effect = { country_event = { id = pf_c.9478 } } }
+    option = { name = pf_denia_breakdown_scene_archive_jump_title hidden_effect = { country_event = { id = pf_c.9479 } } }
+    option = { name = pf_denia_breakdown_scene_archive_civic_title hidden_effect = { country_event = { id = pf_c.9480 } } }
+    option = { name = pf_denia_breakdown_scene_first_site_journal_title hidden_effect = { country_event = { id = pf_c.9481 } } }
+    option = { name = pf_denia_breakdown_scene_second_site_journal_title hidden_effect = { country_event = { id = pf_c.9482 } } }
+    option = { name = pf_denia_breakdown_scene_birthday_journal_title hidden_effect = { country_event = { id = pf_c.9483 } } }
+    option = { name = pf_denia_breakdown_back hidden_effect = { country_event = { id = pf_c.9302 } } }
+}
+
+country_event = {
+    id = pf_c.9488
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_ending_accomplice_title
+    desc = pf_denia_breakdown_scene_ending_accomplice_desc
+    picture = GFX_pf_art_mystery_small
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9319 } } }
+}
+
+country_event = {
+    id = pf_c.9489
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_ending_promise_title
+    desc = pf_denia_breakdown_scene_ending_promise_desc
+    picture = GFX_pf_art_mystery_small
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9319 } } }
+}
+
+country_event = {
+    id = pf_c.9490
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_ending_remembrance_title
+    desc = pf_denia_breakdown_scene_ending_remembrance_desc
+    picture = GFX_pf_art_mystery_small
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9319 } } }
+}
+
+country_event = {
+    id = pf_c.9319
+    is_triggered_only = yes
+    title = pf_denia_breakdown_draft_group_9319
+    desc = pf_denia_breakdown_draft_survey
+    picture = GFX_pf_art_mystery_small
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_scene_ending_accomplice_title hidden_effect = { country_event = { id = pf_c.9488 } } }
+    option = { name = pf_denia_breakdown_scene_ending_promise_title hidden_effect = { country_event = { id = pf_c.9489 } } }
+    option = { name = pf_denia_breakdown_scene_ending_remembrance_title hidden_effect = { country_event = { id = pf_c.9490 } } }
+    option = { name = pf_denia_breakdown_back hidden_effect = { country_event = { id = pf_c.9302 } } }
+}
+
+country_event = {
+    id = pf_c.9491
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_ending_farewell_title
+    desc = pf_denia_breakdown_scene_ending_farewell_desc
+    picture = GFX_pf_art_mystery_small
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9320 } } }
+}
+
+country_event = {
+    id = pf_c.9492
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_ending_blank_title
+    desc = pf_denia_breakdown_scene_ending_blank_desc
+    picture = GFX_pf_art_mystery_small
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_continue hidden_effect = { country_event = { id = pf_c.9320 } } }
+}
+
+country_event = {
+    id = pf_c.9320
+    is_triggered_only = yes
+    title = pf_denia_breakdown_draft_group_9320
+    desc = pf_denia_breakdown_draft_survey
+    picture = GFX_pf_art_mystery_small
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_scene_ending_farewell_title hidden_effect = { country_event = { id = pf_c.9491 } } }
+    option = { name = pf_denia_breakdown_scene_ending_blank_title hidden_effect = { country_event = { id = pf_c.9492 } } }
+    option = { name = pf_denia_breakdown_back hidden_effect = { country_event = { id = pf_c.9302 } } }
+}
+
+country_event = {
+    id = pf_c.9301
+    is_triggered_only = yes
+    title = pf_denia_breakdown_draft_plot
+    desc = pf_denia_breakdown_draft_survey
+    picture = GFX_pf_art_mystery_small
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_group_9303 hidden_effect = { country_event = { id = pf_c.9303 } } }
+    option = { name = pf_denia_breakdown_draft_group_9304 hidden_effect = { country_event = { id = pf_c.9304 } } }
+    option = { name = pf_denia_breakdown_draft_group_9305 hidden_effect = { country_event = { id = pf_c.9305 } } }
+    option = { name = pf_denia_breakdown_draft_group_9306 hidden_effect = { country_event = { id = pf_c.9306 } } }
+    option = { name = pf_denia_breakdown_draft_group_9307 hidden_effect = { country_event = { id = pf_c.9307 } } }
+    option = { name = pf_denia_breakdown_draft_group_9308 hidden_effect = { country_event = { id = pf_c.9308 } } }
+    option = { name = pf_denia_breakdown_draft_group_9309 hidden_effect = { country_event = { id = pf_c.9309 } } }
+    option = { name = pf_denia_breakdown_draft_more hidden_effect = { country_event = { id = pf_c.9382 } } }
+    option = { name = pf_denia_breakdown_back hidden_effect = { country_event = { id = pf_c.9300 } } }
+}
+
+country_event = {
+    id = pf_c.9382
+    is_triggered_only = yes
+    title = pf_denia_breakdown_draft_plot
+    desc = pf_denia_breakdown_draft_survey
+    picture = GFX_pf_art_mystery_small
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_group_9310 hidden_effect = { country_event = { id = pf_c.9310 } } }
+    option = { name = pf_denia_breakdown_draft_group_9311 hidden_effect = { country_event = { id = pf_c.9311 } } }
+    option = { name = pf_denia_breakdown_draft_group_9312 hidden_effect = { country_event = { id = pf_c.9312 } } }
+    option = { name = pf_denia_breakdown_back hidden_effect = { country_event = { id = pf_c.9300 } } }
+}
+
+country_event = {
+    id = pf_c.9302
+    is_triggered_only = yes
+    title = pf_denia_breakdown_draft_extra
+    desc = pf_denia_breakdown_draft_survey
+    picture = GFX_pf_art_mystery_small
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_group_9313 hidden_effect = { country_event = { id = pf_c.9313 } } }
+    option = { name = pf_denia_breakdown_draft_group_9314 hidden_effect = { country_event = { id = pf_c.9314 } } }
+    option = { name = pf_denia_breakdown_draft_group_9315 hidden_effect = { country_event = { id = pf_c.9315 } } }
+    option = { name = pf_denia_breakdown_draft_group_9316 hidden_effect = { country_event = { id = pf_c.9316 } } }
+    option = { name = pf_denia_breakdown_draft_group_9317 hidden_effect = { country_event = { id = pf_c.9317 } } }
+    option = { name = pf_denia_breakdown_draft_group_9318 hidden_effect = { country_event = { id = pf_c.9318 } } }
+    option = { name = pf_denia_breakdown_draft_group_9319 hidden_effect = { country_event = { id = pf_c.9319 } } }
+    option = { name = pf_denia_breakdown_draft_more hidden_effect = { country_event = { id = pf_c.9383 } } }
+    option = { name = pf_denia_breakdown_back hidden_effect = { country_event = { id = pf_c.9300 } } }
+}
+
+country_event = {
+    id = pf_c.9383
+    is_triggered_only = yes
+    title = pf_denia_breakdown_draft_extra
+    desc = pf_denia_breakdown_draft_survey
+    picture = GFX_pf_art_mystery_small
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_draft_group_9320 hidden_effect = { country_event = { id = pf_c.9320 } } }
+    option = { name = pf_denia_breakdown_back hidden_effect = { country_event = { id = pf_c.9300 } } }
+}
+
+country_event = {
+    id = pf_c.9496
+    is_triggered_only = yes
+    title = pf_denia_breakdown_preview_confirmations
+    desc = pf_denia_breakdown_draft_survey
+    picture = GFX_pf_art_mystery_small
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_preview_1_keep_reply hidden_effect = { country_event = { id = pf_c.9497 } } }
+    option = { name = pf_denia_breakdown_preview_1_burn_reply hidden_effect = { country_event = { id = pf_c.9498 } } }
+    option = { name = pf_denia_breakdown_preview_2_adopt_reply hidden_effect = { country_event = { id = pf_c.9499 } } }
+    option = { name = pf_denia_breakdown_preview_2_only_reply hidden_effect = { country_event = { id = pf_c.9500 } } }
+    option = { name = pf_denia_breakdown_preview_2_reopen_reply hidden_effect = { country_event = { id = pf_c.9501 } } }
+    option = { name = pf_denia_breakdown_preview_2_burn_reply hidden_effect = { country_event = { id = pf_c.9502 } } }
+    option = { name = pf_denia_breakdown_back hidden_effect = { country_event = { id = pf_c.9314 } } }
+}
+
+country_event = {
+    id = pf_c.9493
+    is_triggered_only = yes
+    title = pf_denia_breakdown_preview_1_burn_topic
+    desc = pf_denia_breakdown_site_talk_draft_1_burn
+    picture = Phrolova_events_yansuan
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_back hidden_effect = { country_event = { id = pf_c.9314 } } }
+}
+
+country_event = {
+    id = pf_c.9494
+    is_triggered_only = yes
+    title = pf_denia_breakdown_preview_2_burn_topic
+    desc = pf_denia_breakdown_site_talk_2_burn
+    picture = Phrolova_events_yansuan
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_back hidden_effect = { country_event = { id = pf_c.9314 } } }
+}
+
+country_event = {
+    id = pf_c.9495
+    is_triggered_only = yes
+    title = pf_denia_breakdown_preview_reopen
+    desc = pf_denia_breakdown_site_2_verdict_with_offer
+    picture = Phrolova_events_yansuan
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_back hidden_effect = { country_event = { id = pf_c.9314 } } }
+}
+
+country_event = {
+    id = pf_c.9497
+    is_triggered_only = yes
+    title = pf_denia_breakdown_preview_1_keep_reply
+    desc = pf_denia_breakdown_site_1_keep_reply
+    picture = GFX_pf_c_archive_feedback1
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_back hidden_effect = { country_event = { id = pf_c.9496 } } }
+}
+
+country_event = {
+    id = pf_c.9498
+    is_triggered_only = yes
+    title = pf_denia_breakdown_preview_1_burn_reply
+    desc = pf_denia_breakdown_site_1_burn_reply
+    picture = GFX_pf_c_archive_feedback1
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_back hidden_effect = { country_event = { id = pf_c.9496 } } }
+}
+
+country_event = {
+    id = pf_c.9499
+    is_triggered_only = yes
+    title = pf_denia_breakdown_preview_2_adopt_reply
+    desc = pf_denia_breakdown_site_2_adopt_reply
+    picture = GFX_pf_c_archive_feedback2
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_back hidden_effect = { country_event = { id = pf_c.9496 } } }
+}
+
+country_event = {
+    id = pf_c.9500
+    is_triggered_only = yes
+    title = pf_denia_breakdown_preview_2_only_reply
+    desc = pf_denia_breakdown_site_2_adopt_only_reply
+    picture = GFX_pf_c_archive_feedback2
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_back hidden_effect = { country_event = { id = pf_c.9496 } } }
+}
+
+country_event = {
+    id = pf_c.9501
+    is_triggered_only = yes
+    title = pf_denia_breakdown_preview_2_reopen_reply
+    desc = pf_denia_breakdown_site_2_adopt_reopen_reply
+    picture = GFX_pf_c_archive_feedback2
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_back hidden_effect = { country_event = { id = pf_c.9496 } } }
+}
+
+country_event = {
+    id = pf_c.9502
+    is_triggered_only = yes
+    title = pf_denia_breakdown_preview_2_burn_reply
+    desc = pf_denia_breakdown_site_2_burn_reply
+    picture = GFX_pf_c_archive_feedback2
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_back hidden_effect = { country_event = { id = pf_c.9496 } } }
+}

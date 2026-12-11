@@ -152,7 +152,6 @@ country_event = {
  }
  immediate = {
   pf_speaker_phrolova = yes
-  remove_country_flag = pf17_question_void
  }
  diplomatic = yes
  event_window_type = leader_conversation
@@ -163,61 +162,185 @@ country_event = {
   tooltip = no
  }
  option = {
-  name = PF17_branch_void
-  trigger = {
-   NOT = {
-    has_country_flag = pf17_question_void
+  name = PF17_branch_void_0
+  hidden_effect = {
+   country_event = {
+    id = Phrolova_event.1844
    }
   }
-  response_text = PF17_branch_void_reply
-  is_dialog_only = yes
-  set_country_flag = pf17_question_void
- }
- option = {
-  name = PF17_branch_void_0
-  trigger = {
-   has_country_flag = pf17_question_void
-  }
-  response_text = PF17_branch_void_0_reply
-  is_dialog_only = yes
  }
  option = {
   name = PF17_branch_void_1
-  trigger = {
-   has_country_flag = pf17_question_void
+  hidden_effect = {
+   country_event = {
+    id = Phrolova_event.1845
+   }
   }
-  response_text = PF17_branch_void_1_reply
-  is_dialog_only = yes
- }
- option = {
-  name = PF17_branch_void_back
-  trigger = {
-   has_country_flag = pf17_question_void
-  }
-  response_text = PF17_branch_void_back_reply
-  is_dialog_only = yes
-  remove_country_flag = pf17_question_void
  }
  option = {
   name = PF17_void_choice_q0
-  response_text = PF17_void_choice_q0_reply
-  is_dialog_only = yes
+  hidden_effect = {
+   country_event = {
+    id = Phrolova_event.1846
+   }
+  }
  }
  option = {
   name = PF17_void_choice_q1
-  response_text = PF17_void_choice_q1_reply
-  is_dialog_only = yes
+  hidden_effect = {
+   country_event = {
+    id = Phrolova_event.1847
+   }
+  }
  }
  option = {
   name = PF17_void_choice_q2
-  response_text = PF17_void_choice_q2_reply
-  is_dialog_only = yes
+  hidden_effect = {
+   country_event = {
+    id = Phrolova_event.1848
+   }
+  }
  }
  option = {
-  name = PF_back
+  name = PF22_void_return_to_choice
   hidden_effect = {
    country_event = {
     id = Phrolova_event.630
+   }
+  }
+ }
+ custom_gui = pf_phrolova_conversation
+}
+
+country_event = {
+ id = Phrolova_event.1844
+ is_triggered_only = yes
+ title = Phrolova_event.630.name
+ desc = PF17_branch_void_0_reply
+ picture = GFX_leader_recruitment_bg_renowned
+ diplomatic = yes
+ event_window_type = leader_conversation
+ custom_gui_option = pf_character_conversation_option
+ immediate = {
+  pf_speaker_phrolova = yes
+ }
+ picture_event_data = {
+  portrait = event_target:pf_speaker
+  tooltip = no
+ }
+ option = {
+  name = PF22_void_continue_questions
+  hidden_effect = {
+   country_event = {
+    id = Phrolova_event.1835
+   }
+  }
+ }
+ custom_gui = pf_phrolova_conversation
+}
+
+country_event = {
+ id = Phrolova_event.1845
+ is_triggered_only = yes
+ title = Phrolova_event.630.name
+ desc = PF17_branch_void_1_reply
+ picture = GFX_leader_recruitment_bg_renowned
+ diplomatic = yes
+ event_window_type = leader_conversation
+ custom_gui_option = pf_character_conversation_option
+ immediate = {
+  pf_speaker_phrolova = yes
+ }
+ picture_event_data = {
+  portrait = event_target:pf_speaker
+  tooltip = no
+ }
+ option = {
+  name = PF22_void_continue_questions
+  hidden_effect = {
+   country_event = {
+    id = Phrolova_event.1835
+   }
+  }
+ }
+ custom_gui = pf_phrolova_conversation
+}
+
+country_event = {
+ id = Phrolova_event.1846
+ is_triggered_only = yes
+ title = Phrolova_event.630.name
+ desc = PF17_void_choice_q0_reply
+ picture = GFX_leader_recruitment_bg_renowned
+ diplomatic = yes
+ event_window_type = leader_conversation
+ custom_gui_option = pf_character_conversation_option
+ immediate = {
+  pf_speaker_phrolova = yes
+ }
+ picture_event_data = {
+  portrait = event_target:pf_speaker
+  tooltip = no
+ }
+ option = {
+  name = PF22_void_continue_questions
+  hidden_effect = {
+   country_event = {
+    id = Phrolova_event.1835
+   }
+  }
+ }
+ custom_gui = pf_phrolova_conversation
+}
+
+country_event = {
+ id = Phrolova_event.1847
+ is_triggered_only = yes
+ title = Phrolova_event.630.name
+ desc = PF17_void_choice_q1_reply
+ picture = GFX_leader_recruitment_bg_renowned
+ diplomatic = yes
+ event_window_type = leader_conversation
+ custom_gui_option = pf_character_conversation_option
+ immediate = {
+  pf_speaker_phrolova = yes
+ }
+ picture_event_data = {
+  portrait = event_target:pf_speaker
+  tooltip = no
+ }
+ option = {
+  name = PF22_void_continue_questions
+  hidden_effect = {
+   country_event = {
+    id = Phrolova_event.1835
+   }
+  }
+ }
+ custom_gui = pf_phrolova_conversation
+}
+
+country_event = {
+ id = Phrolova_event.1848
+ is_triggered_only = yes
+ title = Phrolova_event.630.name
+ desc = PF17_void_choice_q2_reply
+ picture = GFX_leader_recruitment_bg_renowned
+ diplomatic = yes
+ event_window_type = leader_conversation
+ custom_gui_option = pf_character_conversation_option
+ immediate = {
+  pf_speaker_phrolova = yes
+ }
+ picture_event_data = {
+  portrait = event_target:pf_speaker
+  tooltip = no
+ }
+ option = {
+  name = PF22_void_continue_questions
+  hidden_effect = {
+   country_event = {
+    id = Phrolova_event.1835
    }
   }
  }
@@ -308,9 +431,12 @@ country_event = {
  }
  option = {
   name = PF22_void_keep_confirm
+  custom_tooltip = PF_DESCENT_KEEP_EFFECT
+  allow = { custom_tooltip = { fail_text = PF_DESCENT_PROTECTIVE_CHOICE pf_c_protective_ambition = no } }
   hidden_effect = {
    if = {
     limit = {
+     pf_c_protective_ambition = no
      NOT = {
       has_country_flag = pf_void_choice_done
      }
@@ -318,6 +444,7 @@ country_event = {
     set_country_flag = pf_void_choice_done
     set_country_flag = pf_void_kept
     add_relic = r_phrolova_void_god_remnant
+    pf_descent_schedule = yes
     pf_award_WW14 = yes
     country_event = {
      id = Phrolova_event.1782
@@ -333,7 +460,7 @@ country_event = {
    }
   }
  }
- custom_gui = pf_phrolova_conversation
+ custom_gui = pf_scroll_dialogue_Phrolova_event_1832
 }
 
 country_event = {
@@ -379,7 +506,7 @@ country_event = {
  is_triggered_only = yes
  title = PF22_ticket_title
  desc = PF22_ticket_reply_desc
- picture = GFX_pf_art_group
+ picture = GFX_pf17_festival_group
  diplomatic = yes
  custom_gui = pf_ui_pf_art_group
  custom_gui_option = pf_cinematic_option

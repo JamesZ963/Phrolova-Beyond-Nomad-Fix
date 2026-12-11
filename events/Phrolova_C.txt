@@ -1,0 +1,1186 @@
+namespace = Phrolova_event
+
+namespace = pf_c
+
+event = {
+    id = pf_c.92
+    hide_window = yes
+    is_triggered_only = yes
+    immediate = {
+        every_system = {
+            limit = { any_system_megastructure = { OR = { is_megastructure_type = pf_c_anchor_segment_1 is_megastructure_type = pf_c_anchor_segment_2 is_megastructure_type = pf_c_anchor_segment_3 } } }
+            every_system_megastructure = {
+                limit = { OR = { is_megastructure_type = pf_c_anchor_segment_1 is_megastructure_type = pf_c_anchor_segment_2 is_megastructure_type = pf_c_anchor_segment_3 } }
+                remove_megastructure = this
+            }
+            if = {
+                limit = { any_system_megastructure = { pf_c_is_live_anchor_type = yes } }
+                every_system_megastructure = {
+                    limit = { has_megastructure_flag = pf_c_anchor_visual_preview }
+                    remove_megastructure = this
+                }
+            }
+        }
+        every_playable_country = {
+            if = {
+                limit = { pf_c_active = yes }
+                pf_c_sync_fleet_traits = yes
+                pf_c_refresh_shadow_project_journal = yes
+                pf_c_update_anchor = yes
+                pf_c_migrate_agenda_jump_duration = yes
+                pf_c_refresh_shipyard_journal = yes
+            }
+            pf_c_refresh_labs = yes
+            every_owned_planet = {
+                limit = {
+                    has_planet_flag = pf_solaris
+                    OR = { has_modifier = pf_flavor_defense_posts has_modifier = pf_flavor_defense_posts_gestalt }
+                }
+                pf_migrate_restored_features = yes
+            }
+            if = {
+                limit = { has_country_flag = pf_c_ending_seen has_country_flag = pf075_grand_done }
+                pf075_sync_finale_trait = yes
+            }
+            pf_c_restore_anchor_rings = yes
+        }
+        every_system = {
+            limit = { any_system_ambient_object = { is_ambient_object_type = pf_rest_map_label } }
+            every_system_ambient_object = {
+                limit = { is_ambient_object_type = pf_rest_map_label }
+                destroy_ambient_object = this
+            }
+        }
+    }
+}
+
+country_event = {
+    id = pf_c.90
+    hide_window = yes
+    is_triggered_only = yes
+    trigger = { pf_c_active = yes }
+    immediate = {
+        pf_c_refresh_shadow_project_journal = yes
+        if = {
+            limit = {
+                NOR = { has_country_flag = pf_c_met has_country_flag = pf_c_denia_arrived has_country_flag = pf_c_denia_arrival_wait }
+                NOT = { has_active_event = { pf_c.100 } }
+            }
+            country_event = { id = pf_c.100 }
+        }
+        else_if = {
+            limit = {
+                has_country_flag = pf_c_denia_arrived
+                NOR = { has_country_flag = pf_c_met has_country_flag = pf_c_recruit_retry has_active_event = { pf_c.101 } }
+            }
+            country_event = { id = pf_c.101 }
+        }
+        if = {
+            limit = { has_country_flag = pf_c_met }
+            pf_c_sync_trait = yes
+            pf_c_update_horizon = yes
+            pf_c_update_anchor = yes
+            pf_c_update_vignettes = yes
+            if = {
+                limit = { has_country_flag = pf_c_project_open NOT = { has_technology = tech_pf_c_reverse_anchor } NOT = { has_country_flag = pf_c_anchor_option_granted } }
+                set_country_flag = pf_c_anchor_option_granted
+                add_research_option = tech_pf_c_reverse_anchor
+            }
+            if = {
+                limit = { pf_c_crisis_two = yes NOT = { has_country_flag = pf_c_crisis_two_started } }
+                set_country_flag = pf_c_crisis_two_started
+                set_timed_country_flag = { flag = pf_c_first_talk_wait days = 60 }
+                country_event = { id = pf_c.90 days = 60 }
+            }
+            if = {
+                limit = {
+                    has_country_flag = pf_c_crisis_two_started
+                    NOR = { has_country_flag = pf_c_first_talk_wait has_country_flag = pf_c_stage_1_ack }
+                    NOT = { has_active_event = { pf_c.110 } }
+                }
+                country_event = { id = pf_c.110 }
+            }
+            if = {
+                limit = {
+                    has_country_flag = pf_c_stage_1_ack
+                    NOR = { has_country_flag = pf_c_project_delay_started has_country_flag = pf_c_project_open }
+                }
+                set_country_flag = pf_c_project_delay_started
+                set_timed_country_flag = { flag = pf_c_project_wait days = 90 }
+                country_event = { id = pf_c.90 days = 90 }
+            }
+            if = {
+                limit = {
+                    has_country_flag = pf_c_project_delay_started
+                    NOR = { has_country_flag = pf_c_project_wait has_country_flag = pf_c_project_open }
+                    NOT = { has_active_event = { pf_c.120 } }
+                }
+                country_event = { id = pf_c.120 }
+            }
+            if = {
+                limit = { has_country_flag = pf_c_shadow_researched NOT = { has_country_flag = pf_c_shadow_launched } }
+                pf_c_try_first_ship = yes
+            }
+            pf_c_update_stages = yes
+            pf_c_resume_residual_archives = yes
+        }
+    }
+}
+
+country_event = {
+    id = pf_c.99
+    hide_window = yes
+    is_triggered_only = yes
+    trigger = { pf_c_active = yes }
+    immediate = {
+        remove_country_flag = pf_c_denia_arrival_wait
+        if = {
+            limit = {
+                NOR = { has_country_flag = pf_c_met has_country_flag = pf_c_denia_arrived has_active_event = { pf_c.100 } }
+            }
+            country_event = { id = pf_c.100 }
+        }
+    }
+}
+
+country_event = {
+    id = pf_c.100
+    is_triggered_only = yes
+    title = pf_denia_breakdown_arrival_title
+    desc = pf_denia_breakdown_arrival_desc
+    picture = GFX_pf_c_encounter
+    diplomatic = yes
+    custom_gui = pf_c_cinematic_encounter
+    custom_gui_option = pf_cinematic_option
+    trigger = {
+        pf_c_active = yes
+        NOR = { has_country_flag = pf_c_met has_country_flag = pf_c_denia_arrived has_country_flag = pf_c_denia_arrival_wait }
+    }
+    option = {
+        name = pf_denia_breakdown_arrival_continue
+        hidden_effect = {
+            if = {
+                limit = { pf_c_active = yes NOR = { has_country_flag = pf_c_met has_country_flag = pf_c_denia_arrived } }
+                set_country_flag = pf_c_denia_arrived
+                country_event = { id = pf_c.101 }
+            }
+        }
+    }
+}
+
+country_event = {
+    id = pf_c.101
+    is_triggered_only = yes
+    title = pf_denia_breakdown_name
+    desc = pf_denia_breakdown_recruit_desc
+    picture = GFX_leader_recruitment_bg_renowned
+    show_sound = event_default
+    event_window_type = leader_recruit
+    auto_opens = yes
+    picture_event_data = { portrait = event_target:pf_c_recruit_candidate room = shroud_room }
+    trigger = {
+        pf_c_active = yes
+        has_country_flag = pf_c_denia_arrived
+        NOR = { has_country_flag = pf_c_met has_country_flag = pf_c_recruit_retry }
+    }
+    immediate = {
+        pf_c_preview_denia = yes
+        if = {
+            limit = { exists = event_target:pf_c_recruit_candidate }
+            event_target:pf_c_recruit_candidate = { change_leader_portrait = PF_C_denia_window_default }
+        }
+        if = {
+            limit = { NOT = { has_country_flag = pf_c_recruit_theme_played } }
+            set_country_flag = pf_c_recruit_theme_played
+            play_sound = pf_c_recruit_theme
+        }
+    }
+    option = { name = pf_denia_breakdown_recruit_intro response_text = pf_denia_breakdown_recruit_intro_reply is_dialog_only = yes }
+    option = { name = pf_denia_breakdown_recruit_return response_text = pf_denia_breakdown_recruit_return_reply is_dialog_only = yes }
+    option = { name = pf_denia_breakdown_recruit_role response_text = pf_denia_breakdown_recruit_role_reply is_dialog_only = yes }
+    option = { name = pf_denia_breakdown_recruit_travel response_text = pf_denia_breakdown_recruit_travel_reply is_dialog_only = yes }
+    option = {
+        name = pf_denia_breakdown_arrival_reply
+        custom_tooltip = pf_denia_breakdown_apostle_council_recruit
+        tag = hire_leader
+        hidden_effect = {
+            if = {
+                limit = { pf_c_active = yes NOT = { has_country_flag = pf_c_met } }
+                pf_c_make_denia = yes
+                if = {
+                    limit = { any_owned_leader = { has_leader_flag = pf_c_denia } }
+                    set_country_flag = pf_c_met
+                    set_variable = { which = pf_c_sacrifices value = 0 }
+                    country_event = { id = pf_c.90 }
+                }
+            }
+        }
+    }
+    option = {
+        name = PF_recruit_later
+        tag = dismiss_leader
+        hidden_effect = { set_timed_country_flag = { flag = pf_c_recruit_retry days = 180 } }
+    }
+}
+
+country_event = {
+    id = pf_c.110
+    is_triggered_only = yes
+    title = pf_denia_breakdown_faded_mask_title
+    desc = pf_denia_breakdown_faded_mask_desc
+    picture = GFX_leader_recruitment_bg_renowned
+    diplomatic = yes
+    event_window_type = leader_conversation
+    custom_gui = pf_scroll_dialogue_pf_c_110
+    custom_gui_option = pf_character_conversation_option
+    picture_event_data = { portrait = event_target:pf_c_speaker tooltip = no }
+    trigger = { pf_c_active = yes any_owned_leader = { has_leader_flag = pf_c_denia } has_country_flag = pf_c_crisis_two_started NOR = { has_country_flag = pf_c_first_talk_wait has_country_flag = pf_c_stage_1_ack } }
+    immediate = { pf_c_speaker = yes }
+    option = {
+        name = pf_denia_breakdown_faded_mask_reply
+        hidden_effect = {
+            set_country_flag = pf_c_stage_1_ack
+            country_event = { id = pf_c.90 }
+        }
+    }
+}
+
+country_event = {
+    id = pf_c.120
+    is_triggered_only = yes
+    title = pf_denia_breakdown_shadow_coordinates_title
+    desc = pf_denia_breakdown_shadow_coordinates_desc
+    picture = GFX_leader_recruitment_bg_renowned
+    diplomatic = yes
+    event_window_type = leader_conversation
+    custom_gui = pf_scroll_dialogue_pf_c_120
+    custom_gui_option = pf_character_conversation_option
+    picture_event_data = { portrait = event_target:pf_c_speaker tooltip = no }
+    trigger = { pf_c_active = yes any_owned_leader = { has_leader_flag = pf_c_denia } has_country_flag = pf_c_project_delay_started NOR = { has_country_flag = pf_c_project_wait has_country_flag = pf_c_project_open } }
+    immediate = { pf_c_speaker = yes }
+    option = {
+        name = pf_denia_breakdown_shadow_coordinates_reply
+        custom_tooltip = pf_denia_breakdown_shadow_coordinates_effect
+        hidden_effect = {
+            if = {
+                limit = { NOT = { has_country_flag = pf_c_project_open } }
+                set_country_flag = pf_c_project_open
+                set_timed_country_flag = { flag = pf_c_archive_wait days = 60 }
+                set_timed_country_flag = { flag = pf_c_stage_2_wait days = 90 }
+                country_event = { id = pf_c.90 days = 60 }
+                set_country_flag = pf_c_anchor_option_granted
+                if = { limit = { NOT = { has_technology = tech_pf_c_reverse_anchor } } add_research_option = tech_pf_c_reverse_anchor }
+                if = {
+                    limit = { NOT = { has_event_chain = pf_c_shadow_project_journal } }
+                    begin_event_chain = { event_chain = pf_c_shadow_project_journal target = this }
+                }
+                enable_special_project = { name = PF_C_SHADOW_PROJECT owner = root }
+                pf_c_refresh_anchor_journal = yes
+            }
+        }
+    }
+}
+
+country_event = {
+    id = pf_c.130
+    is_triggered_only = yes
+    title = pf_denia_breakdown_sugar_frosting_title
+    desc = pf_denia_breakdown_sugar_frosting_desc
+    picture = GFX_leader_recruitment_bg_renowned
+    diplomatic = yes
+    event_window_type = leader_conversation
+    custom_gui = pf_scroll_dialogue_pf_c_130
+    custom_gui_option = pf_character_conversation_option
+    picture_event_data = { portrait = event_target:pf_c_speaker tooltip = no }
+    trigger = { pf_c_active = yes any_owned_leader = { has_leader_flag = pf_c_denia } has_country_flag = pf_c_stage_1_ack has_country_flag = pf_c_shadow_launched NOT = { has_country_flag = pf_c_stage_2_wait } check_variable = { which = pf_c_sacrifices value >= 3 } NOT = { has_country_flag = pf_c_stage_2_ack } }
+    immediate = { pf_c_speaker = yes }
+    option = {
+        name = pf_denia_breakdown_sugar_frosting_reply
+        hidden_effect = {
+            if = {
+                limit = { NOT = { has_country_flag = pf_c_stage_2_ack } }
+                set_country_flag = pf_c_stage_2_ack
+                set_country_flag = pf_c_album_pending
+                country_event = { id = pf_c.135 days = 30 }
+                pf_c_sync_trait = yes
+                pf_c_update_anchor = yes
+            }
+        }
+    }
+}
+
+country_event = {
+    id = pf_c.140
+    is_triggered_only = yes
+    title = pf_denia_breakdown_lost_possessions_title
+    desc = pf_denia_breakdown_lost_possessions_desc
+    picture = GFX_pf_c_old_toy
+    diplomatic = yes
+    custom_gui = pf_c_cinematic_old_toy
+    custom_gui_option = pf_cinematic_option
+    trigger = { pf_c_active = yes has_country_flag = pf_c_stage_2_ack pf_c_crisis_four = yes check_variable = { which = pf_c_sacrifices value >= 8 } NOT = { has_country_flag = pf_c_stage_3_ack } }
+    option = { name = pf_denia_breakdown_lost_possessions_reply hidden_effect = { set_country_flag = pf_c_stage_3_ack pf_c_update_stages = yes pf_c_sync_trait = yes pf_c_update_anchor = yes country_event = { id = pf_c.141 days = 7 } } }
+}
+
+country_event = {
+    id = pf_c.150
+    is_triggered_only = yes
+    title = pf_denia_breakdown_pure_horizon_title
+    desc = pf_denia_breakdown_pure_horizon_desc
+    picture = GFX_pf_c_full_apostle
+    diplomatic = yes
+    custom_gui = pf_c_cinematic_full_apostle
+    custom_gui_option = pf_cinematic_option
+    trigger = {
+        pf_c_active = yes
+        has_country_flag = pf_c_stage_3_ack
+        check_variable = { which = pf_c_sacrifices value >= 15 }
+        NOT = { has_country_flag = pf_c_stage_4_ack }
+    }
+    immediate = {
+        if = {
+            limit = { NOT = { has_country_flag = pf_c_full_outfit } }
+            set_country_flag = pf_c_full_outfit
+            every_owned_leader = { limit = { has_leader_flag = pf_c_denia } change_leader_portrait = PF_C_denia_full }
+        }
+    }
+    option = { name = pf_denia_breakdown_pure_horizon_reply custom_tooltip = pf_denia_breakdown_pure_horizon_effect
+        hidden_effect = {
+            if = {
+                limit = { NOT = { has_country_flag = pf_c_stage_4_ack } }
+                set_country_flag = pf_c_stage_4_ack
+                pf_c_sync_trait = yes
+                pf_c_update_anchor = yes
+                if = { limit = { NOT = { has_relic = r_pf_false_dwarf_star } } add_relic = r_pf_false_dwarf_star }
+                country_event = { id = Phrolova_event.11071 }
+            }
+        } }
+}
+
+country_event = {
+    id = pf_c.200
+    is_triggered_only = yes
+    title = pf_denia_breakdown_shadow_launch_title
+    desc = pf_denia_breakdown_shadow_launch_desc
+    picture = GFX_pf_c_shadow_launch
+    diplomatic = yes
+    custom_gui = pf_c_cinematic_shadow_launch
+    custom_gui_option = pf_cinematic_option
+    trigger = { pf_c_active = yes has_country_flag = pf_c_shadow_launched }
+    option = { name = pf_denia_breakdown_shadow_launch_reply custom_tooltip = pf_denia_breakdown_shadow_launch_ack }
+    after = {
+        if = {
+            limit = { has_country_flag = pf_c_shadow_briefing_pending }
+            remove_country_flag = pf_c_shadow_briefing_pending
+            if = {
+                limit = { has_country_flag = pf_c_horizon_open }
+                country_event = { id = pf_c.400 }
+            }
+        }
+    }
+}
+
+country_event = {
+    id = pf_c.201
+    hide_window = yes
+    is_triggered_only = yes
+    trigger = { pf_c_active = yes fromfrom = { has_fleet_flag = pf_c_shadow_fleet } }
+    immediate = {
+        set_country_flag = pf_c_shadow_lost
+        pf_c_refresh_anchor_journal = yes
+        if = {
+            limit = { NOT = { has_country_flag = pf_c_shadow_loss_reported } }
+            set_country_flag = pf_c_shadow_loss_reported
+            country_event = { id = pf_c.251 }
+        }
+    }
+}
+country_event = {
+    id = pf_c.600
+    is_triggered_only = yes
+    title = pf_denia_breakdown_edict_contact
+    desc = { trigger = { NOR = { has_country_flag = pf_c_stage_1_ack has_country_flag = pf_c_stage_2_ack has_country_flag = pf_c_stage_3_ack has_country_flag = pf_c_stage_4_ack } } text = pf_denia_breakdown_contact_desc }
+    desc = { trigger = { has_country_flag = pf_c_stage_1_ack NOR = { has_country_flag = pf_c_stage_2_ack has_country_flag = pf_c_stage_3_ack has_country_flag = pf_c_stage_4_ack } } text = pf_denia_breakdown_contact_stage_1 }
+    desc = { trigger = { has_country_flag = pf_c_stage_2_ack NOR = { has_country_flag = pf_c_stage_3_ack has_country_flag = pf_c_stage_4_ack } } text = pf_denia_breakdown_contact_stage_2 }
+    desc = { trigger = { has_country_flag = pf_c_stage_3_ack NOT = { has_country_flag = pf_c_stage_4_ack } } text = pf_denia_breakdown_contact_stage_3 }
+    desc = { trigger = { has_country_flag = pf_c_stage_4_ack } text = pf_denia_breakdown_contact_stage_4 }
+    picture = GFX_leader_recruitment_bg_renowned
+    diplomatic = yes
+    event_window_type = leader_conversation
+    custom_gui = pf_c_denia_contact_menu
+    custom_gui_option = pf_contact_menu_option
+    picture_event_data = { portrait = event_target:pf_c_speaker tooltip = no }
+    trigger = { pf_c_active = yes any_owned_leader = { has_leader_flag = pf_c_denia }  }
+    immediate = { pf_c_speaker = yes }
+    option = { name = PF_CONTACT_CHAT hidden_effect = { country_event = { id = pf_c.601 } } }
+    option = { name = PF_CONTACT_APPEARANCE hidden_effect = { country_event = { id = pf_c.602 } } }
+    option = { name = PF_CONTACT_BYE }
+}
+
+country_event = {
+    id = pf_c.601
+    is_triggered_only = yes
+    title = pf_denia_breakdown_name
+    desc = { trigger = { NOT = { has_country_flag = pf_c_stage_4_ack } } text = pf_denia_breakdown_chat_desc }
+    desc = { trigger = { has_country_flag = pf_c_stage_4_ack } text = pf_denia_breakdown_chat_desc_full }
+    picture = GFX_leader_recruitment_bg_renowned
+    diplomatic = yes
+    event_window_type = leader_conversation
+    custom_gui = pf_c_denia_contact_menu
+    custom_gui_option = pf_contact_menu_option
+    picture_event_data = { portrait = event_target:pf_c_speaker tooltip = no }
+    trigger = { pf_c_active = yes any_owned_leader = { has_leader_flag = pf_c_denia }  }
+    immediate = { pf_c_speaker = yes }
+    option = { name = pf_denia_breakdown_topic_wellbeing hidden_effect = { country_event = { id = pf_c.610 } } }
+    option = { name = pf_denia_breakdown_topic_stars hidden_effect = { country_event = { id = pf_c.611 } } }
+    option = { name = pf_denia_breakdown_topic_solaris hidden_effect = { country_event = { id = pf_c.612 } } }
+    option = { name = pf_denia_breakdown_topic_future hidden_effect = { country_event = { id = pf_c.613 } } }
+    option = { name = pf_denia_breakdown_memory_reply trigger = { has_country_flag = pf_c_met } hidden_effect = { country_event = { id = pf_c.603 } } }
+    option = { name = pf_denia_breakdown_back hidden_effect = { country_event = { id = pf_c.600 } } }
+}
+
+country_event = {
+    id = pf_c.602
+    is_triggered_only = yes
+    title = pf_denia_breakdown_name
+    desc = { trigger = { NOT = { has_country_flag = pf_c_stage_4_ack } } text = pf_denia_breakdown_outfit_desc }
+    desc = { trigger = { has_country_flag = pf_c_stage_4_ack } text = pf_denia_breakdown_outfit_desc_full }
+    picture = GFX_leader_recruitment_bg_renowned
+    diplomatic = yes
+    event_window_type = leader_conversation
+    custom_gui = pf_c_denia_contact_menu
+    custom_gui_option = pf_contact_menu_option
+    picture_event_data = { portrait = event_target:pf_c_speaker tooltip = no }
+    trigger = { pf_c_active = yes any_owned_leader = { has_leader_flag = pf_c_denia }  }
+    immediate = { pf_c_speaker = yes }
+    option = {
+        name = pf_denia_breakdown_outfit_one
+        hidden_effect = {
+            set_country_flag = pf_c_default_outfit_selected
+            event_target:pf_c_real_speaker = { change_leader_portrait = PF_C_denia_default }
+            country_event = { id = pf_c.600 }
+        }
+    }
+    option = {
+        name = pf_denia_breakdown_outfit_two
+        trigger = { has_country_flag = pf_c_full_outfit }
+        hidden_effect = {
+            remove_country_flag = pf_c_default_outfit_selected
+            event_target:pf_c_real_speaker = { change_leader_portrait = PF_C_denia_full }
+            country_event = { id = pf_c.600 }
+        }
+    }
+    option = { name = pf_denia_breakdown_back hidden_effect = { country_event = { id = pf_c.600 } } }
+}
+
+
+country_event = {
+    id = pf_c.603
+    is_triggered_only = yes
+    title = pf_denia_breakdown_memory_title
+    desc = { trigger = { NOT = { has_country_flag = pf_c_stage_4_ack } } text = pf_denia_breakdown_memory_desc }
+    desc = { trigger = { has_country_flag = pf_c_stage_4_ack } text = pf_denia_breakdown_memory_desc_full }
+    picture = GFX_leader_recruitment_bg_renowned
+    diplomatic = yes
+    event_window_type = leader_conversation
+    custom_gui = pf_c_denia_contact_menu
+    custom_gui_option = pf_contact_menu_option
+    picture_event_data = { portrait = event_target:pf_c_speaker tooltip = no }
+    trigger = { pf_c_active = yes any_owned_leader = { has_leader_flag = pf_c_denia } }
+    immediate = { pf_c_speaker = yes }
+    option = { name = PF_DESCENT_105_TITLE trigger = { has_country_flag = pf_descent_reward_seen } hidden_effect = { country_event = { id = pf_c.901 } } }
+    option = { name = pf_denia_breakdown_arrival_title trigger = { has_country_flag = pf_c_met } hidden_effect = { country_event = { id = pf_c.902 } } }
+    option = { name = pf_denia_breakdown_shadow_launch_title trigger = { has_country_flag = pf_c_shadow_launched } hidden_effect = { country_event = { id = pf_c.903 } } }
+    option = { name = pf_denia_breakdown_lost_possessions_title trigger = { has_country_flag = pf_c_stage_3_ack } hidden_effect = { country_event = { id = pf_c.904 } } }
+    option = { name = pf_denia_breakdown_pure_horizon_title trigger = { has_country_flag = pf_c_stage_4_ack } hidden_effect = { country_event = { id = pf_c.905 } } }
+    option = { name = pf_denia_breakdown_threshold_title trigger = { has_country_flag = pf_c_ending_seen } hidden_effect = { country_event = { id = pf_c.906 } } }
+    option = { name = pf_denia_breakdown_birthday_title trigger = { has_country_flag = pf_c_ending_seen } hidden_effect = { country_event = { id = pf_c.907 } } }
+    option = { name = pf_denia_breakdown_finale_title trigger = { has_country_flag = pf_c_ending_seen } hidden_effect = { country_event = { id = pf_c.908 } } }
+    option = { name = pf_denia_breakdown_back hidden_effect = { country_event = { id = pf_c.601 } } }
+}
+
+country_event = {
+    id = pf_c.610
+    is_triggered_only = yes
+    title = pf_denia_breakdown_name
+    desc = { trigger = { NOR = { has_country_flag = pf_c_stage_2_ack has_country_flag = pf_c_stage_3_ack has_country_flag = pf_c_stage_4_ack } } text = pf_denia_breakdown_topic_wellbeing_1 }
+    desc = { trigger = { has_country_flag = pf_c_stage_2_ack NOR = { has_country_flag = pf_c_stage_3_ack has_country_flag = pf_c_stage_4_ack } } text = pf_denia_breakdown_topic_wellbeing_2 }
+    desc = { trigger = { has_country_flag = pf_c_stage_3_ack NOT = { has_country_flag = pf_c_stage_4_ack } } text = pf_denia_breakdown_topic_wellbeing_3 }
+    desc = { trigger = { has_country_flag = pf_c_stage_4_ack } text = pf_denia_breakdown_topic_wellbeing_4 }
+    picture = GFX_leader_recruitment_bg_renowned
+    diplomatic = yes
+    event_window_type = leader_conversation
+    custom_gui = pf_character_conversation
+    custom_gui_option = pf_character_conversation_option
+    picture_event_data = { portrait = event_target:pf_c_speaker tooltip = no }
+    trigger = { pf_c_active = yes any_owned_leader = { has_leader_flag = pf_c_denia } }
+    immediate = { pf_c_speaker = yes }
+    option = { name = pf_denia_breakdown_back hidden_effect = { country_event = { id = pf_c.601 } } }
+}
+
+country_event = {
+    id = pf_c.611
+    is_triggered_only = yes
+    title = pf_denia_breakdown_name
+    desc = { trigger = { NOR = { has_country_flag = pf_c_stage_2_ack has_country_flag = pf_c_stage_3_ack has_country_flag = pf_c_stage_4_ack } } text = pf_denia_breakdown_topic_stars_1 }
+    desc = { trigger = { has_country_flag = pf_c_stage_2_ack NOR = { has_country_flag = pf_c_stage_3_ack has_country_flag = pf_c_stage_4_ack } } text = pf_denia_breakdown_topic_stars_2 }
+    desc = { trigger = { has_country_flag = pf_c_stage_3_ack NOT = { has_country_flag = pf_c_stage_4_ack } } text = pf_denia_breakdown_topic_stars_3 }
+    desc = { trigger = { has_country_flag = pf_c_stage_4_ack } text = pf_denia_breakdown_topic_stars_4 }
+    picture = GFX_leader_recruitment_bg_renowned
+    diplomatic = yes
+    event_window_type = leader_conversation
+    custom_gui = pf_character_conversation
+    custom_gui_option = pf_character_conversation_option
+    picture_event_data = { portrait = event_target:pf_c_speaker tooltip = no }
+    trigger = { pf_c_active = yes any_owned_leader = { has_leader_flag = pf_c_denia } }
+    immediate = { pf_c_speaker = yes }
+    option = { name = pf_denia_breakdown_back hidden_effect = { country_event = { id = pf_c.601 } } }
+}
+
+country_event = {
+    id = pf_c.612
+    is_triggered_only = yes
+    title = pf_denia_breakdown_name
+    desc = { trigger = { NOR = { has_country_flag = pf_c_stage_2_ack has_country_flag = pf_c_stage_3_ack has_country_flag = pf_c_stage_4_ack } } text = pf_denia_breakdown_topic_solaris_1 }
+    desc = { trigger = { has_country_flag = pf_c_stage_2_ack NOR = { has_country_flag = pf_c_stage_3_ack has_country_flag = pf_c_stage_4_ack } } text = pf_denia_breakdown_topic_solaris_2 }
+    desc = { trigger = { has_country_flag = pf_c_stage_3_ack NOT = { has_country_flag = pf_c_stage_4_ack } } text = pf_denia_breakdown_topic_solaris_3 }
+    desc = { trigger = { has_country_flag = pf_c_stage_4_ack } text = pf_denia_breakdown_topic_solaris_4 }
+    picture = GFX_leader_recruitment_bg_renowned
+    diplomatic = yes
+    event_window_type = leader_conversation
+    custom_gui = pf_character_conversation
+    custom_gui_option = pf_character_conversation_option
+    picture_event_data = { portrait = event_target:pf_c_speaker tooltip = no }
+    trigger = { pf_c_active = yes any_owned_leader = { has_leader_flag = pf_c_denia } }
+    immediate = { pf_c_speaker = yes }
+    option = { name = pf_denia_breakdown_back hidden_effect = { country_event = { id = pf_c.601 } } }
+}
+
+country_event = {
+    id = pf_c.613
+    is_triggered_only = yes
+    title = pf_denia_breakdown_name
+    desc = { trigger = { NOR = { has_country_flag = pf_c_stage_2_ack has_country_flag = pf_c_stage_3_ack has_country_flag = pf_c_stage_4_ack } } text = pf_denia_breakdown_topic_future_1 }
+    desc = { trigger = { has_country_flag = pf_c_stage_2_ack NOR = { has_country_flag = pf_c_stage_3_ack has_country_flag = pf_c_stage_4_ack } } text = pf_denia_breakdown_topic_future_2 }
+    desc = { trigger = { has_country_flag = pf_c_stage_3_ack NOT = { has_country_flag = pf_c_stage_4_ack } } text = pf_denia_breakdown_topic_future_3 }
+    desc = { trigger = { has_country_flag = pf_c_stage_4_ack } text = pf_denia_breakdown_topic_future_4 }
+    picture = GFX_leader_recruitment_bg_renowned
+    diplomatic = yes
+    event_window_type = leader_conversation
+    custom_gui = pf_character_conversation
+    custom_gui_option = pf_character_conversation_option
+    picture_event_data = { portrait = event_target:pf_c_speaker tooltip = no }
+    trigger = { pf_c_active = yes any_owned_leader = { has_leader_flag = pf_c_denia } }
+    immediate = { pf_c_speaker = yes }
+    option = { name = pf_denia_breakdown_back hidden_effect = { country_event = { id = pf_c.601 } } }
+}
+
+country_event = {
+    id = pf_c.620
+    is_triggered_only = yes
+    title = pf_contact_chat_title
+    desc = pf_denia_breakdown_phrolova_topic_desc
+    picture = Phrolova_events_yansuan
+    diplomatic = yes
+    event_window_type = leader_conversation
+    custom_gui = pf_phrolova_contact_menu
+    custom_gui_option = pf_contact_menu_option
+    picture_event_data = { portrait = event_target:pf_speaker tooltip = no }
+    trigger = { pf_c_active = yes has_Phrolova_leader = yes has_country_flag = pf_c_met }
+    immediate = { pf_speaker_phrolova = yes }
+    option = { name = pf_denia_breakdown_phrolova_denia hidden_effect = { country_event = { id = pf_c.621 } } }
+    option = { name = pf_denia_breakdown_phrolova_anchor trigger = { has_country_flag = pf_c_project_open } hidden_effect = { country_event = { id = pf_c.622 } } }
+    option = {
+        name = pf_denia_breakdown_reopen_red_case
+        trigger = {
+            has_country_flag = pf_c_site1_archived
+            NOT = { has_country_flag = pf_c_site1_resolved }
+            NOT = { has_active_event = { pf_c.164 } }
+        }
+        hidden_effect = { country_event = { id = pf_c.164 } }
+    }
+    option = { name = pf_denia_breakdown_site_talk_1 trigger = { has_country_flag = pf_c_site1_resolved } hidden_effect = { country_event = { id = pf_c.623 } } }
+    option = { name = pf_denia_breakdown_site_talk_2 trigger = { has_country_flag = pf_c_site2_resolved } hidden_effect = { country_event = { id = pf_c.624 } } }
+    option = { name = pf_denia_breakdown_back hidden_effect = { country_event = { id = Phrolova_event.202 } } }
+}
+
+country_event = {
+    id = pf_c.621
+    is_triggered_only = yes
+    title = pf_contact_chat_title
+    desc = { trigger = { NOR = { has_country_flag = pf_c_stage_2_ack has_country_flag = pf_c_stage_3_ack has_country_flag = pf_c_stage_4_ack } } text = pf_denia_breakdown_phrolova_denia_1 }
+    desc = { trigger = { has_country_flag = pf_c_stage_2_ack NOR = { has_country_flag = pf_c_stage_3_ack has_country_flag = pf_c_stage_4_ack } } text = pf_denia_breakdown_phrolova_denia_2 }
+    desc = { trigger = { has_country_flag = pf_c_stage_3_ack NOT = { has_country_flag = pf_c_stage_4_ack } } text = pf_denia_breakdown_phrolova_denia_3 }
+    desc = { trigger = { has_country_flag = pf_c_stage_4_ack } text = pf_denia_breakdown_phrolova_denia_4 }
+    picture = Phrolova_events_yansuan
+    diplomatic = yes
+    event_window_type = leader_conversation
+    custom_gui = pf_phrolova_conversation
+    custom_gui_option = pf_character_conversation_option
+    picture_event_data = { portrait = event_target:pf_speaker tooltip = no }
+    trigger = { pf_c_active = yes has_Phrolova_leader = yes has_country_flag = pf_c_met }
+    immediate = { pf_speaker_phrolova = yes }
+    option = { name = pf_denia_breakdown_back hidden_effect = { country_event = { id = pf_c.620 } } }
+}
+
+country_event = {
+    id = pf_c.622
+    is_triggered_only = yes
+    title = pf_contact_chat_title
+    desc = { trigger = { NOT = { has_country_flag = pf_c_shadow_launched } } text = pf_denia_breakdown_phrolova_anchor_1 }
+    desc = { trigger = { has_country_flag = pf_c_shadow_launched } text = pf_denia_breakdown_phrolova_anchor_2 }
+    picture = Phrolova_events_yansuan
+    diplomatic = yes
+    event_window_type = leader_conversation
+    custom_gui = pf_phrolova_conversation
+    custom_gui_option = pf_character_conversation_option
+    picture_event_data = { portrait = event_target:pf_speaker tooltip = no }
+    trigger = { pf_c_active = yes has_Phrolova_leader = yes has_country_flag = pf_c_met has_country_flag = pf_c_project_open }
+    immediate = { pf_speaker_phrolova = yes }
+    option = { name = pf_denia_breakdown_back hidden_effect = { country_event = { id = pf_c.620 } } }
+}
+
+
+country_event = {
+    id = pf_c.623
+    is_triggered_only = yes
+    title = pf_contact_chat_title
+    desc = { trigger = { has_country_flag = pf_c_site1_lab_adopted } text = pf_denia_breakdown_site_talk_1_keep }
+    desc = { trigger = { has_country_flag = pf_c_site1_lab_destroyed } text = pf_denia_breakdown_site_talk_1_burn }
+    picture = Phrolova_events_yansuan
+    diplomatic = yes
+    event_window_type = leader_conversation
+    custom_gui = pf_phrolova_conversation
+    custom_gui_option = pf_character_conversation_option
+    picture_event_data = { portrait = event_target:pf_speaker tooltip = no }
+    trigger = { pf_c_active = yes has_Phrolova_leader = yes has_country_flag = pf_c_site1_resolved }
+    immediate = { pf_speaker_phrolova = yes }
+    option = { name = pf_denia_breakdown_back hidden_effect = { country_event = { id = pf_c.620 } } }
+}
+
+country_event = {
+    id = pf_c.624
+    is_triggered_only = yes
+    title = pf_contact_chat_title
+    desc = { trigger = { has_country_flag = pf_c_site2_civic_adopted } text = pf_denia_breakdown_site_talk_2_keep }
+    desc = { trigger = { has_country_flag = pf_c_site2_civic_destroyed } text = pf_denia_breakdown_site_talk_2_burn }
+    picture = Phrolova_events_yansuan
+    diplomatic = yes
+    event_window_type = leader_conversation
+    custom_gui = pf_phrolova_conversation
+    custom_gui_option = pf_character_conversation_option
+    picture_event_data = { portrait = event_target:pf_speaker tooltip = no }
+    trigger = { pf_c_active = yes has_Phrolova_leader = yes has_country_flag = pf_c_site2_resolved }
+    immediate = { pf_speaker_phrolova = yes }
+    option = { name = pf_denia_breakdown_back hidden_effect = { country_event = { id = pf_c.620 } } }
+}
+
+country_event = {
+    id = pf_c.900
+    is_triggered_only = yes
+    title = pf_denia_breakdown_debug_title
+    desc = pf_denia_breakdown_debug_desc
+    picture = GFX_pf_c_encounter_small
+    trigger = { is_ai = no }
+    option = { name = pf_denia_breakdown_test_cg_title hidden_effect = { country_event = { id = pf_c.929 } } }
+    option = { name = pf_denia_breakdown_draft_title hidden_effect = { country_event = { id = pf_c.9300 } } }
+    option = { name = pf_denia_breakdown_debug_ship_menu hidden_effect = { country_event = { id = pf_c.920 } } }
+    option = { name = pf_denia_breakdown_anchor_preview_title hidden_effect = { country_event = { id = pf_c.923 } } }
+    option = { name = pf_denia_breakdown_back hidden_effect = { country_event = { id = Phrolova_event.9900 } } }
+}
+
+country_event = {
+    id = pf_c.929
+    is_triggered_only = yes
+    title = pf_denia_breakdown_test_cg_title
+    desc = pf_denia_breakdown_debug_desc
+    picture = GFX_pf_c_encounter_small
+    option = { name = PF_DESCENT_105_TITLE hidden_effect = { country_event = { id = pf_c.901 } } }
+    option = { name = pf_denia_breakdown_arrival_title hidden_effect = { country_event = { id = pf_c.902 } } }
+    option = { name = pf_denia_breakdown_shadow_launch_title hidden_effect = { country_event = { id = pf_c.903 } } }
+    option = { name = pf_denia_breakdown_lost_possessions_title hidden_effect = { country_event = { id = pf_c.904 } } }
+    option = { name = pf_denia_breakdown_pure_horizon_title hidden_effect = { country_event = { id = pf_c.905 } } }
+    option = { name = pf_denia_breakdown_threshold_title hidden_effect = { country_event = { id = pf_c.906 } } }
+    option = { name = pf_denia_breakdown_birthday_title hidden_effect = { country_event = { id = pf_c.907 } } }
+    option = { name = pf_denia_breakdown_finale_title hidden_effect = { country_event = { id = pf_c.908 } } }
+    option = { name = pf_denia_breakdown_back hidden_effect = { country_event = { id = pf_c.900 } } }
+}
+
+country_event = {
+    id = pf_c.901
+    is_triggered_only = yes
+    title = PF_DESCENT_105_TITLE
+    desc = PF_DESCENT_105_DESC
+    picture = GFX_pf_c_descent_reward
+    diplomatic = yes
+    custom_gui = pf_c_cinematic_descent_reward
+    custom_gui_option = pf_cinematic_option
+    option = { name = PF_DESCENT_RECORD }
+}
+
+country_event = {
+    id = pf_c.902
+    is_triggered_only = yes
+    title = pf_denia_breakdown_arrival_title
+    desc = pf_denia_breakdown_arrival_desc
+    picture = GFX_pf_c_encounter
+    diplomatic = yes
+    custom_gui = pf_c_cinematic_encounter
+    custom_gui_option = pf_cinematic_option
+    option = { name = PF_DESCENT_RECORD }
+}
+
+country_event = {
+    id = pf_c.903
+    is_triggered_only = yes
+    title = pf_denia_breakdown_shadow_launch_title
+    desc = pf_denia_breakdown_shadow_launch_desc
+    picture = GFX_pf_c_shadow_launch
+    diplomatic = yes
+    custom_gui = pf_c_cinematic_shadow_launch
+    custom_gui_option = pf_cinematic_option
+    option = { name = PF_DESCENT_RECORD }
+}
+
+country_event = {
+    id = pf_c.904
+    is_triggered_only = yes
+    title = pf_denia_breakdown_lost_possessions_title
+    desc = pf_denia_breakdown_lost_possessions_desc
+    picture = GFX_pf_c_old_toy
+    diplomatic = yes
+    custom_gui = pf_c_cinematic_old_toy
+    custom_gui_option = pf_cinematic_option
+    option = { name = PF_DESCENT_RECORD }
+}
+
+country_event = {
+    id = pf_c.905
+    is_triggered_only = yes
+    title = pf_denia_breakdown_pure_horizon_title
+    desc = pf_denia_breakdown_pure_horizon_desc
+    picture = GFX_pf_c_full_apostle
+    diplomatic = yes
+    custom_gui = pf_c_cinematic_full_apostle
+    custom_gui_option = pf_cinematic_option
+    option = { name = PF_DESCENT_RECORD }
+}
+
+country_event = {
+    id = pf_c.906
+    is_triggered_only = yes
+    title = pf_denia_breakdown_threshold_title
+    desc = pf_denia_breakdown_threshold_desc
+    picture = GFX_pf_c_before_door
+    diplomatic = yes
+    custom_gui = pf_c_cinematic_before_door
+    custom_gui_option = pf_cinematic_option
+    option = { name = PF_DESCENT_RECORD }
+}
+
+country_event = {
+    id = pf_c.907
+    is_triggered_only = yes
+    title = pf_denia_breakdown_birthday_title
+    desc = pf_denia_breakdown_birthday_desc
+    picture = GFX_pf_c_birthday
+    diplomatic = yes
+    custom_gui = pf_c_cinematic_birthday
+    custom_gui_option = pf_cinematic_option
+    option = { name = PF_DESCENT_RECORD }
+}
+
+country_event = {
+    id = pf_c.908
+    is_triggered_only = yes
+    title = pf_denia_breakdown_finale_title
+    desc = pf_denia_breakdown_finale_desc
+    picture = GFX_pf_c_birthday_close
+    diplomatic = yes
+    custom_gui = pf_c_cinematic_birthday_close
+    custom_gui_option = pf_cinematic_option
+    option = { name = PF_DESCENT_RECORD }
+}
+
+country_event = {
+    id = pf_c.920
+    is_triggered_only = yes
+    title = pf_denia_breakdown_debug_ship_menu
+    desc = pf_denia_breakdown_debug_ship_desc
+    picture = GFX_pf_c_encounter_small
+    option = { name = pf_denia_breakdown_debug_shadow custom_tooltip = pf_denia_breakdown_shadow_launch_effect hidden_effect = { country_event = { id = pf_c.921 } } }
+    option = { name = pf_denia_breakdown_debug_xinji custom_tooltip = pf_denia_breakdown_debug_spawn_effect hidden_effect = { country_event = { id = pf_c.922 } } }
+    option = { name = pf_denia_breakdown_back hidden_effect = { country_event = { id = pf_c.900 } } }
+}
+
+country_event = {
+    id = pf_c.921
+    is_triggered_only = yes
+    hide_window = yes
+    trigger = { is_ai = no exists = capital_scope NOT = { any_owned_fleet = { any_owned_ship = { is_ship_size = wuwamech_aleph } } } }
+    immediate = {
+        save_event_target_as = pf_c_debug_owner
+        capital_scope = { save_event_target_as = pf_c_debug_berth }
+        create_fleet = {
+            name = pf_aleph_1_name
+            effect = {
+                set_owner = event_target:pf_c_debug_owner
+                set_fleet_flag = pf_c_debug_model
+                set_location = { target = event_target:pf_c_debug_berth distance = 60 angle = 45 }
+                create_ship = { name = pf_aleph_1_name design = "WuwaAlephShadow" }
+            }
+        }
+    }
+}
+
+country_event = {
+    id = pf_c.922
+    is_triggered_only = yes
+    hide_window = yes
+    trigger = { is_ai = no exists = capital_scope NOT = { any_owned_fleet = { any_owned_ship = { is_ship_size = wuwamech_xinji } } } }
+    immediate = {
+        save_event_target_as = pf_c_debug_owner
+        capital_scope = { save_event_target_as = pf_c_debug_berth }
+        create_fleet = {
+            name = NAME_PF_D_XINJI
+            effect = {
+                set_owner = event_target:pf_c_debug_owner
+                set_fleet_flag = pf_c_debug_model
+                set_location = { target = event_target:pf_c_debug_berth distance = 60 angle = 45 }
+                create_ship = { name = NAME_PF_D_XINJI design = "WuwaXinji" }
+            }
+        }
+    }
+}
+
+country_event = {
+    id = pf_c.923
+    is_triggered_only = yes
+    title = pf_denia_breakdown_anchor_preview_title
+    desc = pf_denia_breakdown_anchor_preview_desc
+    picture = GFX_pf_c_shadow_launch_small
+    location = event_target:pf_c_anchor_preview_site
+    trigger = { is_ai = no exists = capital_scope }
+    immediate = {
+        pf_find_targets = yes
+        if = {
+            limit = {
+                exists = event_target:pf_aleph_system
+                event_target:pf_aleph_system = {
+                    exists = star
+                    is_owned_by = root
+                    NOT = { any_system_megastructure = { pf_c_is_live_anchor_type = yes } }
+                }
+            }
+            event_target:pf_aleph_system = { save_event_target_as = pf_c_anchor_preview_site }
+        }
+        else = { capital_scope.solar_system = { save_event_target_as = pf_c_anchor_preview_site } }
+    }
+    option = {
+        name = pf_denia_breakdown_anchor_preview_1
+        custom_tooltip = pf_denia_breakdown_anchor_preview_effect
+        hidden_effect = { pf_c_show_anchor_preview = { STAGE = 1 } }
+    }
+    option = {
+        name = pf_denia_breakdown_anchor_preview_2
+        custom_tooltip = pf_denia_breakdown_anchor_preview_effect
+        hidden_effect = { pf_c_show_anchor_preview = { STAGE = 2 } }
+    }
+    option = {
+        name = pf_denia_breakdown_anchor_preview_3
+        custom_tooltip = pf_denia_breakdown_anchor_preview_effect
+        hidden_effect = { pf_c_show_anchor_preview = { STAGE = 3 } }
+    }
+    option = {
+        name = pf_denia_breakdown_clear_anchor_preview
+        trigger = { any_owned_megastructure = { has_megastructure_flag = pf_c_anchor_visual_preview } }
+        hidden_effect = { pf_c_clear_anchor_previews = yes }
+    }
+    option = { name = pf_denia_breakdown_back hidden_effect = { country_event = { id = pf_c.900 } } }
+}
+
+# The C ending enters here from the Solaris decision after its route prerequisites.
+country_event = {
+    id = pf_c.510
+    immediate = {
+        if = {
+            limit = { NOT = { has_country_flag = pf_c_finale_theme_played } }
+            set_country_flag = pf_c_finale_theme_played
+            play_sound = pf_c_finale_theme
+        }
+    }
+    is_triggered_only = yes
+    title = pf_denia_breakdown_threshold_title
+    desc = pf_denia_breakdown_threshold_desc
+    picture = GFX_pf_c_before_door
+    diplomatic = yes
+    custom_gui = pf_c_cinematic_before_door
+    custom_gui_option = pf_cinematic_option
+    trigger = { pf_c_ending_conditions = yes has_country_flag = pf_c_ending_ready NOR = { has_country_flag = pf_c_ending_entered has_country_flag = pf_c_ending_seen } }
+    option = {
+        name = pf_denia_breakdown_threshold_reply
+        hidden_effect = {
+            if = {
+                limit = { pf_c_ending_conditions = yes }
+                set_country_flag = pf_c_ending_entered
+                country_event = { id = pf_c.520 }
+            }
+        }
+    }
+}
+
+country_event = {
+    id = pf_c.520
+    is_triggered_only = yes
+    title = pf_denia_breakdown_birthday_title
+    desc = pf_denia_breakdown_birthday_desc
+    picture = GFX_pf_c_birthday
+    diplomatic = yes
+    custom_gui = pf_c_cinematic_birthday
+    custom_gui_option = pf_cinematic_option
+    trigger = { pf_c_ending_conditions = yes has_country_flag = pf_c_ending_entered NOR = { has_country_flag = pf_c_ending_last_act has_country_flag = pf_c_ending_seen } }
+    option = {
+        name = pf_denia_breakdown_birthday_reply
+        hidden_effect = {
+            if = {
+                limit = { pf_c_ending_conditions = yes }
+                set_country_flag = pf_c_ending_last_act
+                country_event = { id = pf_c.530 }
+            }
+        }
+    }
+}
+
+country_event = {
+    id = pf_c.530
+    is_triggered_only = yes
+    title = pf_denia_breakdown_finale_title
+    desc = pf_denia_breakdown_finale_desc
+    picture = GFX_pf_c_birthday_close
+    diplomatic = yes
+    custom_gui = pf_c_cinematic_birthday_close
+    custom_gui_option = pf_cinematic_option
+    trigger = { pf_c_ending_conditions = yes has_country_flag = pf_c_ending_last_act NOT = { has_country_flag = pf_c_ending_seen } }
+    option = {
+        name = pf_denia_breakdown_finale_choice_1
+        custom_tooltip = pf_denia_breakdown_finale_effect
+        hidden_effect = {
+            if = {
+                limit = { pf_c_ending_conditions = yes NOT = { has_country_flag = pf_c_ending_seen } }
+                pf_c_finish_birthday = { RELIC = r_pf_denia_birthday_cake_1 }
+                country_event = { id = pf_c.531 }
+            }
+        }
+    }
+    option = {
+        name = pf_denia_breakdown_finale_choice_2
+        trigger = { has_ascension_perk = ap_cosmogenesis }
+        custom_tooltip = pf_denia_breakdown_finale_effect
+        hidden_effect = {
+            if = {
+                limit = { pf_c_ending_conditions = yes NOT = { has_country_flag = pf_c_ending_seen } }
+                pf_c_finish_birthday = { RELIC = r_pf_denia_birthday_cake_2 }
+                country_event = { id = pf_c.532 }
+            }
+        }
+    }
+    option = {
+        name = pf_denia_breakdown_finale_choice_2_other
+        trigger = { NOT = { has_ascension_perk = ap_cosmogenesis } }
+        custom_tooltip = pf_denia_breakdown_finale_effect
+        hidden_effect = {
+            if = {
+                limit = { pf_c_ending_conditions = yes NOT = { has_country_flag = pf_c_ending_seen } }
+                pf_c_finish_birthday = { RELIC = r_pf_denia_birthday_cake_2 }
+                country_event = { id = pf_c.532 }
+            }
+        }
+    }
+    option = {
+        name = pf_denia_breakdown_finale_choice_3
+        custom_tooltip = pf_denia_breakdown_finale_effect
+        hidden_effect = {
+            if = {
+                limit = { pf_c_ending_conditions = yes NOT = { has_country_flag = pf_c_ending_seen } }
+                pf_c_finish_birthday = { RELIC = r_pf_denia_birthday_cake_3 }
+                country_event = { id = pf_c.533 }
+            }
+        }
+    }
+    option = {
+        name = pf_denia_breakdown_finale_choice_4
+        custom_tooltip = pf_denia_breakdown_finale_effect
+        hidden_effect = {
+            if = {
+                limit = { pf_c_ending_conditions = yes NOT = { has_country_flag = pf_c_ending_seen } }
+                pf_c_finish_birthday = { RELIC = r_pf_denia_birthday_cake_4 }
+                country_event = { id = pf_c.534 }
+            }
+        }
+    }
+    option = {
+        name = pf_denia_breakdown_finale_choice_5
+        custom_tooltip = pf_denia_breakdown_finale_effect
+        hidden_effect = {
+            if = {
+                limit = { pf_c_ending_conditions = yes NOT = { has_country_flag = pf_c_ending_seen } }
+                pf_c_finish_birthday = { RELIC = r_pf_denia_birthday_cake_5 }
+                country_event = { id = pf_c.535 }
+            }
+        }
+    }
+}
+
+
+country_event = {
+    id = pf_c.531
+    is_triggered_only = yes
+    title = pf_denia_breakdown_finale_title
+    desc = pf_denia_breakdown_finale_after_1
+    picture = GFX_pf_c_birthday_close_small
+    option = { name = PF_DESCENT_RECORD }
+}
+
+country_event = {
+    id = pf_c.532
+    is_triggered_only = yes
+    title = pf_denia_breakdown_finale_title
+    desc = pf_denia_breakdown_finale_after_2
+    picture = GFX_pf_c_birthday_close_small
+    option = { name = PF_DESCENT_RECORD }
+}
+
+country_event = {
+    id = pf_c.533
+    is_triggered_only = yes
+    title = pf_denia_breakdown_finale_title
+    desc = pf_denia_breakdown_finale_after_3
+    picture = GFX_pf_c_birthday_close_small
+    option = { name = PF_DESCENT_RECORD }
+}
+
+country_event = {
+    id = pf_c.534
+    is_triggered_only = yes
+    title = pf_denia_breakdown_finale_title
+    desc = pf_denia_breakdown_finale_after_4
+    picture = GFX_pf_c_birthday_close_small
+    option = { name = PF_DESCENT_RECORD }
+}
+
+country_event = {
+    id = pf_c.535
+    is_triggered_only = yes
+    title = pf_denia_breakdown_finale_title
+    desc = pf_denia_breakdown_finale_after_5
+    picture = GFX_pf_c_birthday_close_small
+    option = { name = PF_DESCENT_RECORD }
+}
+
+country_event = {
+    id = pf_c.504
+    hide_window = yes
+    is_triggered_only = yes
+    trigger = {
+        OR = {
+            fromfrom = {
+                OR = {
+                    leader? = { has_leader_flag = pf_c_denia }
+                    owner = { has_relic = r_pf_false_dwarf_star }
+                    any_combatant_fleet = {
+                        OR = {
+                            leader? = { has_leader_flag = pf_c_denia }
+                            owner = { has_relic = r_pf_false_dwarf_star }
+                        }
+                    }
+                }
+            }
+            fromfromfrom = {
+                OR = {
+                    leader? = { has_leader_flag = pf_c_denia }
+                    owner = { has_relic = r_pf_false_dwarf_star }
+                    any_combatant_fleet = {
+                        OR = {
+                            leader? = { has_leader_flag = pf_c_denia }
+                            owner = { has_relic = r_pf_false_dwarf_star }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    immediate = {
+        fromfrom = { pf_c_queue_apostle_disengagement = yes }
+        fromfromfrom = { pf_c_queue_apostle_disengagement = yes }
+    }
+}
+
+fleet_event = {
+    id = pf_c.505
+    hide_window = yes
+    is_triggered_only = yes
+    immediate = {
+        if = {
+            limit = { has_modifier = pf_c_apostle_enemy_disengagement }
+            remove_modifier = pf_c_apostle_enemy_disengagement
+        }
+        if = {
+            limit = {
+                any_combatant_fleet = {
+                    leader? = { has_leader_flag = pf_c_denia has_trait = leader_trait_pf_c_finale_4 }
+                    owner = { is_hostile = root.owner }
+                }
+            }
+            add_modifier = { modifier = pf_c_apostle_enemy_disengagement multiplier = 0.75 days = 2 }
+        }
+        else_if = {
+            limit = {
+                any_combatant_fleet = {
+                    leader? = { has_leader_flag = pf_c_denia has_trait = leader_trait_pf_c_finale_3 }
+                    owner = { is_hostile = root.owner }
+                }
+            }
+            add_modifier = { modifier = pf_c_apostle_enemy_disengagement multiplier = 0.50 days = 2 }
+        }
+        else_if = {
+            limit = {
+                any_combatant_fleet = {
+                    leader? = { has_leader_flag = pf_c_denia has_trait = leader_trait_pf_c_finale_2 }
+                    owner = { is_hostile = root.owner }
+                }
+            }
+            add_modifier = { modifier = pf_c_apostle_enemy_disengagement multiplier = 0.30 days = 2 }
+        }
+        else_if = {
+            limit = {
+                any_combatant_fleet = {
+                    leader? = { has_leader_flag = pf_c_denia has_trait = leader_trait_pf_c_finale }
+                    owner = { is_hostile = root.owner }
+                }
+            }
+            add_modifier = { modifier = pf_c_apostle_enemy_disengagement multiplier = 0.15 days = 2 }
+        }
+        if = {
+            limit = { has_modifier = pf_c_dwarf_enemy_disengage }
+            remove_modifier = pf_c_dwarf_enemy_disengage
+        }
+        if = {
+            limit = {
+                any_combatant_fleet = {
+                    owner = { has_relic = r_pf_false_dwarf_star is_hostile = root.owner }
+                }
+            }
+            add_modifier = { modifier = pf_c_dwarf_enemy_disengage days = 2 }
+        }
+        if = {
+            limit = {
+                OR = {
+                    has_modifier = pf_c_apostle_enemy_disengagement
+                    has_modifier = pf_c_dwarf_enemy_disengage
+                }
+            }
+            fleet_event = { id = pf_c.505 days = 1 }
+        }
+        else = { remove_fleet_flag = pf_c_apostle_disengagement_watch }
+    }
+}

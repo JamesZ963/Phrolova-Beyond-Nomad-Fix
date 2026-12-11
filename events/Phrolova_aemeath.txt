@@ -19,13 +19,13 @@ country_event = {
 
   is_triggered_only = yes hide_window = yes
  trigger = { is_ai = no }
- immediate = { pf_bond_denia_monthly = yes pf_bond_shorekeeper_monthly = yes pf_bond_aemeath_monthly = yes pf17_journal_refresh = yes  pf_aemeath_monthly = yes pf_solaris_flavor_monthly = yes }
+ immediate = { pf_bond_shorekeeper_monthly = yes pf_bond_aemeath_monthly = yes pf_aemeath_monthly = yes pf_dania_monthly = yes pf17_journal_refresh = yes pf_solaris_flavor_monthly = yes }
 }
 country_event = {
  id = Phrolova_event.900
  is_triggered_only = yes
- title = Phrolova_event.900.name
- desc = Phrolova_event.900.desc
+ title = pf_aemeath_heart_frequency_title
+ desc = pf_aemeath_heart_frequency_desc
  picture = GFX_leader_recruitment_bg_renowned
  trigger = {
   has_country_flag = pf_ame_intro_pending
@@ -47,7 +47,7 @@ country_event = {
   tooltip = no
  }
  option = {
-  name = PF_ame_deepen
+  name = pf_aemeath_deepen
   hidden_effect = {
    if = {
     limit = {
@@ -60,7 +60,7 @@ country_event = {
   }
  }
  option = {
-  name = PF_ame_defer
+  name = pf_aemeath_defer
  }
  custom_gui = pf_scroll_dialogue_900
 }
@@ -70,8 +70,8 @@ country_event = {
   pf_speaker_phrolova = yes
  }
  is_triggered_only = yes
- title = Phrolova_event.901.name
- desc = Phrolova_event.901.desc
+ title = pf_aemeath_frequency_journal_title
+ desc = pf_aemeath_frequency_journal_desc
  picture = GFX_leader_recruitment_bg_renowned
  trigger = {
   OR = {
@@ -88,7 +88,7 @@ country_event = {
   tooltip = no
  }
  option = {
-  name = PF_ame_deepen
+  name = pf_aemeath_deepen
   trigger = {
    has_country_flag = pf_ame_intro_pending
    pf_aemeath_cast_ready = yes
@@ -106,7 +106,7 @@ country_event = {
  }
  option = {
   name = artifact_pf_heart_secret
-  custom_tooltip = PF_text_heart_tooltip
+  custom_tooltip = pf_aemeath_text_heart_tooltip
   trigger = {
    has_country_flag = pf_ame_deepen
    NOT = {
@@ -115,7 +115,7 @@ country_event = {
   }
   allow = {
    custom_tooltip = {
-    fail_text = PF_ame_heart_incomplete
+    fail_text = pf_aemeath_heart_incomplete
     has_relic = r_phrolova_heart
    }
    pf_aemeath_location_ready = yes
@@ -135,7 +135,7 @@ country_event = {
   }
  }
  option = {
-  name = PF_ame_review_secret
+  name = pf_aemeath_review_secret
   trigger = {
    has_country_flag = pf_ame_secret_done
    NOT = {
@@ -155,8 +155,8 @@ country_event = {
   }
  }
  option = {
-  name = PF_ame_start_frequency
-  custom_tooltip = PF_text_frequency_tooltip
+  name = pf_aemeath_start_frequency
+  custom_tooltip = pf_aemeath_text_frequency_tooltip
   trigger = {
    has_country_flag = pf_ame_secret_ack
    NOT = {
@@ -169,7 +169,7 @@ country_event = {
     has_special_project = PF_AME_FREQUENCY
    }
    custom_tooltip = {
-    fail_text = PF_ame_physics_required
+    fail_text = pf_aemeath_physics_required
     OR = {
      has_country_flag = pf_ame_frequency_paid
      has_resource = {
@@ -191,7 +191,7 @@ country_event = {
   }
  }
  option = {
-  name = PF_ame_open_contact
+  name = pf_aemeath_open_contact
   trigger = {
    has_country_flag = pf_ame_contact_unlocked
   }
@@ -230,8 +230,8 @@ country_event = {
 country_event = {
  id = Phrolova_event.904
  is_triggered_only = yes
- title = Phrolova_event.904.name
- desc = Phrolova_event.904.desc
+ title = pf_aemeath_heavy_array_title
+ desc = pf_aemeath_heavy_array_desc
  picture = GFX_leader_recruitment_bg_renowned
  trigger = {
   has_country_flag = pf_ame_secret_done
@@ -253,8 +253,8 @@ country_event = {
   tooltip = no
  }
  option = {
-  name = PF_ame_frequency_prepare
-  custom_tooltip = PF46_REWARD_heavy_array
+  name = pf_aemeath_frequency_prepare
+  custom_tooltip = pf_aemeath_reward_heavy_array
   hidden_effect = {
    if = {
     limit = {
@@ -318,8 +318,8 @@ first_contact_event = {
     is_triggered_only = yes
     first_contact = yes
     show_sound = event_default
-    title = Phrolova_event.908.name
-    desc = Phrolova_event.908.desc
+    title = pf_aemeath_first_reply_title
+    desc = pf_aemeath_first_reply_desc
     picture = GFX_evt_star_chart
     trigger = {
         has_first_contact_flag = pf_ame_contact
@@ -332,7 +332,7 @@ first_contact_event = {
         set_site_progress_locked = no
     }
     option = {
-        name = PF_ame_signal_answer
+        name = pf_aemeath_signal_answer
         hidden_effect = {
             if = {
                 limit = {
@@ -348,8 +348,8 @@ first_contact_event = {
     is_triggered_only = yes
     first_contact = yes
     show_sound = event_default
-    title = Phrolova_event.909.name
-    desc = Phrolova_event.909.desc
+    title = pf_aemeath_first_contact_title
+    desc = pf_aemeath_first_contact_desc
     picture = GFX_pf_art_frequency_final_small
     trigger = {
         has_first_contact_flag = pf_ame_contact
@@ -362,7 +362,7 @@ first_contact_event = {
         set_site_progress_locked = no
     }
     option = {
-        name = PF_ame_signal_greeting
+        name = pf_aemeath_signal_greeting
         hidden_effect = {
             if = {
                 limit = {
@@ -389,8 +389,8 @@ first_contact_event = {
 country_event = {
  id = Phrolova_event.914
  is_triggered_only = yes
- title = Phrolova_event.914.name
- desc = Phrolova_event.914.desc
+ title = pf_aemeath_return_path_title
+ desc = pf_aemeath_return_path_desc
  picture = GFX_leader_recruitment_bg_renowned
  trigger = {
   has_country_flag = pf_ame_first_contact_done
@@ -412,7 +412,7 @@ country_event = {
   tooltip = no
  }
  option = {
-  name = PF_ame_keep_channel
+  name = pf_aemeath_keep_channel
   hidden_effect = {
    if = {
     limit = {
@@ -431,13 +431,13 @@ country_event = {
    }
   }
  }
- custom_gui = pf_phrolova_conversation
+ custom_gui = pf_scroll_dialogue_Phrolova_event_914
 }
 country_event = {
     id = Phrolova_event.915
     is_triggered_only = yes
-    title = Phrolova_event.915.name
-    desc = Phrolova_event.915.desc
+    title = pf_aemeath_recruit_title
+    desc = pf_aemeath_recruit_desc
     picture = GFX_leader_recruitment_bg_renowned
     trigger = {
         has_country_flag = pf_ame_recruit_ready
@@ -450,6 +450,7 @@ country_event = {
         play_sound = pf_theme_aemeath
         remove_country_flag = pf17_question_aemeath
         pf_preview_aemeath = yes
+        event_target:pf_speaker = { change_leader_portrait = PF_aemeath_recruit }
         set_country_flag = pf_ame_recruit_offered
     }
     show_sound = event_default
@@ -460,77 +461,77 @@ country_event = {
         room = shroud_room
     }
     option = {
-        name = PF17_branch_aemeath
+        name = pf_aemeath_branch
         trigger = {
             NOT = {
                 has_country_flag = pf17_question_aemeath
             }
         }
-        response_text = PF17_branch_aemeath_reply
+        response_text = pf_aemeath_branch_reply
         is_dialog_only = yes
         set_country_flag = pf17_question_aemeath
     }
     option = {
-        name = PF17_branch_aemeath_0
+        name = pf_aemeath_branch_0
         trigger = {
             has_country_flag = pf17_question_aemeath
         }
-        response_text = PF17_branch_aemeath_0_reply
+        response_text = pf_aemeath_branch_0_reply
         is_dialog_only = yes
     }
     option = {
-        name = PF17_branch_aemeath_1
+        name = pf_aemeath_branch_1
         trigger = {
             has_country_flag = pf17_question_aemeath
         }
-        response_text = PF17_branch_aemeath_1_reply
+        response_text = pf_aemeath_branch_1_reply
         is_dialog_only = yes
     }
     option = {
-        name = PF17_branch_aemeath_back
+        name = pf_aemeath_branch_back
         trigger = {
             has_country_flag = pf17_question_aemeath
         }
-        response_text = PF17_branch_aemeath_back_reply
+        response_text = pf_aemeath_branch_back_reply
         is_dialog_only = yes
         remove_country_flag = pf17_question_aemeath
     }
     option = {
-        name = PF17_aemeath_q0
+        name = pf_aemeath_q0
         trigger = {
             NOT = {
                 has_country_flag = pf17_question_aemeath
             }
         }
-        response_text = PF17_aemeath_q0_reply
+        response_text = pf_aemeath_q0_reply
         is_dialog_only = yes
     }
     option = {
-        name = PF17_aemeath_q1
+        name = pf_aemeath_q1
         trigger = {
             NOT = {
                 has_country_flag = pf17_question_aemeath
             }
         }
-        response_text = PF17_aemeath_q1_reply
+        response_text = pf_aemeath_q1_reply
         is_dialog_only = yes
     }
     option = {
-        name = PF17_aemeath_q2
+        name = pf_aemeath_q2
         trigger = {
             NOT = {
                 has_country_flag = pf17_question_aemeath
             }
         }
-        response_text = PF17_aemeath_q2_reply
+        response_text = pf_aemeath_q2_reply
         is_dialog_only = yes
     }
     option = {
-        name = PF_ame_recruit
+        name = pf_aemeath_recruit
         tag = hire_leader
         if = {
             limit = { NOT = { has_country_flag = pf_everstar_granted } NOT = { has_relic = r_pf_everstar } }
-            custom_tooltip = PF_EVERSTAR_GIFT_TT
+            custom_tooltip = pf_aemeath_everstar_gift_tt
         }
         hidden_effect = {
             if = {
@@ -582,8 +583,8 @@ country_event = {
 country_event = {
  id = Phrolova_event.916
  is_triggered_only = yes
- title = Phrolova_event.916.name
- desc = Phrolova_event.916.desc
+ title = pf_aemeath_edict_contact
+ desc = pf_aemeath_contact_desc_event_916
  picture = GFX_leader_recruitment_bg_renowned
  trigger = {
   has_country_flag = pf_ame_contact_unlocked
@@ -591,8 +592,8 @@ country_event = {
  }
  diplomatic = yes
  event_window_type = leader_conversation
- custom_gui = pf_character_conversation
- custom_gui_option = pf_character_conversation_option
+ custom_gui = pf_aemeath_contact_menu
+ custom_gui_option = pf_contact_menu_option
  picture_event_data = {
   portrait = event_target:pf_speaker
   tooltip = no
@@ -627,8 +628,8 @@ country_event = {
         pf_speaker_aemeath = yes
     }
     is_triggered_only = yes
-    title = Phrolova_event.917.name
-    desc = Phrolova_event.917.desc
+    title = pf_aemeath_outfit_opening_title
+    desc = pf_aemeath_outfit_opening_desc
     picture = GFX_leader_recruitment_bg_renowned
     trigger = {
         has_country_flag = pf_ame_contact_unlocked
@@ -636,7 +637,7 @@ country_event = {
     }
     diplomatic = yes
     event_window_type = leader_conversation
-    custom_gui = pf_character_conversation
+    custom_gui = pf_aemeath_conversation
     custom_gui_option = pf_character_conversation_option
     picture_event_data = {
         portrait = event_target:pf_speaker
@@ -670,8 +671,8 @@ country_event = {
 country_event = {
  id = Phrolova_event.910
  is_triggered_only = yes
- title = Phrolova_event.910.name
- desc = Phrolova_event.910.desc
+ title = pf_aemeath_appointment_1_title
+ desc = pf_aemeath_appointment_1_desc
  picture = GFX_leader_recruitment_bg_renowned
  trigger = {
   has_country_flag = pf_ame_contact_unlocked
@@ -689,15 +690,15 @@ country_event = {
  }
  diplomatic = yes
  event_window_type = leader_conversation
- custom_gui = pf_character_conversation
+ custom_gui = pf_scroll_dialogue_910
  custom_gui_option = pf_character_conversation_option
  picture_event_data = {
   portrait = event_target:pf_speaker
   tooltip = no
  }
  option = {
-  name = PF_ame_interaction_1_0
-  custom_tooltip = PF_text_ame_research_reward
+  name = pf_aemeath_interaction_1_0
+  custom_tooltip = pf_aemeath_text_research_reward
   hidden_effect = {
    if = {
     limit = {
@@ -720,7 +721,7 @@ country_event = {
   }
  }
  option = {
-  name = PF_ame_interaction_1_1
+  name = pf_aemeath_interaction_1_1
   
   hidden_effect = {
    if = {
@@ -766,8 +767,8 @@ country_event = {
 country_event = {
  id = Phrolova_event.911
  is_triggered_only = yes
- title = Phrolova_event.911.name
- desc = Phrolova_event.911.desc
+ title = pf_aemeath_appointment_2_title
+ desc = pf_aemeath_appointment_2_desc
  picture = GFX_leader_recruitment_bg_renowned
  trigger = {
   has_country_flag = pf_ame_contact_unlocked
@@ -793,8 +794,8 @@ country_event = {
   tooltip = no
  }
  option = {
-  name = PF_ame_interaction_2_0
-  custom_tooltip = PF_text_ame_research_reward
+  name = pf_aemeath_interaction_2_0
+  custom_tooltip = pf_aemeath_text_research_reward
   hidden_effect = {
    if = {
     limit = {
@@ -817,7 +818,7 @@ country_event = {
   }
  }
  option = {
-  name = PF_ame_interaction_2_1
+  name = pf_aemeath_interaction_2_1
   
   hidden_effect = {
    if = {
@@ -863,8 +864,8 @@ country_event = {
 country_event = {
  id = Phrolova_event.912
  is_triggered_only = yes
- title = Phrolova_event.912.name
- desc = Phrolova_event.912.desc
+ title = pf_aemeath_appointment_3_title
+ desc = pf_aemeath_appointment_3_desc
  picture = GFX_leader_recruitment_bg_renowned
  trigger = {
   has_country_flag = pf_ame_contact_unlocked
@@ -890,9 +891,9 @@ country_event = {
   tooltip = no
  }
  option = {
-  name = PF_ame_interaction_3_0
-  custom_tooltip = PF46_REWARD_ancient_pd
-  custom_tooltip = PF_text_ame_research_reward
+  name = pf_aemeath_interaction_3_0
+  custom_tooltip = pf_aemeath_reward_ancient_pd
+  custom_tooltip = pf_aemeath_text_research_reward
   hidden_effect = {
    if = {
     limit = {
@@ -916,8 +917,8 @@ country_event = {
   }
  }
  option = {
-  name = PF_ame_interaction_3_1
-  custom_tooltip = PF46_REWARD_ancient_pd
+  name = pf_aemeath_interaction_3_1
+  custom_tooltip = pf_aemeath_reward_ancient_pd
   
   hidden_effect = {
    if = {
@@ -964,8 +965,8 @@ country_event = {
 country_event = {
  id = Phrolova_event.913
  is_triggered_only = yes
- title = Phrolova_event.913.name
- desc = Phrolova_event.913.desc
+ title = pf_aemeath_appointment_4_title
+ desc = pf_aemeath_appointment_4_desc
  picture = GFX_leader_recruitment_bg_renowned
  trigger = {
   has_country_flag = pf_ame_contact_unlocked
@@ -991,7 +992,7 @@ country_event = {
   tooltip = no
  }
  option = {
-  name = PF_ame_interaction_4_0
+  name = pf_aemeath_interaction_4_0
   hidden_effect = {
    if = {
     limit = {
@@ -1031,7 +1032,7 @@ country_event = {
  }
 }
  option = {
-  name = PF_ame_interaction_4_1
+  name = pf_aemeath_interaction_4_1
   hidden_effect = {
    if = {
     limit = {

@@ -20,8 +20,8 @@ country_event = {
    has_country_flag = researched_leaders_Phrolova
   }
  }
- title = PF_cg_phrolova_meet_title
- desc = PF_cg_phrolova_meet_desc
+ title = pf_phrolova_cg_meet_title
+ desc = pf_phrolova_cg_meet_desc
  picture = GFX_pf_art_phrolova_meet
  diplomatic = yes
  custom_gui = pf_ui_pf_art_phrolova_meet
@@ -44,8 +44,8 @@ country_event = {
  id = Phrolova_event.9702
  is_triggered_only = yes
  trigger = { has_country_flag = researched_leaders_Phrolova }
- title = PF_cg_phrolova_meet_title
- desc = PF_cg_phrolova_meet_desc
+ title = pf_phrolova_cg_meet_title
+ desc = pf_phrolova_cg_meet_desc
  picture = GFX_pf_art_phrolova_meet
  diplomatic = yes
  custom_gui = "pf_ui_pf_art_phrolova_meet"
@@ -60,14 +60,14 @@ country_event = { id = Phrolova_event.9703 is_triggered_only = yes hide_window =
 country_event = {
  id = Phrolova_event.9704
  is_triggered_only = yes
- title = PF_cg_phrolova_memory_title
- desc = PF_cg_phrolova_memory_desc
+ title = pf_phrolova_cg_memory_title
+ desc = pf_phrolova_cg_memory_desc
  picture = GFX_pf_art_phrolova_memory
  diplomatic = yes
  custom_gui = pf_ui_pf_art_phrolova_memory
  custom_gui_option = pf_cinematic_option
  option = {
-  name = PF_PHX_MEMORY_REPLY
+  name = pf_phrolova_memory_reply
   hidden_effect = {
    if = {
     limit = {
@@ -99,8 +99,8 @@ country_event = {
 country_event = {
     id = Phrolova_event.9705
     is_triggered_only = yes
-    title = PF_cg_phrolova_memory_title
-    desc = PF_cg_phrolova_memory_desc
+    title = pf_phrolova_cg_memory_title
+    desc = pf_phrolova_cg_memory_desc
     picture = GFX_pf_art_phrolova_memory
     diplomatic = yes
     custom_gui = pf_ui_pf_art_phrolova_memory
@@ -139,8 +139,8 @@ country_event = {
    has_country_flag = pf_denia_b_recruit_replay
   }
  }
- title = PF_cg_denia_meet_title
- desc = PF_cg_denia_meet_desc
+ title = pf_denia_cg_meet_title
+ desc = pf_denia_cg_meet_desc
  picture = GFX_pf_art_denia_meet
  diplomatic = yes
  custom_gui = pf_ui_pf_art_denia_meet
@@ -163,8 +163,8 @@ country_event = {
  id = Phrolova_event.9712
  is_triggered_only = yes
  trigger = { has_country_flag = pf_denia_recruited }
- title = PF_cg_denia_meet_title
- desc = PF_cg_denia_meet_desc
+ title = pf_denia_cg_meet_title
+ desc = pf_denia_cg_meet_desc
  picture = GFX_pf_art_denia_meet
  diplomatic = yes
  custom_gui = "pf_ui_pf_art_denia_meet"
@@ -192,8 +192,8 @@ country_event = {
    has_country_flag = pf_denia_bond_3
   }
  }
- title = PF_cg_denia_memory_title
- desc = PF_cg_denia_memory_desc
+ title = pf_denia_cg_memory_title
+ desc = pf_denia_cg_memory_desc
  picture = GFX_pf_art_denia_memory
  diplomatic = yes
  custom_gui = pf_ui_pf_art_denia_memory
@@ -216,8 +216,8 @@ country_event = {
  id = Phrolova_event.9715
  is_triggered_only = yes
  trigger = { has_country_flag = pf_denia_recruited has_country_flag = pf_denia_bond_2 }
- title = PF_cg_denia_memory_title
- desc = PF_cg_denia_memory_desc
+ title = pf_denia_cg_memory_title
+ desc = pf_denia_cg_memory_desc
  picture = GFX_pf_art_denia_memory
  diplomatic = yes
  custom_gui = "pf_ui_pf_art_denia_memory"
@@ -243,8 +243,8 @@ country_event = {
    has_country_flag = pf_shorekeeper_recruited
   }
  }
- title = PF_cg_shorekeeper_meet_title
- desc = PF_cg_shorekeeper_meet_desc
+ title = pf_shorekeeper_cg_meet_title
+ desc = pf_shorekeeper_cg_meet_desc
  picture = GFX_pf_art_shorekeeper_meet
  diplomatic = yes
  custom_gui = pf_ui_pf_art_shorekeeper_meet
@@ -267,8 +267,8 @@ country_event = {
  id = Phrolova_event.9722
  is_triggered_only = yes
  trigger = { has_country_flag = pf_shorekeeper_recruited }
- title = PF_cg_shorekeeper_meet_title
- desc = PF_cg_shorekeeper_meet_desc
+ title = pf_shorekeeper_cg_meet_title
+ desc = pf_shorekeeper_cg_meet_desc
  picture = GFX_pf_art_shorekeeper_meet
  diplomatic = yes
  custom_gui = "pf_ui_pf_art_shorekeeper_meet"
@@ -296,8 +296,8 @@ country_event = {
    has_country_flag = pf_shorekeeper_bond_3
   }
  }
- title = PF_cg_shorekeeper_memory_title
- desc = PF_cg_shorekeeper_memory_desc
+ title = pf_shorekeeper_cg_memory_title
+ desc = pf_shorekeeper_cg_memory_desc
  picture = GFX_pf_art_shorekeeper_memory
  diplomatic = yes
  custom_gui = pf_ui_pf_art_shorekeeper_memory
@@ -320,8 +320,8 @@ country_event = {
  id = Phrolova_event.9725
  is_triggered_only = yes
  trigger = { has_country_flag = pf_shorekeeper_recruited has_country_flag = pf_shorekeeper_bond_2 }
- title = PF_cg_shorekeeper_memory_title
- desc = PF_cg_shorekeeper_memory_desc
+ title = pf_shorekeeper_cg_memory_title
+ desc = pf_shorekeeper_cg_memory_desc
  picture = GFX_pf_art_shorekeeper_memory
  diplomatic = yes
  custom_gui = "pf_ui_pf_art_shorekeeper_memory"
@@ -348,8 +348,8 @@ country_event = {
    has_country_flag = pf_aemeath_recruited
   }
  }
- title = PF_cg_aemeath_meet_title
- desc = PF_cg_aemeath_meet_desc
+ title = pf_aemeath_cg_meet_title
+ desc = pf_aemeath_cg_meet_desc
  picture = GFX_pf_art_aemeath_meet
  diplomatic = yes
  custom_gui = pf_ui_pf_art_aemeath_meet
@@ -372,8 +372,8 @@ country_event = {
  id = Phrolova_event.9732
  is_triggered_only = yes
  trigger = { has_country_flag = pf_aemeath_recruited }
- title = PF_cg_aemeath_meet_title
- desc = PF_cg_aemeath_meet_desc
+ title = pf_aemeath_cg_meet_title
+ desc = pf_aemeath_cg_meet_desc
  picture = GFX_pf_art_aemeath_meet
  diplomatic = yes
  custom_gui = "pf_ui_pf_art_aemeath_meet"
@@ -401,8 +401,8 @@ country_event = {
    has_country_flag = pf_aemeath_bond_3
   }
  }
- title = PF_cg_aemeath_memory_title
- desc = PF_cg_aemeath_memory_desc
+ title = pf_aemeath_cg_memory_title
+ desc = pf_aemeath_cg_memory_desc
  picture = GFX_pf_art_aemeath_memory
  diplomatic = yes
  custom_gui = pf_ui_pf_art_aemeath_memory
@@ -425,8 +425,8 @@ country_event = {
  id = Phrolova_event.9735
  is_triggered_only = yes
  trigger = { has_country_flag = pf_aemeath_recruited has_country_flag = pf_aemeath_bond_2 }
- title = PF_cg_aemeath_memory_title
- desc = PF_cg_aemeath_memory_desc
+ title = pf_aemeath_cg_memory_title
+ desc = pf_aemeath_cg_memory_desc
  picture = GFX_pf_art_aemeath_memory
  diplomatic = yes
  custom_gui = "pf_ui_pf_art_aemeath_memory"

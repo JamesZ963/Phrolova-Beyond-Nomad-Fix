@@ -1,3 +1,5 @@
+namespace = Phrolova_event
+
 # Country-root continuations avoid deeply nested post-init expansion.
 country_event = {
  id = Phrolova_event.9824

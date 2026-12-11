@@ -1,0 +1,190 @@
+namespace = pf_c
+
+country_event = {
+    id = pf_c.400
+    is_triggered_only = yes
+    title = pf_denia_breakdown_horizon_begin_title
+    desc = pf_denia_breakdown_scene_horizon_first_open_desc
+    picture = GFX_pf_c_tilted_horizon
+    option = { name = PF_DESCENT_RECORD custom_tooltip = pf_denia_breakdown_horizon_open_ack }
+}
+country_event = {
+    id = pf_c.410
+    is_triggered_only = yes
+    title = pf_denia_breakdown_horizon_balanced_title
+    desc = pf_denia_breakdown_scene_horizon_paused_desc
+    picture = GFX_pf_c_tilted_horizon
+    option = { name = PF_DESCENT_RECORD }
+}
+country_event = {
+    id = pf_c.420
+    is_triggered_only = yes
+    title = pf_denia_breakdown_horizon_offer_title
+    desc = pf_denia_breakdown_horizon_offer_desc
+    picture = GFX_pf_c_tilted_horizon
+    trigger = { pf_c_horizon_offering_available = yes }
+    option = {
+        name = pf_denia_breakdown_horizon_dark_option
+        allow = {
+            custom_tooltip = {
+                fail_text = pf_denia_breakdown_horizon_offer_closed
+                pf_c_horizon_offering_available = yes
+            }
+            custom_tooltip = {
+                fail_text = pf_denia_breakdown_horizon_dark_allow
+                has_resource = { type = sr_dark_matter amount >= 3000 }
+            }
+        }
+        custom_tooltip = pf_denia_breakdown_horizon_dark_effect
+        hidden_effect = {
+            if = {
+                limit = {
+                    pf_c_horizon_offering_available = yes
+                    has_resource = { type = sr_dark_matter amount >= 3000 }
+                }
+                add_resource = { sr_dark_matter = -3000 }
+                pf_c_horizon_credit = { POINTS = 50 }
+                if = {
+                    limit = { NOT = { has_country_flag = pf_c_offer_dark_seen } }
+                    set_country_flag = pf_c_offer_dark_seen
+                    country_event = { id = pf_c.421 }
+                }
+            }
+        }
+    }
+    option = {
+        name = pf_denia_breakdown_horizon_pop_option
+        allow = {
+            custom_tooltip = {
+                fail_text = pf_denia_breakdown_horizon_offer_closed
+                pf_c_horizon_offering_available = yes
+            }
+            custom_tooltip = {
+                fail_text = pf_denia_breakdown_horizon_pop_control
+                capital_scope = { pf_c_ritual_controls_planet = yes }
+            }
+            custom_tooltip = {
+                fail_text = pf_denia_breakdown_horizon_pop_allow
+                capital_scope = { pop_amount >= 6000 }
+            }
+        }
+        custom_tooltip = pf_denia_breakdown_horizon_pop_effect
+        hidden_effect = {
+            if = {
+                limit = {
+                    pf_c_horizon_offering_available = yes
+                    capital_scope = { pop_amount >= 6000 pf_c_ritual_controls_planet = yes }
+                }
+                capital_scope = { pf_c_pay_populations = { AMOUNT = 5000 } }
+                pf_c_horizon_credit = { POINTS = 50 }
+                if = {
+                    limit = { NOT = { has_country_flag = pf_c_offer_pop_seen } }
+                    set_country_flag = pf_c_offer_pop_seen
+                    country_event = { id = pf_c.422 }
+                }
+            }
+        }
+    }
+    option = { name = PF_DESCENT_RECORD }
+}
+country_event = {
+    id = pf_c.421
+    is_triggered_only = yes
+    title = pf_denia_breakdown_horizon_dark_option
+    desc = pf_denia_breakdown_scene_offer_dark_matter_desc
+    picture = GFX_pf_c_tilted_horizon
+    option = { name = PF_DESCENT_RECORD }
+}
+country_event = {
+    id = pf_c.422
+    is_triggered_only = yes
+    title = pf_denia_breakdown_horizon_pop_option
+    desc = pf_denia_breakdown_scene_offer_population_desc
+    picture = GFX_pf_c_tilted_horizon
+    option = { name = PF_DESCENT_RECORD }
+}
+country_event = {
+    id = pf_c.433
+    is_triggered_only = yes
+    title = pf_denia_breakdown_horizon_renew_title
+    desc = pf_denia_breakdown_scene_horizon_first_renewal_desc
+    picture = GFX_pf_c_tilted_horizon
+    option = { name = PF_DESCENT_RECORD }
+}
+situation_event = {
+    id = pf_c.430
+    hide_window = yes
+    is_triggered_only = yes
+    trigger = { owner = { pf_c_active = yes check_variable = { which = pf_c_horizon_points value < 200 } } }
+    immediate = { owner = { country_event = { id = pf_c.434 } } }
+}
+country_event = {
+    id = pf_c.434
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_horizon_approach_title
+    desc = pf_denia_breakdown_scene_horizon_approach_desc
+    picture = GFX_pf_c_tilted_horizon
+    option = { name = PF_DESCENT_RECORD custom_tooltip = pf_denia_breakdown_horizon_warning_1 }
+}
+situation_event = {
+    id = pf_c.431
+    hide_window = yes
+    is_triggered_only = yes
+    trigger = { owner = { pf_c_active = yes check_variable = { which = pf_c_horizon_points value < 200 } } }
+    immediate = { owner = { country_event = { id = pf_c.435 } } }
+}
+country_event = {
+    id = pf_c.435
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_horizon_core_title
+    desc = pf_denia_breakdown_scene_horizon_core_desc
+    picture = GFX_pf_c_tilted_horizon
+    option = { name = PF_DESCENT_RECORD custom_tooltip = pf_denia_breakdown_horizon_warning_2 }
+}
+situation_event = {
+    id = pf_c.432
+    hide_window = yes
+    is_triggered_only = yes
+    trigger = { owner = { pf_c_active = yes NOT = { has_country_flag = pf_c_ending_seen } } }
+    immediate = {
+        if = {
+            limit = { owner = { check_variable = { which = pf_c_horizon_points value >= 200 } } }
+            owner = {
+                pf_c_start_horizon = yes
+                if = {
+                    limit = { NOT = { has_country_flag = pf_c_horizon_renewed } }
+                    set_country_flag = pf_c_horizon_renewed
+                    country_event = { id = pf_c.433 }
+                }
+            }
+        }
+        else = { owner = { pf_c_horizon_default = yes } }
+        destroy_situation = this
+    }
+}
+country_event = {
+    id = pf_c.440
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_horizon_backflow_title
+    desc = pf_denia_breakdown_scene_horizon_backflow_desc
+    picture = GFX_pf_c_horizon_backlash
+    option = {
+        name = PF_DESCENT_RECORD
+        custom_tooltip = pf_denia_breakdown_horizon_default_effect
+        hidden_effect = { if = { limit = { has_Phrolova_leader = yes } country_event = { id = pf_c.441 } } }
+    }
+}
+country_event = {
+    id = pf_c.441
+    is_triggered_only = yes
+    title = pf_contact_chat_title
+    desc = pf_denia_breakdown_scene_horizon_aftermath_desc
+    picture = Phrolova_events_yansuan
+    diplomatic = yes
+    event_window_type = leader_conversation
+    custom_gui = pf_scroll_dialogue_pf_c_441
+    custom_gui_option = pf_character_conversation_option
+    picture_event_data = { portrait = event_target:pf_speaker tooltip = no }
+    immediate = { pf_speaker_phrolova = yes }
+    option = { name = PF_DESCENT_RECORD }
+}

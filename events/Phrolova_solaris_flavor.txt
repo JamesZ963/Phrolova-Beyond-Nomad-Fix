@@ -30,7 +30,7 @@ planet_event = {
   }
  }
 }
- option = { name = PF22_flavor_0_study custom_tooltip = PF22_flavor_0_study_reward hidden_effect = { if = { limit = { NOT = { has_planet_flag = pf_flavor_claimed_1 } } set_planet_flag = pf_flavor_claimed_1 owner = { add_resource = { minor_artifacts = 100 } } add_modifier = { modifier = pf_flavor_research days = 360 } } } 
+ option = { name = PF22_flavor_0_study custom_tooltip = PF22_flavor_0_study_reward hidden_effect = { if = { limit = { NOT = { has_planet_flag = pf_flavor_claimed_1 } } set_planet_flag = pf_flavor_claimed_1 owner = { add_resource = { minor_artifacts = 100 } } add_modifier = { modifier = pf_flavor_research days = 720 } } } 
  tooltip = {
   if = {
    limit = {
@@ -76,7 +76,7 @@ planet_event = {
   }
  }
 }
- option = { name = PF22_flavor_1_study custom_tooltip = PF22_flavor_1_study_reward hidden_effect = { if = { limit = { NOT = { has_planet_flag = pf_flavor_claimed_2 } } set_planet_flag = pf_flavor_claimed_2 owner = { add_resource = { minor_artifacts = 100 } } add_modifier = { modifier = pf_flavor_flowers days = 360 } } } 
+ option = { name = PF22_flavor_1_study custom_tooltip = PF22_flavor_1_study_reward hidden_effect = { if = { limit = { NOT = { has_planet_flag = pf_flavor_claimed_2 } } set_planet_flag = pf_flavor_claimed_2 owner = { add_resource = { minor_artifacts = 100 } } add_modifier = { modifier = pf_flavor_flowers days = 720 } } } 
  tooltip = {
   if = {
    limit = {
@@ -122,7 +122,21 @@ planet_event = {
   }
  }
 }
- option = { name = PF22_flavor_2_study custom_tooltip = PF22_flavor_2_study_reward hidden_effect = { if = { limit = { NOT = { has_planet_flag = pf_flavor_claimed_3 } } set_planet_flag = pf_flavor_claimed_3 owner = { add_resource = { minor_artifacts = 100 } } add_modifier = { modifier = pf_flavor_defense days = 360 } } } 
+ option = {
+  name = PF22_flavor_2_study
+  if = {
+   limit = { owner = { is_gestalt = yes } }
+   custom_tooltip = PF22_flavor_2_study_reward_gestalt
+  }
+  else = { custom_tooltip = PF22_flavor_2_study_reward }
+  hidden_effect = {
+   if = {
+    limit = { NOT = { has_planet_flag = pf_flavor_claimed_3 } }
+    set_planet_flag = pf_flavor_claimed_3
+    owner = { add_resource = { minor_artifacts = 100 } }
+    set_planet_flag = pf_array_training_posts
+   }
+  } 
  tooltip = {
   if = {
    limit = {
@@ -168,7 +182,7 @@ planet_event = {
   }
  }
 }
- option = { name = PF22_flavor_3_study custom_tooltip = PF22_flavor_3_study_reward hidden_effect = { if = { limit = { NOT = { has_planet_flag = pf_flavor_claimed_4 } } set_planet_flag = pf_flavor_claimed_4 owner = { add_resource = { minor_artifacts = 100 } } add_modifier = { modifier = pf_flavor_logs days = 360 } } } 
+ option = { name = PF22_flavor_3_study custom_tooltip = PF22_flavor_3_study_reward hidden_effect = { if = { limit = { NOT = { has_planet_flag = pf_flavor_claimed_4 } } set_planet_flag = pf_flavor_claimed_4 owner = { add_resource = { minor_artifacts = 100 } } add_modifier = { modifier = pf_flavor_logs days = 720 } } } 
  tooltip = {
   if = {
    limit = {
@@ -214,7 +228,7 @@ planet_event = {
   }
  }
 }
- option = { name = PF22_flavor_4_study custom_tooltip = PF22_flavor_4_study_reward hidden_effect = { if = { limit = { NOT = { has_planet_flag = pf_flavor_claimed_5 } } set_planet_flag = pf_flavor_claimed_5 owner = { add_resource = { minor_artifacts = 100 } } add_modifier = { modifier = pf_flavor_storm days = 360 } } } 
+ option = { name = PF22_flavor_4_study custom_tooltip = PF22_flavor_4_study_reward hidden_effect = { if = { limit = { NOT = { has_planet_flag = pf_flavor_claimed_5 } } set_planet_flag = pf_flavor_claimed_5 owner = { add_resource = { minor_artifacts = 100 } } add_modifier = { modifier = pf_flavor_storm days = 720 } } } 
  tooltip = {
   if = {
    limit = {
@@ -260,7 +274,7 @@ planet_event = {
   }
  }
 }
- option = { name = PF22_flavor_5_study custom_tooltip = PF22_flavor_5_study_reward hidden_effect = { if = { limit = { NOT = { has_planet_flag = pf_flavor_claimed_6 } } set_planet_flag = pf_flavor_claimed_6 owner = { add_resource = { minor_artifacts = 100 } } add_modifier = { modifier = pf_flavor_shadow days = 360 } } } 
+ option = { name = PF22_flavor_5_study custom_tooltip = PF22_flavor_5_study_reward hidden_effect = { if = { limit = { NOT = { has_planet_flag = pf_flavor_claimed_6 } } set_planet_flag = pf_flavor_claimed_6 owner = { add_resource = { minor_artifacts = 100 } } add_modifier = { modifier = pf_flavor_shadow days = 720 } } } 
  tooltip = {
   if = {
    limit = {
@@ -279,7 +293,7 @@ country_event = {
  id = Phrolova_event.960
 
   is_triggered_only = yes
- title = Phrolova_event.960.name desc = Phrolova_event.960.desc picture = GFX_leader_recruitment_bg_renowned
+ title = pf_phrolova_festival_title desc = pf_phrolova_festival_desc picture = GFX_leader_recruitment_bg_renowned
  trigger = { pf17_all_bonds_complete = yes  NOT = { has_country_flag = pf_festival_talk_1 } }
  immediate = { pf_speaker_phrolova = yes  pf_find_targets = yes event_target:pf_solaris = { set_planet_flag = pf_festival_dialogue_open } }
  event_window_type = leader_conversation
@@ -295,7 +309,7 @@ country_event = {
  id = Phrolova_event.961
 
   is_triggered_only = yes
- title = Phrolova_event.961.name desc = Phrolova_event.961.desc picture = GFX_leader_recruitment_bg_renowned
+ title = pf_denia_festival_title desc = pf_denia_festival_desc picture = GFX_leader_recruitment_bg_renowned
  trigger = { pf17_all_bonds_complete = yes has_country_flag = pf_festival_talk_1 NOT = { has_country_flag = pf_festival_talk_2 } }
  immediate = { pf_speaker_denia = yes  pf_find_targets = yes event_target:pf_solaris = { set_planet_flag = pf_festival_dialogue_open } }
  event_window_type = leader_conversation
@@ -311,7 +325,7 @@ country_event = {
  id = Phrolova_event.962
 
   is_triggered_only = yes
- title = Phrolova_event.962.name desc = Phrolova_event.962.desc picture = GFX_leader_recruitment_bg_renowned
+ title = pf_shorekeeper_festival_title desc = pf_shorekeeper_festival_desc picture = GFX_leader_recruitment_bg_renowned
  trigger = { pf17_all_bonds_complete = yes has_country_flag = pf_festival_talk_2 NOT = { has_country_flag = pf_festival_talk_3 } }
  immediate = { pf_speaker_shorekeeper = yes  pf_find_targets = yes event_target:pf_solaris = { set_planet_flag = pf_festival_dialogue_open } }
  event_window_type = leader_conversation
@@ -324,7 +338,7 @@ country_event = {
  custom_gui = pf_character_conversation
 }
 country_event = { id = Phrolova_event.963 is_triggered_only = yes
- title = Phrolova_event.963.name desc = Phrolova_event.963.desc
+ title = pf_aemeath_festival_title desc = pf_aemeath_festival_desc
  trigger = { pf17_all_bonds_complete = yes has_country_flag = pf_festival_talk_3 NOT = { has_country_flag = pf_festival_talk_4 } }
  immediate = { pf_speaker_aemeath = yes pf_find_targets = yes event_target:pf_solaris = { set_planet_flag = pf_festival_dialogue_open } } event_window_type = leader_conversation
  custom_gui_option = pf_character_conversation_option
@@ -334,5 +348,5 @@ country_event = { id = Phrolova_event.963 is_triggered_only = yes
  if = { limit = { NOT = { has_country_flag = pf_festival_talk_4 } }
  set_country_flag = pf_festival_talk_4 country_event = { id = Phrolova_event.1765 } } } }
 
- custom_gui = pf_character_conversation
+ custom_gui = pf_aemeath_conversation
 }

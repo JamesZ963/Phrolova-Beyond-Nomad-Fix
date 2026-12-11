@@ -9,9 +9,24 @@ country_event = {
  custom_gui = pf_ui_pf_art_relic_morin
  custom_gui_option = pf_cinematic_option
  option = {
-  name = PF_B_RELIC_DISPLAY_CLOSE
+  name = pf_mornye_relic_display_close
  }
  immediate = {
 
+ }
+}
+# Presentation only. The C-route handover grants the relic before opening this window.
+
+country_event = {
+ id = Phrolova_event.11071
+ is_triggered_only = yes
+ title = pf_denia_breakdown_dwarf_star_display_title
+ desc = pf_denia_breakdown_dwarf_star_display_desc
+ picture = GFX_pf_art_relic_false_dwarf_star
+ diplomatic = yes
+ custom_gui = pf_ui_pf_art_relic_false_dwarf_star
+ custom_gui_option = pf_cinematic_option
+ option = {
+  name = pf_mornye_relic_display_close
  }
 }

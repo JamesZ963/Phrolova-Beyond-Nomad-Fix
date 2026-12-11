@@ -1,9 +1,11 @@
+namespace = Phrolova_event
+
 country_event = {
  id = Phrolova_event.9830
  is_triggered_only = yes
  event_window_type = leader_conversation
- title = PF_MORIN_RECOVERY_TITLE
- desc = PF_MORIN_RECOVERY_DESC
+ title = pf_mornye_recovery_title
+ desc = pf_mornye_recovery_desc
  picture = GFX_pf_art_morin_project_small
  custom_gui = "pf_morin_conversation"
  custom_gui_option = "pf_character_conversation_option"
@@ -15,7 +17,7 @@ country_event = {
   every_owned_leader = { limit = { has_leader_flag = pf_morin } remove_trait = leader_trait_pf_morin_injured }
   pf_speaker_morin = yes
  }
- option = { name = PF_MORIN_RECOVERY_OPTION custom_tooltip = PF_MORIN_RECOVERY_EFFECT }
+ option = { name = pf_mornye_recovery_option custom_tooltip = pf_mornye_recovery_effect }
 }
 country_event = {
  id = Phrolova_event.9831
