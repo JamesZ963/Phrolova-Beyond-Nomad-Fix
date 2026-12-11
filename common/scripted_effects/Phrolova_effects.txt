@@ -117,7 +117,7 @@ pf_find_targets = {
         }
     }
 }
-}
+
 pf_apply_portrait = {
  every_owned_leader = { limit = { has_leader_flag = Phrolova_scientist }
   if = { limit = { owner = { has_country_flag = pf_portrait_2 has_country_flag = pf075_skin_3_unlocked } } change_leader_portrait = Phrolova2 }
