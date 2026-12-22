@@ -1,0 +1,1 @@
+on_single_player_save_game_load = { events = { pf_project_recovery.1 } }

@@ -1,0 +1,606 @@
+# Solar-system scope. The lead and all five decorations use the same orbit solver.
+pf_c_place_anchor_ring_visual = {
+    spawn_megastructure = {
+        type = pf_c_anchor_orbit_plot
+        planet = star
+        orbit_distance = $RADIUS$
+        orbit_angle = $ANGLE$
+    }
+    random_system_megastructure = {
+        limit = { is_megastructure_type = pf_c_anchor_orbit_plot }
+        save_event_target_as = pf_c_anchor_plot
+        create_ambient_object = {
+            type = pf_c_anchor_ring_visual_$STAGE$
+            location = event_target:pf_c_anchor_ring_center
+            use_3d_location = no
+            entity_face_object = event_target:pf_c_anchor_ring_center
+        }
+        last_created_ambient_object = {
+            # Copy the exact position; set_location's angular convention is different.
+            set_location = event_target:pf_c_anchor_plot
+            set_ambient_object_flag = pf_c_anchor_ring_$GROUP$
+            set_ambient_object_flag = pf_c_anchor_ring_orbit_aligned
+        }
+        remove_megastructure = this
+    }
+}
+
+pf_c_clear_anchor_ring = {
+    every_system_ambient_object = {
+        limit = { has_ambient_object_flag = pf_c_anchor_ring_$GROUP$ }
+        destroy_ambient_object = this
+    }
+}
+
+pf_c_align_anchor_ring = {
+    if = {
+        limit = {
+            NOT = {
+                count_system_ambient_object = {
+                    count = 5
+                    limit = {
+                        has_ambient_object_flag = pf_c_anchor_ring_$GROUP$
+                        is_ambient_object_type = pf_c_anchor_ring_visual_$STAGE$
+                        has_ambient_object_flag = pf_c_anchor_ring_orbit_aligned
+                    }
+                }
+            }
+        }
+        star = { save_event_target_as = pf_c_anchor_ring_center }
+        pf_c_clear_anchor_ring = { GROUP = $GROUP$ }
+        pf_c_place_anchor_ring_visual = { STAGE = $STAGE$ GROUP = $GROUP$ RADIUS = $RADIUS$ ANGLE = 92 }
+        pf_c_place_anchor_ring_visual = { STAGE = $STAGE$ GROUP = $GROUP$ RADIUS = $RADIUS$ ANGLE = 152 }
+        pf_c_place_anchor_ring_visual = { STAGE = $STAGE$ GROUP = $GROUP$ RADIUS = $RADIUS$ ANGLE = 212 }
+        pf_c_place_anchor_ring_visual = { STAGE = $STAGE$ GROUP = $GROUP$ RADIUS = $RADIUS$ ANGLE = 272 }
+        pf_c_place_anchor_ring_visual = { STAGE = $STAGE$ GROUP = $GROUP$ RADIUS = $RADIUS$ ANGLE = 332 }
+    }
+}
+
+# Country scope. Restore rings around pre-existing projects and previews on load.
+pf_c_restore_anchor_rings = {
+    every_owned_megastructure = {
+        limit = {
+            OR = {
+                pf_c_is_live_anchor_type = yes
+                has_megastructure_flag = pf_c_anchor_visual_preview
+            }
+        }
+        solar_system = {
+            if = {
+                limit = { prev = { is_megastructure_type = pf_c_anchor_1 } }
+                pf_c_align_anchor_ring = { STAGE = 1 GROUP = live RADIUS = 120 }
+            }
+            else_if = {
+                limit = { prev = { is_megastructure_type = pf_c_anchor_2 } }
+                pf_c_align_anchor_ring = { STAGE = 2 GROUP = live RADIUS = 120 }
+            }
+            else_if = {
+                limit = { prev = { OR = { is_megastructure_type = pf_c_anchor_3 is_megastructure_type = pf_c_anchor_final } } }
+                pf_c_align_anchor_ring = { STAGE = 3 GROUP = live RADIUS = 120 }
+            }
+            else_if = {
+                limit = { prev = { is_megastructure_type = pf_c_anchor_preview_1 } }
+                if = {
+                    limit = { prev = { has_megastructure_flag = pf_c_anchor_outer_preview } }
+                    pf_c_align_anchor_ring = { STAGE = 1 GROUP = preview RADIUS = 180 }
+                }
+                else = {
+                    pf_c_align_anchor_ring = { STAGE = 1 GROUP = preview RADIUS = 120 }
+                }
+            }
+            else_if = {
+                limit = { prev = { is_megastructure_type = pf_c_anchor_preview_2 } }
+                if = {
+                    limit = { prev = { has_megastructure_flag = pf_c_anchor_outer_preview } }
+                    pf_c_align_anchor_ring = { STAGE = 2 GROUP = preview RADIUS = 180 }
+                }
+                else = {
+                    pf_c_align_anchor_ring = { STAGE = 2 GROUP = preview RADIUS = 120 }
+                }
+            }
+            else_if = {
+                limit = { prev = { is_megastructure_type = pf_c_anchor_preview_3 } }
+                if = {
+                    limit = { prev = { has_megastructure_flag = pf_c_anchor_outer_preview } }
+                    pf_c_align_anchor_ring = { STAGE = 3 GROUP = preview RADIUS = 180 }
+                }
+                else = {
+                    pf_c_align_anchor_ring = { STAGE = 3 GROUP = preview RADIUS = 120 }
+                }
+            }
+        }
+    }
+}
+
+# Country scope, with the engineering site's star registered by the journal refresh.
+pf_c_register_anchor_project = {
+    if = {
+        limit = { NOT = { has_special_project = $PROJECT$ } }
+        event_target:pf_aleph_system.star = {
+            enable_special_project = { name = $PROJECT$ owner = event_target:pf_owner location = this }
+        }
+    }
+}
+
+# The Situation Log can start ship projects before the engine exposes a ship owner.
+# FROMFROM is the project country, as in vanilla military_joint_project.
+pf_c_start_anchor_funding = {
+    if = {
+        limit = { exists = owner }
+        owner = { save_event_target_as = pf_c_anchor_project_country }
+    }
+    else_if = {
+        limit = {
+            exists = fromfrom
+            fromfrom = { is_scope_type = country }
+        }
+        fromfrom = { save_event_target_as = pf_c_anchor_project_country }
+    }
+    if = {
+        limit = {
+            exists = event_target:pf_c_anchor_project_country
+            event_target:pf_c_anchor_project_country = {
+                $AVAILABLE$ = yes
+                pf_c_anchor_controls_site = yes
+            }
+        }
+        event_target:pf_c_anchor_project_country = {
+            pf_c_fund_anchor_project = { STAGE = $STAGE$ DARK = $DARK$ }
+        }
+    }
+}
+
+pf_c_fund_anchor_project = {
+    if = {
+        limit = {
+            NOT = { has_country_flag = pf_c_anchor_paid_$STAGE$ }
+            has_resource = { type = sr_dark_matter amount >= $DARK$ }
+        }
+        add_resource = { sr_dark_matter = -$DARK$ }
+        set_country_flag = pf_c_anchor_paid_$STAGE$
+    }
+}
+
+pf_c_install_anchor = {
+    pf_find_targets = yes
+    if = {
+        limit = { exists = event_target:pf_aleph_system event_target:pf_aleph_system = { is_owned_by = event_target:pf_owner } }
+        event_target:pf_aleph_system = {
+            spawn_megastructure = {
+                type = pf_c_anchor_$STAGE$
+                owner = event_target:pf_owner
+                planet = star
+                orbit_distance = 120
+                orbit_angle = 32
+            }
+            random_system_megastructure = {
+                limit = {
+                    is_megastructure_type = pf_c_anchor_$STAGE$
+                    owner = { is_same_value = event_target:pf_owner }
+                    NOT = { has_megastructure_flag = pf_c_live_anchor@event_target:pf_owner }
+                }
+                save_event_target_as = pf_c_new_anchor
+            }
+        }
+        if = {
+            limit = { exists = event_target:pf_c_new_anchor }
+            every_owned_megastructure = {
+                limit = {
+                    has_megastructure_flag = pf_c_live_anchor@prev
+                    NOT = { is_same_value = event_target:pf_c_new_anchor }
+                }
+                solar_system = { pf_c_clear_anchor_ring = { GROUP = live } }
+                remove_megastructure = this
+            }
+            event_target:pf_c_new_anchor = { set_megastructure_flag = pf_c_live_anchor@event_target:pf_owner }
+            event_target:pf_aleph_system = {
+                pf_c_clear_anchor_ring = { GROUP = preview }
+                every_system_megastructure = {
+                    limit = { has_megastructure_flag = pf_c_anchor_visual_preview }
+                    remove_megastructure = this
+                }
+                pf_c_align_anchor_ring = { STAGE = $STAGE$ GROUP = live RADIUS = 120 }
+            }
+            set_country_flag = pf_c_anchor_has_built
+            if = { limit = { pf_c_anchor_two_owned = yes } pf_c_horizon_credit = { POINTS = 100 } }
+            pf_c_update_anchor = yes
+            country_event = { id = pf_c.$EVENT$ }
+        }
+    }
+}
+# Country scope. Replace the lead structure in place and reuse the existing ring.
+pf_c_upgrade_anchor_steady = {
+    if = {
+        limit = {
+            has_country_flag = pf_c_anchor_calibrated
+            any_owned_megastructure = {
+                is_megastructure_type = pf_c_anchor_3
+                has_megastructure_flag = pf_c_live_anchor@prev
+            }
+        }
+        save_event_target_as = pf_c_steady_owner
+        every_owned_megastructure = {
+            limit = {
+                is_megastructure_type = pf_c_anchor_3
+                has_megastructure_flag = pf_c_live_anchor@event_target:pf_c_steady_owner
+            }
+            solar_system = {
+                if = {
+                    limit = {
+                        NOT = {
+                            any_system_megastructure = {
+                                is_megastructure_type = pf_c_anchor_final
+                                has_megastructure_flag = pf_c_live_anchor@event_target:pf_c_steady_owner
+                            }
+                        }
+                    }
+                    spawn_megastructure = {
+                        type = pf_c_anchor_final
+                        owner = event_target:pf_c_steady_owner
+                        planet = star
+                        orbit_distance = 120
+                        orbit_angle = 32
+                    }
+                    random_system_megastructure = {
+                        limit = {
+                            is_megastructure_type = pf_c_anchor_final
+                            owner = { is_same_value = event_target:pf_c_steady_owner }
+                        }
+                        set_megastructure_flag = pf_c_live_anchor@event_target:pf_c_steady_owner
+                    }
+                }
+                if = {
+                    limit = {
+                        any_system_megastructure = {
+                            is_megastructure_type = pf_c_anchor_final
+                            has_megastructure_flag = pf_c_live_anchor@event_target:pf_c_steady_owner
+                        }
+                    }
+                    prev = { remove_megastructure = this }
+                }
+            }
+        }
+    }
+}
+
+pf_c_remove_anchor_echo = {
+    remove_modifier = pf_c_anchor_echo
+    remove_modifier = pf_c_anchor_echo_steady
+    remove_modifier = pf_c_anchor_echo_legacy
+}
+
+pf_c_update_anchor = {
+    pf_c_upgrade_anchor_steady = yes
+    pf_c_refresh_anchor_journal = yes
+    if = {
+        limit = { pf_c_anchor_steady = yes }
+        if = {
+            limit = { NOT = { has_modifier = pf_c_anchor_echo_steady } }
+            pf_c_remove_anchor_echo = yes
+            add_modifier = { modifier = pf_c_anchor_echo_steady days = -1 }
+            # Older saves can retain more than twenty resource-producing layers.
+            if = {
+                limit = { check_variable = { which = pf_c_echo_layers value > 20 } }
+                set_variable = { which = pf_c_echo_legacy_layers value = pf_c_echo_layers }
+                subtract_variable = { which = pf_c_echo_legacy_layers value = 20 }
+                add_modifier = { modifier = pf_c_anchor_echo_legacy multiplier = pf_c_echo_legacy_layers days = -1 }
+                clear_variable = pf_c_echo_legacy_layers
+            }
+            else = { set_variable = { which = pf_c_echo_layers value = 20 } }
+        }
+    }
+    else_if = {
+        limit = { pf_c_anchor_two_owned = yes }
+        set_variable = { which = pf_c_next_echo_layers value = pf_c_sacrifices }
+        if = {
+            limit = { check_variable = { which = pf_c_next_echo_layers value > 20 } }
+            set_variable = { which = pf_c_next_echo_layers value = 20 }
+        }
+        if = {
+            limit = {
+                OR = {
+                    NOT = { has_modifier = pf_c_anchor_echo }
+                    NOT = { check_variable = { which = pf_c_echo_layers value = pf_c_next_echo_layers } }
+                }
+            }
+            pf_c_remove_anchor_echo = yes
+            set_variable = { which = pf_c_echo_layers value = pf_c_next_echo_layers }
+            add_modifier = { modifier = pf_c_anchor_echo multiplier = pf_c_echo_layers days = -1 }
+        }
+    }
+    else_if = {
+        limit = {
+            OR = {
+                has_modifier = pf_c_anchor_echo
+                has_modifier = pf_c_anchor_echo_steady
+                has_modifier = pf_c_anchor_echo_legacy
+            }
+        }
+        pf_c_remove_anchor_echo = yes
+    }
+    pf_c_update_birthday_invitation = yes
+    if = {
+        limit = {
+            OR = { pf_c_anchor_two_owned = yes pf_c_crisis_level_atleast_3 = yes }
+            has_country_flag = pf_c_site1_created
+            NOR = { has_country_flag = pf_c_resonance_noted has_country_flag = pf_c_resonance_wait }
+        }
+        set_country_flag = pf_c_resonance_noted
+        country_event = { id = pf_c.260 }
+    }
+}
+pf_c_complete_anchor_calibration = {
+    set_country_flag = pf_c_anchor_calibrated
+    pf_c_update_anchor = yes
+    if = {
+        limit = { has_country_flag = pf_c_horizon_open }
+        pf_c_horizon_credit = { POINTS = 200 }
+    }
+    else_if = {
+        limit = { has_country_flag = pf_c_ending_seen }
+        remove_modifier = relic_activation_cooldown
+    }
+    country_event = { id = pf_c.240 }
+}
+
+pf_c_apply_agenda_jump = {
+    remove_modifier = pf_c_jump_ability
+    remove_modifier = pf_c_jump_ability_steady
+    set_timed_country_flag = { flag = disable_jump_drive_cooldown_malus days = $DAYS$ }
+    add_modifier = { modifier = pf_c_jump_ability days = $DAYS$ }
+    set_country_flag = pf_c_agenda_jump_duration_aligned
+}
+
+pf_c_migrate_agenda_jump_duration = {
+    if = {
+        limit = {
+            has_modifier = agenda_pf_c_forced_jump_finish
+            NOT = { has_country_flag = pf_c_agenda_jump_duration_aligned }
+        }
+        export_modifier_duration_to_variable = {
+            modifier = agenda_pf_c_forced_jump_finish
+            variable = pf_c_agenda_jump_days_remaining
+        }
+        if = {
+            limit = { check_variable = { which = pf_c_agenda_jump_days_remaining value > 0 } }
+            pf_c_apply_agenda_jump = { DAYS = pf_c_agenda_jump_days_remaining }
+        }
+        clear_variable = pf_c_agenda_jump_days_remaining
+    }
+}
+
+pf_c_update_birthday_invitation = {
+    # An early invitation from an older save already completed the 30-day wait.
+    if = {
+        limit = {
+            has_country_flag = pf_c_ending_ready
+            NOR = { has_country_flag = pf_c_invitation_delay_elapsed has_country_flag = pf_c_ending_entered has_country_flag = pf_c_ending_seen }
+            NOT = { has_active_event = { pf_c.501 } }
+        }
+        remove_country_flag = pf_c_ending_ready
+        set_country_flag = pf_c_invitation_delay_elapsed
+    }
+    if = {
+        limit = {
+            has_country_flag = pf_c_stage_4_ack
+            NOR = { has_country_flag = pf_c_ending_ready has_country_flag = pf_c_invitation_scheduled has_country_flag = pf_c_invitation_delay_elapsed has_country_flag = pf_c_ending_seen }
+        }
+        remove_country_flag = pf_c_ending_wait
+        set_country_flag = pf_c_invitation_scheduled
+        country_event = { id = pf_c.502 days = 30 }
+    }
+    if = {
+        limit = {
+            has_country_flag = pf_c_invitation_delay_elapsed
+            NOR = { has_country_flag = pf_c_ending_ready has_country_flag = pf_c_ending_seen }
+        }
+        country_event = { id = pf_c.501 }
+    }
+}
+
+pf_c_resume_birthday = {
+    if = {
+        limit = {
+            pf_c_birthday_can_resume = yes
+            pf_c_birthday_unlocked = yes
+        }
+        if = { limit = { has_country_flag = pf_c_ending_last_act } country_event = { id = pf_c.530 } }
+        else_if = { limit = { has_country_flag = pf_c_ending_entered } country_event = { id = pf_c.520 } }
+        else = { country_event = { id = pf_c.510 } }
+    }
+}
+pf_c_finish_birthday = {
+    set_country_flag = pf_c_ending_seen
+    pf075_sync_finale_trait = yes
+    add_relic = $RELIC$
+    add_modifier = { modifier = pf_c_silent_finale days = -1 }
+    remove_country_flag = pf_c_horizon_open
+    every_situation = { limit = { is_situation_type = pf_c_horizon } destroy_situation = this }
+}
+
+pf_c_empower_remnant = {
+    add_resource = { sr_dark_matter = $DARK$ }
+    remove_modifier = pf_c_remnant_surge
+    add_modifier = { modifier = pf_c_remnant_surge multiplier = $TIER$ days = 3600 }
+}
+
+pf_c_update_vignettes = {
+    if = {
+        limit = { has_country_flag = pf_c_first_ritual_settled NOT = { has_country_flag = pf_c_census_seen } }
+        set_country_flag = pf_c_census_seen
+        country_event = { id = pf_c.700 days = 90 }
+    }
+    if = {
+        limit = { pf_c_anchor_two_owned = yes pf_c_has_solaris_for_birthday = yes has_Phrolova_leader = yes NOT = { has_country_flag = pf_c_lights_seen } }
+        set_country_flag = pf_c_lights_seen
+        country_event = { id = pf_c.701 }
+    }
+    if = {
+        limit = { pf_c_crisis_four = yes has_country_flag = pf_c_first_ritual_settled any_owned_leader = { has_leader_flag = pf_shorekeeper } NOT = { has_country_flag = pf_c_shore_observation_seen } }
+        set_country_flag = pf_c_shore_observation_seen
+        country_event = { id = pf_c.702 }
+    }
+    if = {
+        limit = {
+            has_country_flag = pf_c_shadow_launched
+            NOR = { has_country_flag = pf_c_shadow_new_ship has_country_flag = pf_c_shadow_lost has_country_flag = pf_c_ship_dream_seen }
+            any_owned_fleet = { has_fleet_flag = pf_c_shadow_fleet }
+        }
+        set_country_flag = pf_c_ship_dream_seen
+        country_event = { id = pf_c.703 }
+    }
+}
+
+# Keep the old situation type registered long enough to clear it from saved games.
+pf_c_refresh_anchor_journal = {
+    every_situation = {
+        limit = { is_situation_type = pf_c_anchor_operations }
+        destroy_situation = this
+    }
+    if = {
+        limit = { is_ai = no pf_c_active = yes has_country_flag = pf_c_project_open }
+        if = {
+            limit = { NOT = { is_variable_set = pf_c_sacrifices } }
+            set_variable = { which = pf_c_sacrifices value = 0 }
+        }
+        if = {
+            limit = { NOT = { has_event_chain = pf_c_anchor_journal } }
+            begin_event_chain = { event_chain = pf_c_anchor_journal target = this }
+        }
+        # Display one native counter label without restarting the journal.
+        reset_event_chain_counter = { event_chain = pf_c_anchor_journal counter = pf_c_anchor_ritual_info }
+        reset_event_chain_counter = { event_chain = pf_c_anchor_journal counter = pf_c_anchor_ritual_info_menace_200 }
+        reset_event_chain_counter = { event_chain = pf_c_anchor_journal counter = pf_c_anchor_ritual_info_menace_300 }
+        reset_event_chain_counter = { event_chain = pf_c_anchor_journal counter = pf_c_anchor_ritual_info_menace_400 }
+        reset_event_chain_counter = { event_chain = pf_c_anchor_journal counter = pf_c_anchor_ritual_info_menace_500 }
+        reset_event_chain_counter = { event_chain = pf_c_anchor_journal counter = pf_c_anchor_ritual_info_menace_600 }
+        reset_event_chain_counter = { event_chain = pf_c_anchor_journal counter = pf_c_anchor_ritual_info_advanced_logic_200 }
+        reset_event_chain_counter = { event_chain = pf_c_anchor_journal counter = pf_c_anchor_ritual_info_advanced_logic_300 }
+        reset_event_chain_counter = { event_chain = pf_c_anchor_journal counter = pf_c_anchor_ritual_info_advanced_logic_400 }
+        reset_event_chain_counter = { event_chain = pf_c_anchor_journal counter = pf_c_anchor_ritual_info_advanced_logic_500 }
+        reset_event_chain_counter = { event_chain = pf_c_anchor_journal counter = pf_c_anchor_ritual_info_advanced_logic_600 }
+        reset_event_chain_counter = { event_chain = pf_c_anchor_journal counter = pf_c_anchor_ritual_info_feral_insight_200 }
+        reset_event_chain_counter = { event_chain = pf_c_anchor_journal counter = pf_c_anchor_ritual_info_feral_insight_300 }
+        reset_event_chain_counter = { event_chain = pf_c_anchor_journal counter = pf_c_anchor_ritual_info_feral_insight_400 }
+        reset_event_chain_counter = { event_chain = pf_c_anchor_journal counter = pf_c_anchor_ritual_info_feral_insight_500 }
+        reset_event_chain_counter = { event_chain = pf_c_anchor_journal counter = pf_c_anchor_ritual_info_feral_insight_600 }
+        reset_event_chain_counter = { event_chain = pf_c_anchor_journal counter = pf_c_anchor_ritual_info_entropy_crystals_200 }
+        reset_event_chain_counter = { event_chain = pf_c_anchor_journal counter = pf_c_anchor_ritual_info_entropy_crystals_300 }
+        reset_event_chain_counter = { event_chain = pf_c_anchor_journal counter = pf_c_anchor_ritual_info_entropy_crystals_400 }
+        reset_event_chain_counter = { event_chain = pf_c_anchor_journal counter = pf_c_anchor_ritual_info_entropy_crystals_500 }
+        reset_event_chain_counter = { event_chain = pf_c_anchor_journal counter = pf_c_anchor_ritual_info_entropy_crystals_600 }
+        if = {
+            limit = { pf_c_can_sacrifice = yes }
+            pf_c_read_crisis_level = yes
+            set_variable = { which = pf_c_anchor_ritual_reward_level value = pf_c_observed_crisis_level }
+            if = {
+                limit = { pf_c_anchor_two_owned = yes }
+                change_variable = { which = pf_c_anchor_ritual_reward_level value = 1 }
+            }
+            if = {
+                limit = { pf24_nemesis_resonance = yes }
+                pf_c_show_anchor_ritual_reward = { RESOURCE = menace }
+            }
+            else_if = {
+                limit = { pf24_cosmogenesis_resonance = yes }
+                pf_c_show_anchor_ritual_reward = { RESOURCE = advanced_logic }
+            }
+            else_if = {
+                limit = { pf24_behemoth_resonance = yes }
+                pf_c_show_anchor_ritual_reward = { RESOURCE = feral_insight }
+            }
+            else_if = {
+                limit = { pf30_hyperthermia_resonance = yes }
+                pf_c_show_anchor_ritual_reward = { RESOURCE = entropy_crystals }
+            }
+            else = { add_event_chain_counter = { event_chain = pf_c_anchor_journal counter = pf_c_anchor_ritual_info amount = 1 } }
+            clear_variable = pf_c_anchor_ritual_reward_level
+        }
+        if = {
+            limit = { pf_c_anchor_controls_site = yes }
+            pf_find_targets = yes
+            if = {
+                limit = {
+                    exists = event_target:pf_aleph_system.star
+                    event_target:pf_aleph_system = { is_owned_by = event_target:pf_owner }
+                }
+                if = {
+                    limit = { pf_c_anchor_one_available = yes }
+                    pf_c_register_anchor_project = { PROJECT = PF_C_ANCHOR_I }
+                }
+                else_if = {
+                    limit = { pf_c_anchor_two_available = yes }
+                    pf_c_register_anchor_project = { PROJECT = PF_C_ANCHOR_II }
+                }
+                else_if = {
+                    limit = { pf_c_anchor_three_available = yes }
+                    pf_c_register_anchor_project = { PROJECT = PF_C_ANCHOR_III }
+                }
+                else_if = {
+                    limit = { pf_c_anchor_calibration_available = yes }
+                    pf_c_register_anchor_project = { PROJECT = PF_C_ANCHOR_ZERO }
+                }
+            }
+        }
+        if = {
+            limit = {
+                pf_c_shadow_recall_available = yes
+                NOT = { has_special_project = PF_C_ANCHOR_RECALL }
+            }
+            enable_special_project = { name = PF_C_ANCHOR_RECALL owner = this }
+        }
+    }
+}
+
+# Country scope. Attach the header to existing projects without restarting research.
+pf_c_refresh_shadow_project_journal = {
+ if = {
+  limit = {
+   pf_c_active = yes
+   has_country_flag = pf_c_project_open
+   NOR = {
+    has_country_flag = pf_c_shadow_researched
+    has_special_project = PF_C_SHADOW_PROJECT
+   }
+  }
+  enable_special_project = { name = PF_C_SHADOW_PROJECT owner = this }
+ }
+    if = {
+        limit = {
+            pf_c_active = yes
+            has_special_project = PF_C_SHADOW_PROJECT
+            NOT = { has_country_flag = pf_c_shadow_researched }
+        }
+        if = {
+            limit = { NOT = { has_event_chain = pf_c_shadow_project_journal } }
+            begin_event_chain = { event_chain = pf_c_shadow_project_journal target = this }
+        }
+    }
+    else_if = {
+        limit = { has_event_chain = pf_c_shadow_project_journal }
+        end_event_chain = pf_c_shadow_project_journal
+    }
+}
+
+pf_c_show_anchor_ritual_reward = {
+    if = {
+        limit = { check_variable = { which = pf_c_anchor_ritual_reward_level value = 2 } }
+        add_event_chain_counter = { event_chain = pf_c_anchor_journal counter = pf_c_anchor_ritual_info_$RESOURCE$_200 amount = 1 }
+    }
+    else_if = {
+        limit = { check_variable = { which = pf_c_anchor_ritual_reward_level value = 3 } }
+        add_event_chain_counter = { event_chain = pf_c_anchor_journal counter = pf_c_anchor_ritual_info_$RESOURCE$_300 amount = 1 }
+    }
+    else_if = {
+        limit = { check_variable = { which = pf_c_anchor_ritual_reward_level value = 4 } }
+        add_event_chain_counter = { event_chain = pf_c_anchor_journal counter = pf_c_anchor_ritual_info_$RESOURCE$_400 amount = 1 }
+    }
+    else_if = {
+        limit = { check_variable = { which = pf_c_anchor_ritual_reward_level value = 5 } }
+        add_event_chain_counter = { event_chain = pf_c_anchor_journal counter = pf_c_anchor_ritual_info_$RESOURCE$_500 amount = 1 }
+    }
+    else_if = {
+        limit = { check_variable = { which = pf_c_anchor_ritual_reward_level value = 6 } }
+        add_event_chain_counter = { event_chain = pf_c_anchor_journal counter = pf_c_anchor_ritual_info_$RESOURCE$_600 amount = 1 }
+    }
+}

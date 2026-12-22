@@ -1,0 +1,1 @@
+on_entering_battle = { events = { pf_c.504 } }

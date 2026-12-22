@@ -1,0 +1,191 @@
+pf_c_inscribe_ritual = {
+    set_planet_flag = pf_c_ritual_pending
+    add_modifier = { modifier = pf_c_void_contract days = 7 }
+    planet_event = { id = pf_c.320 days = 7 }
+    event_target:pf_c_ritual_sponsor = {
+        if = {
+            limit = { NOT = { has_country_flag = pf_c_first_ritual_marked } }
+            set_country_flag = pf_c_first_ritual_marked
+            if = { limit = { prev = { has_planet_flag = pf_c_ritual_own_colony } } set_country_flag = pf_c_first_ritual_owned }
+            country_event = { id = pf_c.322 }
+        }
+    }
+}
+
+pf_c_settle_ritual = {
+    event_target:pf_c_ritual_sponsor = {
+        set_variable = { which = pf_c_ritual_pop_units value = prev.trigger:pop_amount }
+        divide_variable = { which = pf_c_ritual_pop_units value = 100 }
+        if = { limit = { prev = { has_planet_flag = pf_c_ritual_own_colony } } set_country_flag = pf_c_ritual_result_owned }
+        if = { limit = { prev = { pf_c_ritual_habitat = yes } } set_country_flag = pf_c_ritual_result_habitat }
+        if = { limit = { prev = { is_ringworld = yes } } set_country_flag = pf_c_ritual_result_ringworld }
+        if = {
+            limit = { prev = { OR = { pf_c_ritual_habitat = yes is_planet_class = pc_cosmogenesis_world is_ringworld = yes } } }
+            set_country_flag = pf_c_ritual_result_construct
+        }
+    }
+    remove_planet_flag = pf_c_ritual_own_colony
+    pf_c_erase_colony = { RITUAL = yes }
+    event_target:pf_c_ritual_sponsor = {
+        change_variable = { which = pf_c_sacrifices value = 1 }
+        add_resource = {
+            alloys = 3000
+            minerals = 3000
+            sr_dark_matter = 500
+            sr_zro = 400
+            sr_living_metal = 300
+            exotic_gases = 300
+            volatile_motes = 300
+            nanites = 300
+        }
+        # Cap each payout in order of decreasing population ceiling.
+        if = {
+            limit = { check_variable = { which = pf_c_ritual_pop_units value > 62.5 } }
+            set_variable = { which = pf_c_ritual_pop_units value = 62.5 }
+        }
+        add_resource = { alloys = 80 minerals = 80 mult = pf_c_ritual_pop_units }
+        if = {
+            limit = { check_variable = { which = pf_c_ritual_pop_units value > 50 } }
+            set_variable = { which = pf_c_ritual_pop_units value = 50 }
+        }
+        add_resource = { sr_dark_matter = 10 mult = pf_c_ritual_pop_units }
+        if = {
+            limit = { check_variable = { which = pf_c_ritual_pop_units value > 25 } }
+            set_variable = { which = pf_c_ritual_pop_units value = 25 }
+        }
+        add_resource = { sr_zro = 4 mult = pf_c_ritual_pop_units }
+        pf_c_read_crisis_level = yes
+        pf_c_archive_ambition_reward = { AMOUNT = 100 MULTIPLIER = pf_c_observed_crisis_level }
+        if = { limit = { pf_c_anchor_two_owned = yes } pf_c_archive_ambition_reward = { AMOUNT = 100 } }
+        pf_c_horizon_credit = { POINTS = 50 }
+        pf_c_notify_ritual_settlement = yes
+        remove_country_flag = pf_c_ritual_result_owned
+        remove_country_flag = pf_c_ritual_result_habitat
+        remove_country_flag = pf_c_ritual_result_ringworld
+        remove_country_flag = pf_c_ritual_result_construct
+        clear_variable = pf_c_ritual_pop_units
+        pf_c_update_stages = yes
+        pf_c_update_anchor = yes
+    }
+}
+
+# Country scope: use exactly one settlement notice, with separate firsts for the two structures.
+pf_c_notify_ritual_settlement = {
+    if = {
+        limit = {
+            has_country_flag = pf_c_ritual_result_habitat
+            NOT = { has_country_flag = pf_c_first_ritual_habitat }
+        }
+        set_country_flag = pf_c_first_ritual_habitat
+        country_event = { id = pf_c.326 }
+    }
+    else_if = {
+        limit = {
+            has_country_flag = pf_c_ritual_result_ringworld
+            NOT = { has_country_flag = pf_c_first_ritual_ringworld }
+        }
+        set_country_flag = pf_c_first_ritual_ringworld
+        country_event = { id = pf_c.327 }
+    }
+    else_if = {
+        limit = { NOT = { has_country_flag = pf_c_first_ritual_settled } }
+        if = { limit = { has_country_flag = pf_c_ritual_result_construct } set_country_flag = pf_c_first_ritual_construct }
+        country_event = { id = pf_c.323 }
+    }
+    else_if = {
+        limit = { has_country_flag = pf_c_ritual_result_construct NOT = { has_country_flag = pf_c_first_construct_settled } }
+        country_event = { id = pf_c.324 }
+    }
+    else_if = {
+        limit = { has_country_flag = pf_c_ritual_result_owned NOT = { has_country_flag = pf_c_first_owned_settled } }
+        country_event = { id = pf_c.325 }
+    }
+    set_country_flag = pf_c_first_ritual_settled
+    if = { limit = { has_country_flag = pf_c_ritual_result_construct } set_country_flag = pf_c_first_construct_settled }
+    if = { limit = { has_country_flag = pf_c_ritual_result_owned } set_country_flag = pf_c_first_owned_settled }
+}
+
+# Habitat removal is scoped to its registered orbital. The vanilla planet-cracker helper deletes all
+# habitat station fleets in the system, which would also damage unrelated mod-added habitats.
+pf_c_erase_colony = {
+    [[RITUAL]
+    # Record wartime eligibility before erasing the owner, even for its last colony.
+    if = {
+        limit = {
+            owner = { is_at_war_with = event_target:pf_c_ritual_sponsor }
+            event_target:pf_c_ritual_sponsor = {
+                NOT = { has_country_flag = pf_c_horizon_opinion_applied }
+            }
+        }
+        save_event_target_as = pf_c_ritual_wartime_world
+    }
+    ]
+    if = { limit = { exists = orbital_defence } destroy_fleet = orbital_defence }
+    remove_all_buildings = yes
+    destroy_colony = yes
+    if = {
+        limit = { pf_c_ritual_habitat = yes }
+        save_event_target_as = pf_c_erased_habitat
+        solar_system = {
+            every_system_planet = {
+                limit = { has_planet_flag = habitat@event_target:pf_c_erased_habitat }
+                every_fleet_in_orbit = { limit = { is_ship_class = shipclass_habitat_station } delete_fleet = this }
+                remove_planet_flag = habitat@event_target:pf_c_erased_habitat
+                set_planet_flag = habitat_build_site
+            }
+        }
+        remove_planet = yes
+    }
+    else_if = {
+        limit = { is_planet_class = pc_cosmogenesis_world }
+        spawn_lathe_cracker_effect = yes
+    }
+    else_if = {
+        limit = { is_ringworld = yes }
+        clear_deposits = yes
+        change_pc = pc_ringworld_habitable_damaged
+    }
+    else = {
+        clear_deposits = yes
+        change_pc = pc_shrouded
+        [[RITUAL]
+        if = {
+            limit = {
+                is_planet_class = pc_shrouded
+                exists = event_target:pf_c_ritual_wartime_world
+                is_same_value = event_target:pf_c_ritual_wartime_world
+            }
+            event_target:pf_c_ritual_sponsor = { pf_c_apply_horizon_opinions = yes }
+        }
+        ]
+    }
+}
+
+# Country scope: the sponsor of the first enemy colony converted to a Shrouded World.
+pf_c_apply_horizon_opinions = {
+    set_country_flag = pf_c_horizon_opinion_applied
+    every_country = {
+        limit = {
+            OR = {
+                is_country_type = default
+                is_country_type = fallen_empire
+                is_country_type = awakened_fallen_empire
+            }
+            is_subject = no
+            NOT = { is_same_value = event_target:pf_c_ritual_sponsor }
+        }
+        if = {
+            limit = { is_at_war_with = event_target:pf_c_ritual_sponsor }
+            add_opinion_modifier = {
+                who = event_target:pf_c_ritual_sponsor
+                modifier = opinion_pf_c_horizon_wartime
+            }
+        }
+        else = {
+            add_opinion_modifier = {
+                who = event_target:pf_c_ritual_sponsor
+                modifier = opinion_pf_c_horizon_witness
+            }
+        }
+    }
+}

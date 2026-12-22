@@ -1,0 +1,11 @@
+# One base level outranks any tie-breaker.
+pf_guard_leader_priority = {
+ add = trigger:has_base_skill
+ mult = 4
+ modifier = { add = 2 is_ruler = yes }
+ modifier = {
+  add = 1
+  exists = event_target:$PRIMARY$@root
+  is_same_value = event_target:$PRIMARY$@root
+ }
+}

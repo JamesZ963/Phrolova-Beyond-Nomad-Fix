@@ -1,0 +1,8 @@
+message_type = {
+    key = "MESSAGE_PF_AEMEATH_INTEGRITY"
+    name = "pf_aemeath_integrity_notice_title"
+    icon = "GFX_message_fleet_upgrader_complete"
+    icon_frame = 1
+    sound = "notification"
+    ping = "ping_notification_green"
+}

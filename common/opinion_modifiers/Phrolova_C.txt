@@ -1,0 +1,4 @@
+opinion_pf_c_lab = { opinion = { base = -40 } }
+opinion_pf_c_lament = { opinion = { base = -150 } }
+opinion_pf_c_horizon_wartime = { opinion = { base = -200 } unique = yes months = 1200 }
+opinion_pf_c_horizon_witness = { opinion = { base = -50 } unique = yes months = 1200 }

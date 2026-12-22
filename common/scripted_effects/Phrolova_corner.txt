@@ -1,0 +1,2132 @@
+# Country scope. Preserve existing sites and use a spare asteroid if needed.
+pf_corner_create_site = {
+    capital_scope.solar_system = {
+        if = {
+            limit = { any_system_planet = { pf_corner_free_body = yes } }
+            random_system_planet = {
+                limit = { pf_corner_free_body = yes }
+                save_event_target_as = pf_corner_body
+            }
+        }
+        else = {
+            spawn_planet = {
+                class = pc_asteroid
+                size = 5
+                name = pf_phrolova_corner_asteroid
+                orbit_distance = 315
+                orbit_angle = 105
+                init_effect = { save_event_target_as = pf_corner_body }
+            }
+        }
+    }
+    if = {
+        limit = { exists = event_target:pf_corner_body }
+        event_target:pf_corner_body = {
+            set_planet_flag = pf_corner_site@root
+            set_surveyed = { surveyed = yes surveyor = root }
+            create_archaeological_site = pf_corner_site
+        }
+        if = {
+            limit = {
+                event_target:pf_corner_body = {
+                    exists = archaeological_site
+                    archaeological_site = { is_site_type = pf_corner_site }
+                }
+            }
+            set_country_flag = pf_corner_opened
+        }
+    }
+}
+
+# Fleet scope, FROM is the excavation site.
+pf_corner_award = {
+    if = {
+        limit = {
+            pf_corner_can_excavate = yes
+            from = { NOT = { has_archaeology_flag = pf_corner_choice_made } }
+        }
+        from = { set_archaeology_flag = pf_corner_choice_made }
+        owner = { add_relic = $RELIC$ }
+    }
+}
+
+# Each eligible item has equal weight. An empty list grants nothing.
+pf_corner_draw_relic = {
+    random_list = {
+        1 = {
+            modifier = { factor = 0 has_relic = r_ancient_sword }
+            if = { limit = { NOT = { has_relic = r_ancient_sword } } add_relic = r_ancient_sword }
+        }
+        1 = {
+            modifier = { factor = 0 has_relic = r_celestial_chart_4 }
+            if = { limit = { NOT = { has_relic = r_celestial_chart_4 } } add_relic = r_celestial_chart_4 }
+        }
+        1 = {
+            modifier = { factor = 0 has_relic = r_celestial_resonator }
+            if = { limit = { NOT = { has_relic = r_celestial_resonator } } add_relic = r_celestial_resonator }
+        }
+        1 = {
+            modifier = { factor = 0 has_relic = r_celestial_tear }
+            if = { limit = { NOT = { has_relic = r_celestial_tear } } add_relic = r_celestial_tear }
+        }
+        1 = {
+            modifier = { factor = 0 has_relic = r_cetanas_heart }
+            if = { limit = { NOT = { has_relic = r_cetanas_heart } } add_relic = r_cetanas_heart }
+        }
+        1 = {
+            modifier = { factor = 0 has_relic = r_cfl_trophy }
+            if = { limit = { NOT = { has_relic = r_cfl_trophy } } add_relic = r_cfl_trophy }
+        }
+        1 = {
+            modifier = { factor = 0 has_relic = r_contingency_core }
+            if = { limit = { NOT = { has_relic = r_contingency_core } } add_relic = r_contingency_core }
+        }
+        1 = {
+            modifier = { factor = 0 has_relic = r_continuum }
+            if = { limit = { NOT = { has_relic = r_continuum } } add_relic = r_continuum }
+        }
+        1 = {
+            modifier = { factor = 0 has_relic = r_core_of_the_reckoning }
+            if = { limit = { NOT = { has_relic = r_core_of_the_reckoning } } add_relic = r_core_of_the_reckoning }
+        }
+        1 = {
+            modifier = { factor = 0 has_relic = r_cryo_core }
+            if = { limit = { NOT = { has_relic = r_cryo_core } } add_relic = r_cryo_core }
+        }
+        1 = {
+            modifier = { factor = 0 has_relic = r_crystallinus_diffuser }
+            if = { limit = { NOT = { has_relic = r_crystallinus_diffuser } } add_relic = r_crystallinus_diffuser }
+        }
+        1 = {
+            modifier = { factor = 0 has_relic = r_crystallized_singularity }
+            if = { limit = { NOT = { has_relic = r_crystallized_singularity } } add_relic = r_crystallized_singularity }
+        }
+        1 = {
+            modifier = { factor = 0 has_relic = r_daedalus_seal }
+            if = { limit = { NOT = { has_relic = r_daedalus_seal } } add_relic = r_daedalus_seal }
+        }
+        1 = {
+            modifier = { factor = 0 has_relic = r_dragon_trophy }
+            if = { limit = { NOT = { has_relic = r_dragon_trophy } } add_relic = r_dragon_trophy }
+        }
+        1 = {
+            modifier = { factor = 0 has_relic = r_entangled_relay }
+            if = { limit = { NOT = { has_relic = r_entangled_relay } } add_relic = r_entangled_relay }
+        }
+        1 = {
+            modifier = { factor = 0 has_relic = r_eternal_throne }
+            if = { limit = { NOT = { has_relic = r_eternal_throne } } add_relic = r_eternal_throne }
+        }
+        1 = {
+            modifier = { factor = 0 has_relic = r_ever_spinning_top }
+            if = { limit = { NOT = { has_relic = r_ever_spinning_top } } add_relic = r_ever_spinning_top }
+        }
+        1 = {
+            modifier = { factor = 0 has_relic = r_everchanging_stone }
+            if = { limit = { NOT = { has_relic = r_everchanging_stone } } add_relic = r_everchanging_stone }
+        }
+        1 = {
+            modifier = { factor = 0 has_relic = r_executus_compendium }
+            if = { limit = { NOT = { has_relic = r_executus_compendium } } add_relic = r_executus_compendium }
+        }
+        1 = {
+            modifier = { factor = 0 has_relic = r_flowmetal_alloy }
+            if = { limit = { NOT = { has_relic = r_flowmetal_alloy } } add_relic = r_flowmetal_alloy }
+        }
+        1 = {
+            modifier = { factor = 0 has_relic = r_galatron }
+            if = { limit = { NOT = { has_relic = r_galatron } } add_relic = r_galatron }
+        }
+        1 = {
+            modifier = { factor = 0 has_relic = r_galaxy }
+            if = { limit = { NOT = { has_relic = r_galaxy } } add_relic = r_galaxy }
+        }
+        1 = {
+            modifier = { factor = 0 has_relic = r_gavel_of_the_tribunal }
+            if = { limit = { NOT = { has_relic = r_gavel_of_the_tribunal } } add_relic = r_gavel_of_the_tribunal }
+        }
+        1 = {
+            modifier = { factor = 0 has_relic = r_infinity_root }
+            if = { limit = { NOT = { has_relic = r_infinity_root } } add_relic = r_infinity_root }
+        }
+        1 = {
+            modifier = { factor = 0 has_relic = r_khans_throne }
+            if = { limit = { NOT = { has_relic = r_khans_throne } } add_relic = r_khans_throne }
+        }
+        1 = {
+            modifier = { factor = 0 has_relic = r_mutated_voidworm_nest }
+            if = { limit = { NOT = { has_relic = r_mutated_voidworm_nest } } add_relic = r_mutated_voidworm_nest }
+        }
+        1 = {
+            modifier = { factor = 0 has_relic = r_odryskan_crystal }
+            if = { limit = { NOT = { has_relic = r_odryskan_crystal } } add_relic = r_odryskan_crystal }
+        }
+        1 = {
+            modifier = { factor = 0 has_relic = r_omnicodex }
+            if = { limit = { NOT = { has_relic = r_omnicodex } } add_relic = r_omnicodex }
+        }
+        1 = {
+            modifier = { factor = 0 has_relic = r_plasmic_core }
+            if = { limit = { NOT = { has_relic = r_plasmic_core } } add_relic = r_plasmic_core }
+        }
+        1 = {
+            modifier = { factor = 0 has_relic = r_pox_sample }
+            if = { limit = { NOT = { has_relic = r_pox_sample } } add_relic = r_pox_sample }
+        }
+        1 = {
+            modifier = { factor = 0 has_relic = r_preservation_chamber }
+            if = { limit = { NOT = { has_relic = r_preservation_chamber } } add_relic = r_preservation_chamber }
+        }
+        1 = {
+            modifier = { factor = 0 has_relic = r_prethoryn_queen }
+            if = { limit = { NOT = { has_relic = r_prethoryn_queen } } add_relic = r_prethoryn_queen }
+        }
+        1 = {
+            modifier = { factor = 0 has_relic = r_propagandosphere }
+            if = { limit = { NOT = { has_relic = r_propagandosphere } } add_relic = r_propagandosphere }
+        }
+        1 = {
+            modifier = { factor = 0 has_relic = r_prototype_vir_core }
+            if = { limit = { NOT = { has_relic = r_prototype_vir_core } } add_relic = r_prototype_vir_core }
+        }
+        1 = {
+            modifier = { factor = 0 has_relic = r_pulsestone }
+            if = { limit = { NOT = { has_relic = r_pulsestone } } add_relic = r_pulsestone }
+        }
+        1 = {
+            modifier = { factor = 0 has_relic = r_pyroglyphic_codex }
+            if = { limit = { NOT = { has_relic = r_pyroglyphic_codex } } add_relic = r_pyroglyphic_codex }
+        }
+        1 = {
+            modifier = { factor = 0 has_relic = r_reality_perforator }
+            if = { limit = { NOT = { has_relic = r_reality_perforator } } add_relic = r_reality_perforator }
+        }
+        1 = {
+            modifier = { factor = 0 has_relic = r_rubricator }
+            if = { limit = { NOT = { has_relic = r_rubricator } } add_relic = r_rubricator }
+        }
+        1 = {
+            modifier = { factor = 0 has_relic = r_severed_head }
+            if = { limit = { NOT = { has_relic = r_severed_head } } add_relic = r_severed_head }
+        }
+        1 = {
+            modifier = { factor = 0 has_relic = r_surveyor }
+            if = { limit = { NOT = { has_relic = r_surveyor } } add_relic = r_surveyor }
+        }
+        1 = {
+            modifier = { factor = 0 has_relic = r_tarnished_cfl_trophy }
+            if = { limit = { NOT = { has_relic = r_tarnished_cfl_trophy } } add_relic = r_tarnished_cfl_trophy }
+        }
+        1 = {
+            modifier = { factor = 0 has_relic = r_the_defragmentor }
+            if = { limit = { NOT = { has_relic = r_the_defragmentor } } add_relic = r_the_defragmentor }
+        }
+        1 = {
+            modifier = { factor = 0 has_relic = r_the_last_baol }
+            if = { limit = { NOT = { has_relic = r_the_last_baol } } add_relic = r_the_last_baol }
+        }
+        1 = {
+            modifier = { factor = 0 has_relic = r_the_lost_patron }
+            if = { limit = { NOT = { has_relic = r_the_lost_patron } } add_relic = r_the_lost_patron }
+        }
+        1 = {
+            modifier = { factor = 0 has_relic = r_the_modularium }
+            if = { limit = { NOT = { has_relic = r_the_modularium } } add_relic = r_the_modularium }
+        }
+        1 = {
+            modifier = { factor = 0 has_relic = r_the_pattern_maker }
+            if = { limit = { NOT = { has_relic = r_the_pattern_maker } } add_relic = r_the_pattern_maker }
+        }
+        1 = {
+            modifier = { factor = 0 has_relic = r_the_rulerchip }
+            if = { limit = { NOT = { has_relic = r_the_rulerchip } } add_relic = r_the_rulerchip }
+        }
+        1 = {
+            modifier = { factor = 0 has_relic = r_the_tempest_invocator }
+            if = { limit = { NOT = { has_relic = r_the_tempest_invocator } } add_relic = r_the_tempest_invocator }
+        }
+        1 = {
+            modifier = { factor = 0 has_relic = r_time_crystal }
+            if = { limit = { NOT = { has_relic = r_time_crystal } } add_relic = r_time_crystal }
+        }
+        1 = {
+            modifier = { factor = 0 has_relic = r_tiyanki_matriarch_nerve_core }
+            if = { limit = { NOT = { has_relic = r_tiyanki_matriarch_nerve_core } } add_relic = r_tiyanki_matriarch_nerve_core }
+        }
+        1 = {
+            modifier = { factor = 0 has_relic = r_toxic_god }
+            if = { limit = { NOT = { has_relic = r_toxic_god } } add_relic = r_toxic_god }
+        }
+        1 = {
+            modifier = { factor = 0 has_relic = r_unbidden_warlock }
+            if = { limit = { NOT = { has_relic = r_unbidden_warlock } } add_relic = r_unbidden_warlock }
+        }
+        1 = {
+            modifier = { factor = 0 has_relic = r_vacuum_flower }
+            if = { limit = { NOT = { has_relic = r_vacuum_flower } } add_relic = r_vacuum_flower }
+        }
+        1 = {
+            modifier = { factor = 0 has_relic = r_vaporous_mega_orchid }
+            if = { limit = { NOT = { has_relic = r_vaporous_mega_orchid } } add_relic = r_vaporous_mega_orchid }
+        }
+        1 = {
+            modifier = { factor = 0 has_relic = r_voidspawn_myocardium }
+            if = { limit = { NOT = { has_relic = r_voidspawn_myocardium } } add_relic = r_voidspawn_myocardium }
+        }
+        1 = {
+            modifier = { factor = 0 has_relic = r_war_forge }
+            if = { limit = { NOT = { has_relic = r_war_forge } } add_relic = r_war_forge }
+        }
+        1 = {
+            modifier = { factor = 0 has_relic = r_weather_manipulator }
+            if = { limit = { NOT = { has_relic = r_weather_manipulator } } add_relic = r_weather_manipulator }
+        }
+        1 = {
+            modifier = { factor = 0 has_relic = r_worm_scales }
+            if = { limit = { NOT = { has_relic = r_worm_scales } } add_relic = r_worm_scales }
+        }
+        1 = {
+            modifier = { factor = 0 has_relic = r_wormhole_key }
+            if = { limit = { NOT = { has_relic = r_wormhole_key } } add_relic = r_wormhole_key }
+        }
+        1 = {
+            modifier = { factor = 0 has_relic = r_zro_crystal }
+            if = { limit = { NOT = { has_relic = r_zro_crystal } } add_relic = r_zro_crystal }
+        }
+    }
+}
+
+pf_corner_draw_specimen = {
+    if = {
+        limit = { has_grand_archive_dlc = yes }
+        random_list = {
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = acidic_spores } }
+                if = {
+                    limit = { can_give_specimen = acidic_spores }
+                    give_specimen = { key = acidic_spores origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = adakkaria_propaganda_poster } }
+                if = {
+                    limit = { can_give_specimen = adakkaria_propaganda_poster }
+                    give_specimen = { key = adakkaria_propaganda_poster origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = advisor_core } }
+                if = {
+                    limit = { can_give_specimen = advisor_core }
+                    give_specimen = { key = advisor_core origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = alien_brain_scans } }
+                if = {
+                    limit = { can_give_specimen = alien_brain_scans }
+                    give_specimen = { key = alien_brain_scans origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = alien_dining_set } }
+                if = {
+                    limit = { can_give_specimen = alien_dining_set }
+                    give_specimen = { key = alien_dining_set origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = alien_jewelry } }
+                if = {
+                    limit = { can_give_specimen = alien_jewelry }
+                    give_specimen = { key = alien_jewelry origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = alien_toy } }
+                if = {
+                    limit = { can_give_specimen = alien_toy }
+                    give_specimen = { key = alien_toy origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = altar_to_the_elder_one } }
+                if = {
+                    limit = { can_give_specimen = altar_to_the_elder_one }
+                    give_specimen = { key = altar_to_the_elder_one origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = aluminium_plaque } }
+                if = {
+                    limit = { can_give_specimen = aluminium_plaque }
+                    give_specimen = { key = aluminium_plaque origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = ammoniaphytus } }
+                if = {
+                    limit = { can_give_specimen = ammoniaphytus }
+                    give_specimen = { key = ammoniaphytus origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = amoeba_flagella_gland } }
+                if = {
+                    limit = { can_give_specimen = amoeba_flagella_gland }
+                    give_specimen = { key = amoeba_flagella_gland origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = ancient_bust } }
+                if = {
+                    limit = { can_give_specimen = ancient_bust }
+                    give_specimen = { key = ancient_bust origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = ancient_kinetic_launcher } }
+                if = {
+                    limit = { can_give_specimen = ancient_kinetic_launcher }
+                    give_specimen = { key = ancient_kinetic_launcher origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = ancient_laser_pointer } }
+                if = {
+                    limit = { can_give_specimen = ancient_laser_pointer }
+                    give_specimen = { key = ancient_laser_pointer origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = ancient_nanites } }
+                if = {
+                    limit = { can_give_specimen = ancient_nanites }
+                    give_specimen = { key = ancient_nanites origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = ancient_nuclear_armament } }
+                if = {
+                    limit = { can_give_specimen = ancient_nuclear_armament }
+                    give_specimen = { key = ancient_nuclear_armament origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = ancient_political_memoir } }
+                if = {
+                    limit = { can_give_specimen = ancient_political_memoir }
+                    give_specimen = { key = ancient_political_memoir origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = ancient_rift_sphere } }
+                if = {
+                    limit = { can_give_specimen = ancient_rift_sphere }
+                    give_specimen = { key = ancient_rift_sphere origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = ancient_satellite } }
+                if = {
+                    limit = { can_give_specimen = ancient_satellite }
+                    give_specimen = { key = ancient_satellite origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = ancient_sensor } }
+                if = {
+                    limit = { can_give_specimen = ancient_sensor }
+                    give_specimen = { key = ancient_sensor origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = asteroid_fossils } }
+                if = {
+                    limit = { can_give_specimen = asteroid_fossils }
+                    give_specimen = { key = asteroid_fossils origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = ballad_of_the_sable_knight } }
+                if = {
+                    limit = { can_give_specimen = ballad_of_the_sable_knight }
+                    give_specimen = { key = ballad_of_the_sable_knight origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = beauty_of_planet } }
+                if = {
+                    limit = { can_give_specimen = beauty_of_planet }
+                    give_specimen = { key = beauty_of_planet origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = black_crystal } }
+                if = {
+                    limit = { can_give_specimen = black_crystal }
+                    give_specimen = { key = black_crystal origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = black_hole_chromatic_anomaly } }
+                if = {
+                    limit = { can_give_specimen = black_hole_chromatic_anomaly }
+                    give_specimen = { key = black_hole_chromatic_anomaly origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = black_needle_ceremonial_sword } }
+                if = {
+                    limit = { can_give_specimen = black_needle_ceremonial_sword }
+                    give_specimen = { key = black_needle_ceremonial_sword origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = black_needle_ledger } }
+                if = {
+                    limit = { can_give_specimen = black_needle_ledger }
+                    give_specimen = { key = black_needle_ledger origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = burnt_migratory_trees } }
+                if = {
+                    limit = { can_give_specimen = burnt_migratory_trees }
+                    give_specimen = { key = burnt_migratory_trees origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = caeli_core_conspiracy_specimen } }
+                if = {
+                    limit = { can_give_specimen = caeli_core_conspiracy_specimen }
+                    give_specimen = { key = caeli_core_conspiracy_specimen origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = captain_ness_body } }
+                if = {
+                    limit = { can_give_specimen = captain_ness_body }
+                    give_specimen = { key = captain_ness_body origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = captain_ness_logbook } }
+                if = {
+                    limit = { can_give_specimen = captain_ness_logbook }
+                    give_specimen = { key = captain_ness_logbook origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = carnivorous_megaflora } }
+                if = {
+                    limit = { can_give_specimen = carnivorous_megaflora }
+                    give_specimen = { key = carnivorous_megaflora origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = castaway_robot } }
+                if = {
+                    limit = { can_give_specimen = castaway_robot }
+                    give_specimen = { key = castaway_robot origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = cenotaph_display } }
+                if = {
+                    limit = { can_give_specimen = cenotaph_display }
+                    give_specimen = { key = cenotaph_display origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = centrifugal_container } }
+                if = {
+                    limit = { can_give_specimen = centrifugal_container }
+                    give_specimen = { key = centrifugal_container origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = cetana_love } }
+                if = {
+                    limit = { can_give_specimen = cetana_love }
+                    give_specimen = { key = cetana_love origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = chambered_clay_pot } }
+                if = {
+                    limit = { can_give_specimen = chambered_clay_pot }
+                    give_specimen = { key = chambered_clay_pot origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = claw_of_the_trickster } }
+                if = {
+                    limit = { can_give_specimen = claw_of_the_trickster }
+                    give_specimen = { key = claw_of_the_trickster origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = commemorative_statue } }
+                if = {
+                    limit = { can_give_specimen = commemorative_statue }
+                    give_specimen = { key = commemorative_statue origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = confessions_benefactors } }
+                if = {
+                    limit = { can_give_specimen = confessions_benefactors }
+                    give_specimen = { key = confessions_benefactors origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = coprolite } }
+                if = {
+                    limit = { can_give_specimen = coprolite }
+                    give_specimen = { key = coprolite origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = cosmic_diamond_fragment } }
+                if = {
+                    limit = { can_give_specimen = cosmic_diamond_fragment }
+                    give_specimen = { key = cosmic_diamond_fragment origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = crimson_nimkips } }
+                if = {
+                    limit = { can_give_specimen = crimson_nimkips }
+                    give_specimen = { key = crimson_nimkips origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = crystal_core } }
+                if = {
+                    limit = { can_give_specimen = crystal_core }
+                    give_specimen = { key = crystal_core origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = crystal_nest_fragments } }
+                if = {
+                    limit = { can_give_specimen = crystal_nest_fragments }
+                    give_specimen = { key = crystal_nest_fragments origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = crystal_sphere_fragments } }
+                if = {
+                    limit = { can_give_specimen = crystal_sphere_fragments }
+                    give_specimen = { key = crystal_sphere_fragments origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = crystallized_cutholoid_eye } }
+                if = {
+                    limit = { can_give_specimen = crystallized_cutholoid_eye }
+                    give_specimen = { key = crystallized_cutholoid_eye origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = cult_pendant } }
+                if = {
+                    limit = { can_give_specimen = cult_pendant }
+                    give_specimen = { key = cult_pendant origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = cunning_flora_specimen } }
+                if = {
+                    limit = { can_give_specimen = cunning_flora_specimen }
+                    give_specimen = { key = cunning_flora_specimen origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = curator_survey } }
+                if = {
+                    limit = { can_give_specimen = curator_survey }
+                    give_specimen = { key = curator_survey origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = cutholoid_digestive_acids } }
+                if = {
+                    limit = { can_give_specimen = cutholoid_digestive_acids }
+                    give_specimen = { key = cutholoid_digestive_acids origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = cybrex_mining_column } }
+                if = {
+                    limit = { can_give_specimen = cybrex_mining_column }
+                    give_specimen = { key = cybrex_mining_column origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = data_on_infinity } }
+                if = {
+                    limit = { can_give_specimen = data_on_infinity }
+                    give_specimen = { key = data_on_infinity origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = datacore_of_sinople } }
+                if = {
+                    limit = { can_give_specimen = datacore_of_sinople }
+                    give_specimen = { key = datacore_of_sinople origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = dathnak_gas } }
+                if = {
+                    limit = { can_give_specimen = dathnak_gas }
+                    give_specimen = { key = dathnak_gas origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = dead_god_mantle } }
+                if = {
+                    limit = { can_give_specimen = dead_god_mantle }
+                    give_specimen = { key = dead_god_mantle origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = decayed_megathrusters } }
+                if = {
+                    limit = { can_give_specimen = decayed_megathrusters }
+                    give_specimen = { key = decayed_megathrusters origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = decayed_satellite } }
+                if = {
+                    limit = { can_give_specimen = decayed_satellite }
+                    give_specimen = { key = decayed_satellite origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = declaration_of_animosity } }
+                if = {
+                    limit = { can_give_specimen = declaration_of_animosity }
+                    give_specimen = { key = declaration_of_animosity origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = declaration_of_friendship } }
+                if = {
+                    limit = { can_give_specimen = declaration_of_friendship }
+                    give_specimen = { key = declaration_of_friendship origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = derelict_cybrex_warform } }
+                if = {
+                    limit = { can_give_specimen = derelict_cybrex_warform }
+                    give_specimen = { key = derelict_cybrex_warform origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = desiccated_brain_slug } }
+                if = {
+                    limit = { can_give_specimen = desiccated_brain_slug }
+                    give_specimen = { key = desiccated_brain_slug origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = destroyed_mascot_of_colony } }
+                if = {
+                    limit = { can_give_specimen = destroyed_mascot_of_colony }
+                    give_specimen = { key = destroyed_mascot_of_colony origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = devolved_baol_drones } }
+                if = {
+                    limit = { can_give_specimen = devolved_baol_drones }
+                    give_specimen = { key = devolved_baol_drones origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = dimensional_endothelial_lining } }
+                if = {
+                    limit = { can_give_specimen = dimensional_endothelial_lining }
+                    give_specimen = { key = dimensional_endothelial_lining origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = dna_archive } }
+                if = {
+                    limit = { can_give_specimen = dna_archive }
+                    give_specimen = { key = dna_archive origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = doomsday_scrolls } }
+                if = {
+                    limit = { can_give_specimen = doomsday_scrolls }
+                    give_specimen = { key = doomsday_scrolls origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = drone_ship_core } }
+                if = {
+                    limit = { can_give_specimen = drone_ship_core }
+                    give_specimen = { key = drone_ship_core origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = electric_life } }
+                if = {
+                    limit = { can_give_specimen = electric_life }
+                    give_specimen = { key = electric_life origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = enormous_scrambled_albumen } }
+                if = {
+                    limit = { can_give_specimen = enormous_scrambled_albumen }
+                    give_specimen = { key = enormous_scrambled_albumen origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = epic_of_zarqlan } }
+                if = {
+                    limit = { can_give_specimen = epic_of_zarqlan }
+                    give_specimen = { key = epic_of_zarqlan origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = ethereal_dust } }
+                if = {
+                    limit = { can_give_specimen = ethereal_dust }
+                    give_specimen = { key = ethereal_dust origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = exobiology_compendium } }
+                if = {
+                    limit = { can_give_specimen = exobiology_compendium }
+                    give_specimen = { key = exobiology_compendium origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = extradimensional_ceramic_pot } }
+                if = {
+                    limit = { can_give_specimen = extradimensional_ceramic_pot }
+                    give_specimen = { key = extradimensional_ceramic_pot origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = extradimensional_fungus } }
+                if = {
+                    limit = { can_give_specimen = extradimensional_fungus }
+                    give_specimen = { key = extradimensional_fungus origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = fevorian_blueprints } }
+                if = {
+                    limit = { can_give_specimen = fevorian_blueprints }
+                    give_specimen = { key = fevorian_blueprints origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = figurehead_hyacinth } }
+                if = {
+                    limit = { can_give_specimen = figurehead_hyacinth }
+                    give_specimen = { key = figurehead_hyacinth origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = first_defiled_astronaut } }
+                if = {
+                    limit = { can_give_specimen = first_defiled_astronaut }
+                    give_specimen = { key = first_defiled_astronaut origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = first_league_crew_manifest } }
+                if = {
+                    limit = { can_give_specimen = first_league_crew_manifest }
+                    give_specimen = { key = first_league_crew_manifest origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = fish_in_the_sea_sheet_music } }
+                if = {
+                    limit = { can_give_specimen = fish_in_the_sea_sheet_music }
+                    give_specimen = { key = fish_in_the_sea_sheet_music origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = flag_of_the_jaro_lyjo } }
+                if = {
+                    limit = { can_give_specimen = flag_of_the_jaro_lyjo }
+                    give_specimen = { key = flag_of_the_jaro_lyjo origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = flooded_settlement_mound } }
+                if = {
+                    limit = { can_give_specimen = flooded_settlement_mound }
+                    give_specimen = { key = flooded_settlement_mound origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = fossilized_endoskeletons } }
+                if = {
+                    limit = { can_give_specimen = fossilized_endoskeletons }
+                    give_specimen = { key = fossilized_endoskeletons origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = fossilized_megastomach } }
+                if = {
+                    limit = { can_give_specimen = fossilized_megastomach }
+                    give_specimen = { key = fossilized_megastomach origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = fossilized_voidworm_tooth } }
+                if = {
+                    limit = { can_give_specimen = fossilized_voidworm_tooth }
+                    give_specimen = { key = fossilized_voidworm_tooth origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = fossilized_vultaum_remains } }
+                if = {
+                    limit = { can_give_specimen = fossilized_vultaum_remains }
+                    give_specimen = { key = fossilized_vultaum_remains origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = fractured_planet } }
+                if = {
+                    limit = { can_give_specimen = fractured_planet }
+                    give_specimen = { key = fractured_planet origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = fragment_of_reckoning } }
+                if = {
+                    limit = { can_give_specimen = fragment_of_reckoning }
+                    give_specimen = { key = fragment_of_reckoning origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = fragmented_zroni_archive } }
+                if = {
+                    limit = { can_give_specimen = fragmented_zroni_archive }
+                    give_specimen = { key = fragmented_zroni_archive origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = galactic_megadrive } }
+                if = {
+                    limit = { can_give_specimen = galactic_megadrive }
+                    give_specimen = { key = galactic_megadrive origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = gamma_resistant_flora } }
+                if = {
+                    limit = { can_give_specimen = gamma_resistant_flora }
+                    give_specimen = { key = gamma_resistant_flora origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = gargantua_megalus } }
+                if = {
+                    limit = { can_give_specimen = gargantua_megalus }
+                    give_specimen = { key = gargantua_megalus origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = genesis_core } }
+                if = {
+                    limit = { can_give_specimen = genesis_core }
+                    give_specimen = { key = genesis_core origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = genetic_code } }
+                if = {
+                    limit = { can_give_specimen = genetic_code }
+                    give_specimen = { key = genetic_code origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = geometric_water_currents } }
+                if = {
+                    limit = { can_give_specimen = geometric_water_currents }
+                    give_specimen = { key = geometric_water_currents origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = giant_egg_shell } }
+                if = {
+                    limit = { can_give_specimen = giant_egg_shell }
+                    give_specimen = { key = giant_egg_shell origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = golden_phonograph_record } }
+                if = {
+                    limit = { can_give_specimen = golden_phonograph_record }
+                    give_specimen = { key = golden_phonograph_record origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = golem_contortionist_dna } }
+                if = {
+                    limit = { can_give_specimen = golem_contortionist_dna }
+                    give_specimen = { key = golem_contortionist_dna origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = grunur_data_crystal } }
+                if = {
+                    limit = { can_give_specimen = grunur_data_crystal }
+                    give_specimen = { key = grunur_data_crystal origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = head_of_the_beast } }
+                if = {
+                    limit = { can_give_specimen = head_of_the_beast }
+                    give_specimen = { key = head_of_the_beast origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = heart_of_the_pulsar } }
+                if = {
+                    limit = { can_give_specimen = heart_of_the_pulsar }
+                    give_specimen = { key = heart_of_the_pulsar origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = hemterine_magnetic_figurehead } }
+                if = {
+                    limit = { can_give_specimen = hemterine_magnetic_figurehead }
+                    give_specimen = { key = hemterine_magnetic_figurehead origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = high_geode_of_the_molluscoids } }
+                if = {
+                    limit = { can_give_specimen = high_geode_of_the_molluscoids }
+                    give_specimen = { key = high_geode_of_the_molluscoids origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = holy_symbol } }
+                if = {
+                    limit = { can_give_specimen = holy_symbol }
+                    give_specimen = { key = holy_symbol origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = hot_ice } }
+                if = {
+                    limit = { can_give_specimen = hot_ice }
+                    give_specimen = { key = hot_ice origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = hyper_mulch } }
+                if = {
+                    limit = { can_give_specimen = hyper_mulch }
+                    give_specimen = { key = hyper_mulch origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = hyperfertile_soil } }
+                if = {
+                    limit = { can_give_specimen = hyperfertile_soil }
+                    give_specimen = { key = hyperfertile_soil origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = illanii_archives } }
+                if = {
+                    limit = { can_give_specimen = illanii_archives }
+                    give_specimen = { key = illanii_archives origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = impossible_object } }
+                if = {
+                    limit = { can_give_specimen = impossible_object }
+                    give_specimen = { key = impossible_object origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = index_of_knowledge } }
+                if = {
+                    limit = { can_give_specimen = index_of_knowledge }
+                    give_specimen = { key = index_of_knowledge origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = inet_trade_manifesto } }
+                if = {
+                    limit = { can_give_specimen = inet_trade_manifesto }
+                    give_specimen = { key = inet_trade_manifesto origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = inetian_model_manual } }
+                if = {
+                    limit = { can_give_specimen = inetian_model_manual }
+                    give_specimen = { key = inetian_model_manual origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = infernal_burning_gem } }
+                if = {
+                    limit = { can_give_specimen = infernal_burning_gem }
+                    give_specimen = { key = infernal_burning_gem origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = infernal_figurine } }
+                if = {
+                    limit = { can_give_specimen = infernal_figurine }
+                    give_specimen = { key = infernal_figurine origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = infernal_molten_core } }
+                if = {
+                    limit = { can_give_specimen = infernal_molten_core }
+                    give_specimen = { key = infernal_molten_core origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = infernal_stasispod } }
+                if = {
+                    limit = { can_give_specimen = infernal_stasispod }
+                    give_specimen = { key = infernal_stasispod origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = infinite_reboot_loop } }
+                if = {
+                    limit = { can_give_specimen = infinite_reboot_loop }
+                    give_specimen = { key = infinite_reboot_loop origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = interdimensional_treaty } }
+                if = {
+                    limit = { can_give_specimen = interdimensional_treaty }
+                    give_specimen = { key = interdimensional_treaty origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = intergalactic_projectile } }
+                if = {
+                    limit = { can_give_specimen = intergalactic_projectile }
+                    give_specimen = { key = intergalactic_projectile origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = invasive_exofungus } }
+                if = {
+                    limit = { can_give_specimen = invasive_exofungus }
+                    give_specimen = { key = invasive_exofungus origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = irassian_bacterium_javoria } }
+                if = {
+                    limit = { can_give_specimen = irassian_bacterium_javoria }
+                    give_specimen = { key = irassian_bacterium_javoria origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = irassian_digital_atlas } }
+                if = {
+                    limit = { can_give_specimen = irassian_digital_atlas }
+                    give_specimen = { key = irassian_digital_atlas origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = irassian_purge_order } }
+                if = {
+                    limit = { can_give_specimen = irassian_purge_order }
+                    give_specimen = { key = irassian_purge_order origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = key_to_fertility } }
+                if = {
+                    limit = { can_give_specimen = key_to_fertility }
+                    give_specimen = { key = key_to_fertility origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = khalanka_crystallized_corpses } }
+                if = {
+                    limit = { can_give_specimen = khalanka_crystallized_corpses }
+                    give_specimen = { key = khalanka_crystallized_corpses origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = khamdai_magil_sha } }
+                if = {
+                    limit = { can_give_specimen = khamdai_magil_sha }
+                    give_specimen = { key = khamdai_magil_sha origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = kuurian_cybrex_blueprints } }
+                if = {
+                    limit = { can_give_specimen = kuurian_cybrex_blueprints }
+                    give_specimen = { key = kuurian_cybrex_blueprints origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = landeer_arm } }
+                if = {
+                    limit = { can_give_specimen = landeer_arm }
+                    give_specimen = { key = landeer_arm origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = larionessi_cloning_vat } }
+                if = {
+                    limit = { can_give_specimen = larionessi_cloning_vat }
+                    give_specimen = { key = larionessi_cloning_vat origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = last_copy_of_the_prince } }
+                if = {
+                    limit = { can_give_specimen = last_copy_of_the_prince }
+                    give_specimen = { key = last_copy_of_the_prince origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = last_fragment_fevor } }
+                if = {
+                    limit = { can_give_specimen = last_fragment_fevor }
+                    give_specimen = { key = last_fragment_fevor origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = last_general_badge } }
+                if = {
+                    limit = { can_give_specimen = last_general_badge }
+                    give_specimen = { key = last_general_badge origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = last_mharin_kharin } }
+                if = {
+                    limit = { can_give_specimen = last_mharin_kharin }
+                    give_specimen = { key = last_mharin_kharin origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = lava_surfboard } }
+                if = {
+                    limit = { can_give_specimen = lava_surfboard }
+                    give_specimen = { key = lava_surfboard origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = leviathan_scale } }
+                if = {
+                    limit = { can_give_specimen = leviathan_scale }
+                    give_specimen = { key = leviathan_scale origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = living_snow_sculpture } }
+                if = {
+                    limit = { can_give_specimen = living_snow_sculpture }
+                    give_specimen = { key = living_snow_sculpture origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = localised_aurora_borealis } }
+                if = {
+                    limit = { can_give_specimen = localised_aurora_borealis }
+                    give_specimen = { key = localised_aurora_borealis origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = loopmail } }
+                if = {
+                    limit = { can_give_specimen = loopmail }
+                    give_specimen = { key = loopmail origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = lost_makers_predecessor_components } }
+                if = {
+                    limit = { can_give_specimen = lost_makers_predecessor_components }
+                    give_specimen = { key = lost_makers_predecessor_components origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = lunatic_broker_therapy_box } }
+                if = {
+                    limit = { can_give_specimen = lunatic_broker_therapy_box }
+                    give_specimen = { key = lunatic_broker_therapy_box origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = manifesti_piece } }
+                if = {
+                    limit = { can_give_specimen = manifesti_piece }
+                    give_specimen = { key = manifesti_piece origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = manna_fruit } }
+                if = {
+                    limit = { can_give_specimen = manna_fruit }
+                    give_specimen = { key = manna_fruit origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = massive_metatarsal } }
+                if = {
+                    limit = { can_give_specimen = massive_metatarsal }
+                    give_specimen = { key = massive_metatarsal origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = medal_for_services_to_diplomacy } }
+                if = {
+                    limit = { can_give_specimen = medal_for_services_to_diplomacy }
+                    give_specimen = { key = medal_for_services_to_diplomacy origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = megacorpse_hyperguitar } }
+                if = {
+                    limit = { can_give_specimen = megacorpse_hyperguitar }
+                    give_specimen = { key = megacorpse_hyperguitar origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = memorial_for_bubbles } }
+                if = {
+                    limit = { can_give_specimen = memorial_for_bubbles }
+                    give_specimen = { key = memorial_for_bubbles origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = memorial_stone } }
+                if = {
+                    limit = { can_give_specimen = memorial_stone }
+                    give_specimen = { key = memorial_stone origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = memorial_to_homeworld } }
+                if = {
+                    limit = { can_give_specimen = memorial_to_homeworld }
+                    give_specimen = { key = memorial_to_homeworld origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = memories_of_elik } }
+                if = {
+                    limit = { can_give_specimen = memories_of_elik }
+                    give_specimen = { key = memories_of_elik origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = memory_orbs } }
+                if = {
+                    limit = { can_give_specimen = memory_orbs }
+                    give_specimen = { key = memory_orbs origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = mercenary_story } }
+                if = {
+                    limit = { can_give_specimen = mercenary_story }
+                    give_specimen = { key = mercenary_story origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = metallic_snow } }
+                if = {
+                    limit = { can_give_specimen = metallic_snow }
+                    give_specimen = { key = metallic_snow origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = minamar_chandelier } }
+                if = {
+                    limit = { can_give_specimen = minamar_chandelier }
+                    give_specimen = { key = minamar_chandelier origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = mineralized_brain } }
+                if = {
+                    limit = { can_give_specimen = mineralized_brain }
+                    give_specimen = { key = mineralized_brain origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = mini_moon_dust } }
+                if = {
+                    limit = { can_give_specimen = mini_moon_dust }
+                    give_specimen = { key = mini_moon_dust origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = mining_transmitter } }
+                if = {
+                    limit = { can_give_specimen = mining_transmitter }
+                    give_specimen = { key = mining_transmitter origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = miracle_cream } }
+                if = {
+                    limit = { can_give_specimen = miracle_cream }
+                    give_specimen = { key = miracle_cream origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = missile_lone_defender } }
+                if = {
+                    limit = { can_give_specimen = missile_lone_defender }
+                    give_specimen = { key = missile_lone_defender origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = molten_slag } }
+                if = {
+                    limit = { can_give_specimen = molten_slag }
+                    give_specimen = { key = molten_slag origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = musings_on_infinity } }
+                if = {
+                    limit = { can_give_specimen = musings_on_infinity }
+                    give_specimen = { key = musings_on_infinity origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = mutated_fumongus } }
+                if = {
+                    limit = { can_give_specimen = mutated_fumongus }
+                    give_specimen = { key = mutated_fumongus origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = mutative_digestive_fluids } }
+                if = {
+                    limit = { can_give_specimen = mutative_digestive_fluids }
+                    give_specimen = { key = mutative_digestive_fluids origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = namarian_colonist_standard } }
+                if = {
+                    limit = { can_give_specimen = namarian_colonist_standard }
+                    give_specimen = { key = namarian_colonist_standard origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = namarian_sculpture } }
+                if = {
+                    limit = { can_give_specimen = namarian_sculpture }
+                    give_specimen = { key = namarian_sculpture origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = namarian_vessel_heraldry } }
+                if = {
+                    limit = { can_give_specimen = namarian_vessel_heraldry }
+                    give_specimen = { key = namarian_vessel_heraldry origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = nanite_sludge } }
+                if = {
+                    limit = { can_give_specimen = nanite_sludge }
+                    give_specimen = { key = nanite_sludge origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = obsidian_obelisk_fragment } }
+                if = {
+                    limit = { can_give_specimen = obsidian_obelisk_fragment }
+                    give_specimen = { key = obsidian_obelisk_fragment origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = oiled_fabric } }
+                if = {
+                    limit = { can_give_specimen = oiled_fabric }
+                    give_specimen = { key = oiled_fabric origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = organic_computer } }
+                if = {
+                    limit = { can_give_specimen = organic_computer }
+                    give_specimen = { key = organic_computer origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = organic_machine_interface_sculpture } }
+                if = {
+                    limit = { can_give_specimen = organic_machine_interface_sculpture }
+                    give_specimen = { key = organic_machine_interface_sculpture origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = orinthi_teeth } }
+                if = {
+                    limit = { can_give_specimen = orinthi_teeth }
+                    give_specimen = { key = orinthi_teeth origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = osseus_construction_material } }
+                if = {
+                    limit = { can_give_specimen = osseus_construction_material }
+                    give_specimen = { key = osseus_construction_material origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = path_to_progress } }
+                if = {
+                    limit = { can_give_specimen = path_to_progress }
+                    give_specimen = { key = path_to_progress origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = peerless_atomic_clock } }
+                if = {
+                    limit = { can_give_specimen = peerless_atomic_clock }
+                    give_specimen = { key = peerless_atomic_clock origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = perception_of_infinity } }
+                if = {
+                    limit = { can_give_specimen = perception_of_infinity }
+                    give_specimen = { key = perception_of_infinity origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = perfectly_faceted_carbon } }
+                if = {
+                    limit = { can_give_specimen = perfectly_faceted_carbon }
+                    give_specimen = { key = perfectly_faceted_carbon origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = perikan_tapico_jewel } }
+                if = {
+                    limit = { can_give_specimen = perikan_tapico_jewel }
+                    give_specimen = { key = perikan_tapico_jewel origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = pet_collar } }
+                if = {
+                    limit = { can_give_specimen = pet_collar }
+                    give_specimen = { key = pet_collar origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = piece_of_invocator } }
+                if = {
+                    limit = { can_give_specimen = piece_of_invocator }
+                    give_specimen = { key = piece_of_invocator origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = pilgrimage_last_days } }
+                if = {
+                    limit = { can_give_specimen = pilgrimage_last_days }
+                    give_specimen = { key = pilgrimage_last_days origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = planet_crystalose } }
+                if = {
+                    limit = { can_give_specimen = planet_crystalose }
+                    give_specimen = { key = planet_crystalose origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = planet_pushing_thruster } }
+                if = {
+                    limit = { can_give_specimen = planet_pushing_thruster }
+                    give_specimen = { key = planet_pushing_thruster origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = planet_super_roots } }
+                if = {
+                    limit = { can_give_specimen = planet_super_roots }
+                    give_specimen = { key = planet_super_roots origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = planet_vaccine } }
+                if = {
+                    limit = { can_give_specimen = planet_vaccine }
+                    give_specimen = { key = planet_vaccine origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = planetary_sculpture } }
+                if = {
+                    limit = { can_give_specimen = planetary_sculpture }
+                    give_specimen = { key = planetary_sculpture origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = primitive_mega_electromagnet } }
+                if = {
+                    limit = { can_give_specimen = primitive_mega_electromagnet }
+                    give_specimen = { key = primitive_mega_electromagnet origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = programmable_puzzle_cube } }
+                if = {
+                    limit = { can_give_specimen = programmable_puzzle_cube }
+                    give_specimen = { key = programmable_puzzle_cube origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = psionic_entity_residue } }
+                if = {
+                    limit = { can_give_specimen = psionic_entity_residue }
+                    give_specimen = { key = psionic_entity_residue origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = radiated_remains } }
+                if = {
+                    limit = { can_give_specimen = radiated_remains }
+                    give_specimen = { key = radiated_remains origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = rainaissance } }
+                if = {
+                    limit = { can_give_specimen = rainaissance }
+                    give_specimen = { key = rainaissance origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = reactive_rock } }
+                if = {
+                    limit = { can_give_specimen = reactive_rock }
+                    give_specimen = { key = reactive_rock origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = reparation_invoice } }
+                if = {
+                    limit = { can_give_specimen = reparation_invoice }
+                    give_specimen = { key = reparation_invoice origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = repurposed_cleaning_drone } }
+                if = {
+                    limit = { can_give_specimen = repurposed_cleaning_drone }
+                    give_specimen = { key = repurposed_cleaning_drone origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = resonant_diffusion_crystal } }
+                if = {
+                    limit = { can_give_specimen = resonant_diffusion_crystal }
+                    give_specimen = { key = resonant_diffusion_crystal origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = retarax_hunting_trophies } }
+                if = {
+                    limit = { can_give_specimen = retarax_hunting_trophies }
+                    give_specimen = { key = retarax_hunting_trophies origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = robe_of_the_golden_broker } }
+                if = {
+                    limit = { can_give_specimen = robe_of_the_golden_broker }
+                    give_specimen = { key = robe_of_the_golden_broker origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = rock_jellies } }
+                if = {
+                    limit = { can_give_specimen = rock_jellies }
+                    give_specimen = { key = rock_jellies origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = rudari_death_laser_prototype } }
+                if = {
+                    limit = { can_give_specimen = rudari_death_laser_prototype }
+                    give_specimen = { key = rudari_death_laser_prototype origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = saariah_guilt } }
+                if = {
+                    limit = { can_give_specimen = saariah_guilt }
+                    give_specimen = { key = saariah_guilt origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = scent_based_information_device } }
+                if = {
+                    limit = { can_give_specimen = scent_based_information_device }
+                    give_specimen = { key = scent_based_information_device origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = scientific_treatise_of_telisa } }
+                if = {
+                    limit = { can_give_specimen = scientific_treatise_of_telisa }
+                    give_specimen = { key = scientific_treatise_of_telisa origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = secrets_black_crown } }
+                if = {
+                    limit = { can_give_specimen = secrets_black_crown }
+                    give_specimen = { key = secrets_black_crown origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = sembelami_alms_basket } }
+                if = {
+                    limit = { can_give_specimen = sembelami_alms_basket }
+                    give_specimen = { key = sembelami_alms_basket origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = shallarian_data_core } }
+                if = {
+                    limit = { can_give_specimen = shallarian_data_core }
+                    give_specimen = { key = shallarian_data_core origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = shipyard_schematics } }
+                if = {
+                    limit = { can_give_specimen = shipyard_schematics }
+                    give_specimen = { key = shipyard_schematics origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = sky_dragon } }
+                if = {
+                    limit = { can_give_specimen = sky_dragon }
+                    give_specimen = { key = sky_dragon origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = smeegibb_statue } }
+                if = {
+                    limit = { can_give_specimen = smeegibb_statue }
+                    give_specimen = { key = smeegibb_statue origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = sniran_spikes } }
+                if = {
+                    limit = { can_give_specimen = sniran_spikes }
+                    give_specimen = { key = sniran_spikes origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = sonic_reflective_prism } }
+                if = {
+                    limit = { can_give_specimen = sonic_reflective_prism }
+                    give_specimen = { key = sonic_reflective_prism origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = spaceborne_hunter_handbook } }
+                if = {
+                    limit = { can_give_specimen = spaceborne_hunter_handbook }
+                    give_specimen = { key = spaceborne_hunter_handbook origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = spaceborne_xeno_encyclopedia } }
+                if = {
+                    limit = { can_give_specimen = spaceborne_xeno_encyclopedia }
+                    give_specimen = { key = spaceborne_xeno_encyclopedia origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = spiraling_attraction } }
+                if = {
+                    limit = { can_give_specimen = spiraling_attraction }
+                    give_specimen = { key = spiraling_attraction origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = spirit_of_the_unshackled } }
+                if = {
+                    limit = { can_give_specimen = spirit_of_the_unshackled }
+                    give_specimen = { key = spirit_of_the_unshackled origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = star_mall_map } }
+                if = {
+                    limit = { can_give_specimen = star_mall_map }
+                    give_specimen = { key = star_mall_map origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = starmetal } }
+                if = {
+                    limit = { can_give_specimen = starmetal }
+                    give_specimen = { key = starmetal origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = steris_core_conspiracy_specimen } }
+                if = {
+                    limit = { can_give_specimen = steris_core_conspiracy_specimen }
+                    give_specimen = { key = steris_core_conspiracy_specimen origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = striated_sand } }
+                if = {
+                    limit = { can_give_specimen = striated_sand }
+                    give_specimen = { key = striated_sand origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = sullebaster_control_column } }
+                if = {
+                    limit = { can_give_specimen = sullebaster_control_column }
+                    give_specimen = { key = sullebaster_control_column origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = symbiotic_fruit } }
+                if = {
+                    limit = { can_give_specimen = symbiotic_fruit }
+                    give_specimen = { key = symbiotic_fruit origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = tarblac_shimmer } }
+                if = {
+                    limit = { can_give_specimen = tarblac_shimmer }
+                    give_specimen = { key = tarblac_shimmer origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = terraforming_case_study } }
+                if = {
+                    limit = { can_give_specimen = terraforming_case_study }
+                    give_specimen = { key = terraforming_case_study origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = terraforming_case_study_dry } }
+                if = {
+                    limit = { can_give_specimen = terraforming_case_study_dry }
+                    give_specimen = { key = terraforming_case_study_dry origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = terraforming_case_study_frozen } }
+                if = {
+                    limit = { can_give_specimen = terraforming_case_study_frozen }
+                    give_specimen = { key = terraforming_case_study_frozen origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = terraforming_machinery } }
+                if = {
+                    limit = { can_give_specimen = terraforming_machinery }
+                    give_specimen = { key = terraforming_machinery origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = terraforming_records } }
+                if = {
+                    limit = { can_give_specimen = terraforming_records }
+                    give_specimen = { key = terraforming_records origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = the_final_sacrifice } }
+                if = {
+                    limit = { can_give_specimen = the_final_sacrifice }
+                    give_specimen = { key = the_final_sacrifice origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = the_mask_of_transformation } }
+                if = {
+                    limit = { can_give_specimen = the_mask_of_transformation }
+                    give_specimen = { key = the_mask_of_transformation origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = the_planet_orchestra } }
+                if = {
+                    limit = { can_give_specimen = the_planet_orchestra }
+                    give_specimen = { key = the_planet_orchestra origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = the_writer_sphere } }
+                if = {
+                    limit = { can_give_specimen = the_writer_sphere }
+                    give_specimen = { key = the_writer_sphere origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = tiny_ancient_sarcophagus } }
+                if = {
+                    limit = { can_give_specimen = tiny_ancient_sarcophagus }
+                    give_specimen = { key = tiny_ancient_sarcophagus origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = tiyanki_radioactive_sac } }
+                if = {
+                    limit = { can_give_specimen = tiyanki_radioactive_sac }
+                    give_specimen = { key = tiyanki_radioactive_sac origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = torn_solar_sail } }
+                if = {
+                    limit = { can_give_specimen = torn_solar_sail }
+                    give_specimen = { key = torn_solar_sail origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = toxic_bio_engine } }
+                if = {
+                    limit = { can_give_specimen = toxic_bio_engine }
+                    give_specimen = { key = toxic_bio_engine origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = tree_of_life_sample } }
+                if = {
+                    limit = { can_give_specimen = tree_of_life_sample }
+                    give_specimen = { key = tree_of_life_sample origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = tricorne_of_aussan } }
+                if = {
+                    limit = { can_give_specimen = tricorne_of_aussan }
+                    give_specimen = { key = tricorne_of_aussan origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = triggerless_gun } }
+                if = {
+                    limit = { can_give_specimen = triggerless_gun }
+                    give_specimen = { key = triggerless_gun origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = uddloran_pelts } }
+                if = {
+                    limit = { can_give_specimen = uddloran_pelts }
+                    give_specimen = { key = uddloran_pelts origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = underworld_cantina_sign } }
+                if = {
+                    limit = { can_give_specimen = underworld_cantina_sign }
+                    give_specimen = { key = underworld_cantina_sign origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = unfinished_manifesto } }
+                if = {
+                    limit = { can_give_specimen = unfinished_manifesto }
+                    give_specimen = { key = unfinished_manifesto origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = uranium_glassware } }
+                if = {
+                    limit = { can_give_specimen = uranium_glassware }
+                    give_specimen = { key = uranium_glassware origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = vault_of_polaris } }
+                if = {
+                    limit = { can_give_specimen = vault_of_polaris }
+                    give_specimen = { key = vault_of_polaris origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = veil_of_selene } }
+                if = {
+                    limit = { can_give_specimen = veil_of_selene }
+                    give_specimen = { key = veil_of_selene origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = verdingo_tendril_hook } }
+                if = {
+                    limit = { can_give_specimen = verdingo_tendril_hook }
+                    give_specimen = { key = verdingo_tendril_hook origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = vibrating_crystal } }
+                if = {
+                    limit = { can_give_specimen = vibrating_crystal }
+                    give_specimen = { key = vibrating_crystal origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = voidworm_amniotics } }
+                if = {
+                    limit = { can_give_specimen = voidworm_amniotics }
+                    give_specimen = { key = voidworm_amniotics origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = voidworm_heart } }
+                if = {
+                    limit = { can_give_specimen = voidworm_heart }
+                    give_specimen = { key = voidworm_heart origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = vultaum_religious_pamphlet } }
+                if = {
+                    limit = { can_give_specimen = vultaum_religious_pamphlet }
+                    give_specimen = { key = vultaum_religious_pamphlet origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = vultaum_vr_video_game } }
+                if = {
+                    limit = { can_give_specimen = vultaum_vr_video_game }
+                    give_specimen = { key = vultaum_vr_video_game origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = warning_monolith } }
+                if = {
+                    limit = { can_give_specimen = warning_monolith }
+                    give_specimen = { key = warning_monolith origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = wormhole_anchor } }
+                if = {
+                    limit = { can_give_specimen = wormhole_anchor }
+                    give_specimen = { key = wormhole_anchor origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = wormhole_fur } }
+                if = {
+                    limit = { can_give_specimen = wormhole_fur }
+                    give_specimen = { key = wormhole_fur origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = ytterite_kaleidoscopic_fascinator } }
+                if = {
+                    limit = { can_give_specimen = ytterite_kaleidoscopic_fascinator }
+                    give_specimen = { key = ytterite_kaleidoscopic_fascinator origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = ytterite_preserved_corpse } }
+                if = {
+                    limit = { can_give_specimen = ytterite_preserved_corpse }
+                    give_specimen = { key = ytterite_preserved_corpse origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = ytterite_royal_scepter } }
+                if = {
+                    limit = { can_give_specimen = ytterite_royal_scepter }
+                    give_specimen = { key = ytterite_royal_scepter origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = yuht_audio_console } }
+                if = {
+                    limit = { can_give_specimen = yuht_audio_console }
+                    give_specimen = { key = yuht_audio_console origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = yuht_cryo_pod } }
+                if = {
+                    limit = { can_give_specimen = yuht_cryo_pod }
+                    give_specimen = { key = yuht_cryo_pod origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = yuht_crystal_skull } }
+                if = {
+                    limit = { can_give_specimen = yuht_crystal_skull }
+                    give_specimen = { key = yuht_crystal_skull origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = zombie_probe } }
+                if = {
+                    limit = { can_give_specimen = zombie_probe }
+                    give_specimen = { key = zombie_probe origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = zone_a_sedative } }
+                if = {
+                    limit = { can_give_specimen = zone_a_sedative }
+                    give_specimen = { key = zone_a_sedative origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = zroni_war_banners } }
+                if = {
+                    limit = { can_give_specimen = zroni_war_banners }
+                    give_specimen = { key = zroni_war_banners origin = pf_corner_site }
+                }
+            }
+            1 = {
+                modifier = { factor = 0 NOT = { can_give_specimen = zulcor_wings } }
+                if = {
+                    limit = { can_give_specimen = zulcor_wings }
+                    give_specimen = { key = zulcor_wings origin = pf_corner_site }
+                }
+            }
+        }
+    }
+}

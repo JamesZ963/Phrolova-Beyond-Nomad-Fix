@@ -1,0 +1,171 @@
+pf_c_adopt_lab = {
+    remove_country_flag = pf_c_site1_lab_destroyed
+    set_country_flag = pf_c_site1_lab_adopted
+    remove_modifier = pf_c_unopened_red_case
+    give_technology = { tech = tech_pf_c_laboratory message = no }
+    pf_c_apply_military_opinion = { MODIFIER = opinion_pf_c_lab }
+}
+pf_c_adopt_lament_civic = {
+    set_country_flag = pf_c_site2_civic_adopted
+    give_technology = { tech = tech_pf_c_lament_civic message = no }
+    if = { limit = { is_hive_empire = yes } force_add_civic = civic_pf_c_lament_hive }
+    else_if = { limit = { is_machine_empire = yes } force_add_civic = civic_pf_c_lament_machine }
+    else = { force_add_civic = civic_pf_c_lament }
+    pf_c_apply_military_opinion = { MODIFIER = opinion_pf_c_lament }
+    pf_c_refresh_labs = yes
+}
+pf_c_apply_military_opinion = {
+    save_event_target_as = pf_c_lament_empire
+    every_country = {
+        limit = {
+            is_country_type = default
+            is_player_crisis = no
+            NOR = { is_same_value = event_target:pf_c_lament_empire overlord = { is_same_value = event_target:pf_c_lament_empire } }
+        }
+        add_opinion_modifier = { who = event_target:pf_c_lament_empire modifier = $MODIFIER$ }
+    }
+}
+pf_c_refresh_labs = {
+    if = {
+        limit = { has_country_flag = pf_c_site2_civic_adopted }
+        set_variable = { which = pf_c_lab_next_count value = 0 }
+        every_owned_planet = {
+            limit = { has_active_building = building_pf_c_fractsidus_lab }
+            owner = { change_variable = { which = pf_c_lab_next_count value = 1 } }
+        }
+        set_variable = { which = pf_c_lab_connected value = pf_c_lab_next_count }
+        if = { limit = { check_variable = { which = pf_c_lab_next_count value > 10 } } set_variable = { which = pf_c_lab_next_count value = 10 } }
+        pf_c_sync_lament_journal = yes
+        if = {
+            limit = {
+                OR = {
+                    NOT = { is_variable_set = pf_c_lab_count }
+                    NOT = { check_variable = { which = pf_c_lab_count value = pf_c_lab_next_count } }
+                    AND = { check_variable = { which = pf_c_lab_next_count value > 0 } NOT = { has_modifier = pf_c_lament_network } }
+                }
+            }
+            set_variable = { which = pf_c_lab_count value = pf_c_lab_next_count }
+            remove_modifier = pf_c_lament_network
+            remove_country_flag = pf_c_lab_tier_6
+            if = { limit = { check_variable = { which = pf_c_lab_count value > 0 } } add_modifier = { modifier = pf_c_lament_network multiplier = pf_c_lab_count days = -1 } }
+            if = { limit = { check_variable = { which = pf_c_lab_count value >= 6 } } set_country_flag = pf_c_lab_tier_6 }
+        }
+    }
+}
+pf_c_sync_lament_journal = {
+    if = {
+        limit = {
+            has_country_flag = pf_c_site1_lab_adopted
+            has_technology = tech_pf_c_laboratory
+        }
+        if = {
+            limit = { NOT = { has_country_flag = pf_c_lament_native_counters_v2 } }
+            if = { limit = { has_event_chain = pf_c_lament_journal } end_event_chain = pf_c_lament_journal }
+            set_country_flag = pf_c_lament_native_counters_v2
+        }
+        if = { limit = { NOT = { has_event_chain = pf_c_lament_journal } }
+            begin_event_chain = { event_chain = pf_c_lament_journal target = this }
+        }
+        reset_event_chain_counter = { event_chain = pf_c_lament_journal counter = pf_c_lament_connected }
+        add_event_chain_counter = { event_chain = pf_c_lament_journal counter = pf_c_lament_connected amount = pf_c_lab_connected }
+        reset_event_chain_counter = { event_chain = pf_c_lament_journal counter = pf_c_lament_tier_00 }
+        reset_event_chain_counter = { event_chain = pf_c_lament_journal counter = pf_c_lament_tier_01 }
+        reset_event_chain_counter = { event_chain = pf_c_lament_journal counter = pf_c_lament_tier_02 }
+        reset_event_chain_counter = { event_chain = pf_c_lament_journal counter = pf_c_lament_tier_03 }
+        reset_event_chain_counter = { event_chain = pf_c_lament_journal counter = pf_c_lament_tier_04 }
+        reset_event_chain_counter = { event_chain = pf_c_lament_journal counter = pf_c_lament_tier_05 }
+        reset_event_chain_counter = { event_chain = pf_c_lament_journal counter = pf_c_lament_tier_06 }
+        reset_event_chain_counter = { event_chain = pf_c_lament_journal counter = pf_c_lament_tier_07 }
+        reset_event_chain_counter = { event_chain = pf_c_lament_journal counter = pf_c_lament_tier_08 }
+        reset_event_chain_counter = { event_chain = pf_c_lament_journal counter = pf_c_lament_tier_09 }
+        reset_event_chain_counter = { event_chain = pf_c_lament_journal counter = pf_c_lament_tier_10 }
+        reset_event_chain_counter = { event_chain = pf_c_lament_journal counter = pf_c_lament_tier_10_menace }
+        reset_event_chain_counter = { event_chain = pf_c_lament_journal counter = pf_c_lament_tier_10_advanced_logic }
+        reset_event_chain_counter = { event_chain = pf_c_lament_journal counter = pf_c_lament_tier_10_feral_insight }
+        reset_event_chain_counter = { event_chain = pf_c_lament_journal counter = pf_c_lament_tier_10_entropy_crystals }
+        if = {
+            limit = { check_variable = { which = pf_c_lab_next_count value = 10 } pf24_nemesis_resonance = yes }
+            add_event_chain_counter = { event_chain = pf_c_lament_journal counter = pf_c_lament_tier_10_menace amount = 1 }
+        }
+        else_if = {
+            limit = { check_variable = { which = pf_c_lab_next_count value = 10 } pf24_cosmogenesis_resonance = yes }
+            add_event_chain_counter = { event_chain = pf_c_lament_journal counter = pf_c_lament_tier_10_advanced_logic amount = 1 }
+        }
+        else_if = {
+            limit = { check_variable = { which = pf_c_lab_next_count value = 10 } pf24_behemoth_resonance = yes }
+            add_event_chain_counter = { event_chain = pf_c_lament_journal counter = pf_c_lament_tier_10_feral_insight amount = 1 }
+        }
+        else_if = {
+            limit = { check_variable = { which = pf_c_lab_next_count value = 10 } pf30_hyperthermia_resonance = yes }
+            add_event_chain_counter = { event_chain = pf_c_lament_journal counter = pf_c_lament_tier_10_entropy_crystals amount = 1 }
+        }
+        else_if = {
+            limit = { check_variable = { which = pf_c_lab_next_count value = 10 } }
+            add_event_chain_counter = { event_chain = pf_c_lament_journal counter = pf_c_lament_tier_10 amount = 1 }
+        }
+        else_if = {
+            limit = { check_variable = { which = pf_c_lab_next_count value = 9 } }
+            add_event_chain_counter = { event_chain = pf_c_lament_journal counter = pf_c_lament_tier_09 amount = 1 }
+        }
+        else_if = {
+            limit = { check_variable = { which = pf_c_lab_next_count value = 8 } }
+            add_event_chain_counter = { event_chain = pf_c_lament_journal counter = pf_c_lament_tier_08 amount = 1 }
+        }
+        else_if = {
+            limit = { check_variable = { which = pf_c_lab_next_count value = 7 } }
+            add_event_chain_counter = { event_chain = pf_c_lament_journal counter = pf_c_lament_tier_07 amount = 1 }
+        }
+        else_if = {
+            limit = { check_variable = { which = pf_c_lab_next_count value = 6 } }
+            add_event_chain_counter = { event_chain = pf_c_lament_journal counter = pf_c_lament_tier_06 amount = 1 }
+        }
+        else_if = {
+            limit = { check_variable = { which = pf_c_lab_next_count value = 5 } }
+            add_event_chain_counter = { event_chain = pf_c_lament_journal counter = pf_c_lament_tier_05 amount = 1 }
+        }
+        else_if = {
+            limit = { check_variable = { which = pf_c_lab_next_count value = 4 } }
+            add_event_chain_counter = { event_chain = pf_c_lament_journal counter = pf_c_lament_tier_04 amount = 1 }
+        }
+        else_if = {
+            limit = { check_variable = { which = pf_c_lab_next_count value = 3 } }
+            add_event_chain_counter = { event_chain = pf_c_lament_journal counter = pf_c_lament_tier_03 amount = 1 }
+        }
+        else_if = {
+            limit = { check_variable = { which = pf_c_lab_next_count value = 2 } }
+            add_event_chain_counter = { event_chain = pf_c_lament_journal counter = pf_c_lament_tier_02 amount = 1 }
+        }
+        else_if = {
+            limit = { check_variable = { which = pf_c_lab_next_count value = 1 } }
+            add_event_chain_counter = { event_chain = pf_c_lament_journal counter = pf_c_lament_tier_01 amount = 1 }
+        }
+        else = { add_event_chain_counter = { event_chain = pf_c_lament_journal counter = pf_c_lament_tier_00 amount = 1 } }
+    }
+}
+
+pf_c_refresh_dissonance = {
+    remove_modifier = pf_c_dissonant_surge_1
+    remove_modifier = pf_c_dissonant_surge_2
+    if = {
+        limit = { check_variable = { which = pf_c_lab_count value >= 10 } }
+        add_modifier = { modifier = pf_c_dissonant_surge_2 days = $DAYS$ }
+    }
+    else = {
+        add_modifier = { modifier = pf_c_dissonant_surge_1 days = $DAYS$ }
+    }
+}
+pf_c_recover_wreck = {
+    set_variable = { which = pf_c_recycled_alloy_factor value = pf_c_lab_count }
+    multiply_variable = { which = pf_c_recycled_alloy_factor value = 0.03 }
+    change_variable = { which = pf_c_recycled_alloy_factor value = 0.10 }
+    add_resource = { alloys = $BASE$ mult = pf_c_recycled_alloy_factor }
+    add_resource = { sr_dark_matter = $SIZE$ }
+    if = { limit = { check_variable = { which = pf_c_lab_count value >= 10 } } pf_c_archive_ambition_reward = { AMOUNT = $SIZE$ } }
+    if = { limit = { NOT = { is_variable_set = pf_c_hull_losses } } set_variable = { which = pf_c_hull_losses value = 0 } }
+    change_variable = { which = pf_c_hull_losses value = $SIZE$ }
+    if = {
+        limit = { check_variable = { which = pf_c_hull_losses value >= 150 } }
+        subtract_variable = { which = pf_c_hull_losses value = 150 }
+        pf_c_refresh_dissonance = { DAYS = 360 }
+    }
+}

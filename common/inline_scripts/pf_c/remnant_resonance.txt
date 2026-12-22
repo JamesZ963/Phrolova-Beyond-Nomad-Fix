@@ -1,0 +1,46 @@
+if = {
+    limit = { has_crisis_level = $LEVEL$_5 }
+    custom_tooltip = $HEADER_5$
+    if = {
+        limit = { pf_c_active = yes check_variable = { which = pf_c_sacrifices value >= 3 } }
+        custom_tooltip = $REWARD_5$
+        hidden_effect = { add_resource = { $RESOURCE$ = $AMOUNT_5$ } }
+    }
+}
+else_if = {
+    limit = { has_crisis_level = $LEVEL$_4 }
+    custom_tooltip = $HEADER_4$
+    if = {
+        limit = { pf_c_active = yes check_variable = { which = pf_c_sacrifices value >= 3 } }
+        custom_tooltip = $REWARD_4$
+        hidden_effect = { add_resource = { $RESOURCE$ = $AMOUNT_4$ } }
+    }
+}
+else_if = {
+    limit = { has_crisis_level = $LEVEL$_3 }
+    custom_tooltip = $HEADER_3$
+    if = {
+        limit = { pf_c_active = yes check_variable = { which = pf_c_sacrifices value >= 3 } }
+        custom_tooltip = $REWARD_3$
+        hidden_effect = { add_resource = { $RESOURCE$ = $AMOUNT_3$ } }
+    }
+}
+else_if = {
+    limit = { has_crisis_level = $LEVEL$_2 }
+    custom_tooltip = $HEADER_2$
+    if = {
+        limit = { pf_c_active = yes check_variable = { which = pf_c_sacrifices value >= 3 } }
+        custom_tooltip = $REWARD_2$
+        hidden_effect = { add_resource = { $RESOURCE$ = $AMOUNT_2$ } }
+    }
+}
+else_if = {
+    limit = { has_crisis_level = $LEVEL$_1 }
+    custom_tooltip = $HEADER_1$
+    if = {
+        limit = { pf_c_active = yes check_variable = { which = pf_c_sacrifices value >= 3 } }
+        custom_tooltip = $REWARD_1$
+        hidden_effect = { add_resource = { $RESOURCE$ = $AMOUNT_1$ } }
+    }
+}
+else = { custom_tooltip = $HEADER$ }
