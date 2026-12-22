@@ -32,13 +32,16 @@ pf_corner_can_excavate = {
     }
     from = {
         is_site_type = pf_corner_site
-        solar_system = {
-            OR = {
-                is_owned_by = root.owner
-                # Unowned system: check who owns the waystation instead.
-                AND = {
-                    has_owner = no
-                    any_starbase_in_system = { owner = { is_same_value = root.owner } }
+        planet = {
+            has_planet_flag = pf_corner_site@root.owner
+             solar_system = {
+                OR = {
+                    is_owned_by = root.owner
+                    # Unowned system: check who owns the waystation instead.
+                    AND = {
+                        has_owner = no
+                        any_starbase_in_system = { owner = { is_same_value = root.owner } }
+                    }
                 }
             }
         }
