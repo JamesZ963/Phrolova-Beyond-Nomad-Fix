@@ -1,0 +1,1 @@
+# Journal progress is provided by the native event-chain counters.

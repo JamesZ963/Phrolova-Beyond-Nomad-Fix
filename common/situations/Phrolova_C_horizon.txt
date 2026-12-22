@@ -1,0 +1,25 @@
+pf_c_horizon = {
+    situation_log_category = pf_beyond_journal
+    category = negative
+    initial_progress = 0
+    start_value = 0
+    picture = GFX_pf_c_tilted_horizon
+    stages = { pf_c_horizon_balance = { end = 201 icon = GFX_pf_defense_fleet } }
+    monthly_progress = { base = 0 }
+    on_start = {
+        situation_event = { id = pf_c.430 days = 6840 }
+        situation_event = { id = pf_c.431 days = 7110 }
+        situation_event = { id = pf_c.432 days = 7200 }
+    }
+    on_progress_complete = {
+        custom_tooltip = pf_denia_breakdown_horizon_finish
+        hidden_effect = { set_situation_progress = 200 }
+    }
+    approach = {
+        name = pf_denia_breakdown_horizon_observe
+        default = yes
+        icon = GFX_pf_defense_fleet
+        on_select = { custom_tooltip = pf_denia_breakdown_horizon_approach }
+        ai_weight = { weight = 1 }
+    }
+}

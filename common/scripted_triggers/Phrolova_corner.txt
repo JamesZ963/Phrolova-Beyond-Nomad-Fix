@@ -1,0 +1,40 @@
+# This is the fourth trait at any of its four strengths.
+pf_corner_available = {
+    is_ai = no
+    has_country_flag = pf075_grand_done
+    exists = capital_scope.solar_system
+    NOT = { has_country_flag = pf_corner_opened }
+    any_owned_leader = {
+        has_leader_flag = Phrolova_scientist
+        OR = {
+            has_trait = leader_trait_pf075_sunset_1
+            has_trait = leader_trait_pf075_sunset_2
+            has_trait = leader_trait_pf075_sunset_3
+            has_trait = leader_trait_pf075_sunset_4
+        }
+    }
+}
+
+# Planet scope.
+pf_corner_free_body = {
+    is_star = no
+    is_colony = no
+    is_under_colonization = no
+    has_anomaly = no
+    NOT = { exists = archaeological_site }
+}
+
+# Fleet scope, FROM is the excavation site.
+pf_corner_can_excavate = {
+    custom_tooltip = {
+        fail_text = pf_phrolova_corner_only_phrolova
+        leader? = { has_leader_flag = Phrolova_scientist }
+    }
+    from = {
+        is_site_type = pf_corner_site
+        planet = {
+            has_planet_flag = pf_corner_site@root.owner
+            solar_system = { is_owned_by = root.owner }
+        }
+    }
+}

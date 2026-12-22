@@ -1,0 +1,129 @@
+pf_dania_in_party = {
+    has_country_flag = pf_denia_recruited
+    any_owned_leader = { pf_guard_id_denia = yes }
+}
+
+pf_dania_recovered = {
+    OR = {
+        has_country_flag = pf_dania_healed
+        has_country_flag = pf_dania_ending_seen
+        AND = {
+            has_country_flag = pf_dania_chapter_3
+            NOT = { has_country_flag = pf_dania_rehab }
+        }
+    }
+}
+
+pf_dania_bond_ready_base = {
+    pf_dania_in_party = yes
+    has_country_flag = pf_dania_v08_started
+    has_country_flag = pf_denia_bond_pending
+}
+
+pf_dania_bond_ready_1 = {
+    pf_dania_bond_ready_base = yes
+    NOT = { has_country_flag = pf_denia_bond_1 }
+}
+
+pf_dania_bond_ready_2 = {
+    pf_dania_bond_ready_base = yes
+    has_country_flag = pf_denia_bond_1
+    NOT = { has_country_flag = pf_denia_bond_2 }
+}
+
+pf_dania_bond_ready_3 = {
+    pf_dania_bond_ready_base = yes
+    has_country_flag = pf_denia_bond_2
+    has_country_flag = pf_dania_healed
+    NOT = { has_country_flag = pf_denia_bond_3 }
+}
+
+pf_dania_can_excavate = {
+    exists = owner
+    custom_tooltip = {
+        fail_text = pf_denia_excavation_check
+        leader? = { leader_class = scientist }
+        owner = {
+            pf_dania_in_party = yes
+            has_country_flag = pf_dania_site_created
+            any_owned_planet = { pf_solaris_owner = yes }
+        }
+    }
+    from = {
+        planet = {
+            has_planet_flag = pf_dania_site@root.owner
+            solar_system = { is_owned_by = root.owner }
+        }
+    }
+}
+
+pf_dania_site_body_free = {
+    is_colony = no
+    has_anomaly = no
+    NOT = { exists = archaeological_site }
+}
+
+pf_dania_ending_available = {
+    pf_dania_in_party = yes
+    has_country_flag = pf_denia_bond_3
+    has_country_flag = pf_dania_ending_clock_v2
+    NOR = {
+        has_country_flag = pf_dania_ending_seen
+        has_country_flag = pf_dania_wait_ending
+    }
+}
+
+pf_dania_ending_ready = {
+    pf_dania_ending_available = yes
+    NOT = { has_active_event = { pf_dania.50 } }
+}
+
+pf_dania_shelter_capacity = {
+    custom_tooltip = {
+        fail_text = pf_denia_shelter_limit
+        count_owned_planet = {
+            limit = {
+                is_colony = yes
+                pf_dania_has_paid_shelter = yes
+                NOR = { pf_dania_has_governed_shelter = yes pf_dania_governed_colony = yes }
+            }
+            count < 5
+        }
+    }
+}
+
+pf_dania_governor_has_trait = {
+    pf_guard_id_denia = yes
+    has_trait = trait_pf_dania_unspoken_lie_3
+}
+
+pf_dania_governed_colony = {
+    is_colony = yes
+    is_controlled_by = owner
+    OR = {
+        leader? = { pf_dania_governor_has_trait = yes }
+        sector? = { sector_capital? = { leader? = { pf_dania_governor_has_trait = yes } } }
+    }
+}
+
+pf_dania_has_paid_shelter = {
+    OR = {
+        has_modifier = pf_dania_bubble_shelter
+        has_modifier = pf_dania_bubble_shelter_gestalt
+    }
+}
+
+pf_dania_has_governed_shelter = {
+    OR = {
+        has_modifier = pf_dania_bubble_shelter_governed
+        has_modifier = pf_dania_bubble_shelter_governed_gestalt
+        has_modifier = pf_dania_governor_duty
+    }
+}
+
+pf_dania_has_shelter = {
+    OR = {
+        pf_dania_has_paid_shelter = yes
+        pf_dania_has_governed_shelter = yes
+    }
+}

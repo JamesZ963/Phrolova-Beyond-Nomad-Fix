@@ -1,0 +1,14 @@
+ship_behavior = {
+    name = "wuwamech_xinji_behavior"
+    range_components = weapon
+    preferred_attack_range = 6
+    formation_distance = 6
+    return_to_formation_distance = 1200
+    source_target_anchor_factor = 1.0
+    combat_target_anchor = root
+    collision_awareness = 0.25
+    collision_strafe = 0.5
+    collision_radius = 0.4
+    attack_move_pattern = charge
+    passive_move_pattern = charge
+}

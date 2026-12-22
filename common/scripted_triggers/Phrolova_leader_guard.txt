@@ -1,0 +1,66 @@
+pf_guard_id_phrolova = {
+ pf_guard_persona_phrolova = yes
+ NOT = { has_leader_flag = pf_guard_retired }
+ NOT = { has_leader_flag = pf_preview_candidate }
+ NOT = { has_leader_flag = is_in_recruit_window }
+}
+
+pf_guard_id_denia = {
+ pf_guard_persona_denia = yes
+ NOT = { has_leader_flag = pf_guard_retired }
+ NOT = { has_leader_flag = pf_preview_candidate }
+ NOT = { has_leader_flag = is_in_recruit_window }
+}
+
+pf_guard_id_shorekeeper = {
+ pf_guard_persona_shorekeeper = yes
+ NOT = { has_leader_flag = pf_guard_retired }
+ NOT = { has_leader_flag = pf_preview_candidate }
+ NOT = { has_leader_flag = is_in_recruit_window }
+}
+
+pf_guard_id_aemeath = {
+ pf_guard_persona_aemeath = yes
+ NOT = { has_leader_flag = pf_guard_retired }
+ NOT = { has_leader_flag = pf_preview_candidate }
+ NOT = { has_leader_flag = is_in_recruit_window }
+}
+
+pf_guard_id_morin = {
+ pf_guard_persona_morin = yes
+ NOT = { has_leader_flag = pf_guard_retired }
+ NOT = { has_leader_flag = pf_preview_candidate }
+ NOT = { has_leader_flag = is_in_recruit_window }
+}
+
+pf_guard_persona_phrolova = {
+ OR = { has_leader_flag = Phrolova_scientist has_trait = leader_trait_Phrolova_X }
+}
+
+pf_guard_persona_denia = {
+ NOR = { has_leader_flag = pf_c_denia has_trait = leader_trait_pf_c_denia }
+ OR = { has_leader_flag = phrolova_denia has_trait = leader_trait_pf_denia }
+}
+
+pf_guard_persona_shorekeeper = {
+ OR = { has_leader_flag = pf_shorekeeper has_trait = leader_trait_pf_shorekeeper }
+}
+
+pf_guard_persona_aemeath = {
+ OR = { has_leader_flag = pf_aemeath has_trait = leader_trait_pf_aemeath }
+}
+
+pf_guard_persona_morin = {
+ OR = { has_leader_flag = pf_morin has_trait = leader_trait_pf_morin }
+}
+
+pf_guard_persona_apostle = {
+ OR = { has_leader_flag = pf_c_denia has_trait = leader_trait_pf_c_denia }
+}
+
+pf_guard_id_apostle = {
+ pf_guard_persona_apostle = yes
+ NOT = { has_leader_flag = pf_guard_retired }
+ NOT = { has_leader_flag = pf_preview_candidate }
+ NOT = { has_leader_flag = is_in_recruit_window }
+}

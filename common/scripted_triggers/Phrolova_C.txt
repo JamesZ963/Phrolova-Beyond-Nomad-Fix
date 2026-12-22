@@ -1,0 +1,121 @@
+# Country scope.
+pf_descent_warning_ready = {
+    has_country_flag = pf_descent_registered
+    NOR = {
+        has_country_flag = pf_descent_warning_cooldown
+        # Older saves used a 1440-day timer. Their first 450 days end with 990 remaining.
+        timed_flag_days_left = { flag = pf_descent_warning_wait value > 990 }
+        has_country_flag = pf_descent_started
+        has_active_event = { pf_descent.10 }
+    }
+    has_relic = r_phrolova_void_god_remnant
+    has_Phrolova_leader = yes
+}
+
+pf_c_protective_ambition = {
+    OR = {
+        has_defender_of_the_galaxy_ap = yes
+        has_ascension_perk = ap_force_of_will
+    }
+}
+pf_c_can_sign = {
+    pf_c_protective_ambition = no
+    NOT = { has_country_flag = pf_rescue_pending }
+    NOT = { has_country_flag = pf_denia_recruited }
+    NOT = { any_owned_leader = { pf_guard_id_denia = yes } }
+    OR = {
+        pf24_has_target_crisis = yes
+        AND = {
+            has_ambition = no
+            is_player_crisis = no
+            NOT = { has_origin = origin_endbringers }
+            OR = { has_nemesis = yes has_machine_age_dlc = yes has_biogenesis_dlc = yes has_infernals = yes }
+        }
+    }
+}
+pf_c_active = {
+    has_country_flag = pf_c_signed
+    NOT = { has_country_flag = pf_c_defaulted }
+}
+pf_c_horizon_offering_available = {
+    pf_c_active = yes
+    has_country_flag = pf_c_horizon_open
+    check_variable = { which = pf_c_horizon_points value < 200 }
+}
+pf_c_crisis_two = {
+    OR = {
+        has_crisis_level = crisis_level_2
+        has_crisis_level = crisis_level_3
+        has_crisis_level = crisis_level_4
+        has_crisis_level = crisis_level_5
+        has_crisis_level = crisis_cosmogenesis_level_2
+        has_crisis_level = crisis_cosmogenesis_level_3
+        has_crisis_level = crisis_cosmogenesis_level_4
+        has_crisis_level = crisis_cosmogenesis_level_5
+        has_crisis_level = crisis_behemoth_level_2
+        has_crisis_level = crisis_behemoth_level_3
+        has_crisis_level = crisis_behemoth_level_4
+        has_crisis_level = crisis_behemoth_level_5
+        has_crisis_level = crisis_hyperthermia_level_2
+        has_crisis_level = crisis_hyperthermia_level_3
+        has_crisis_level = crisis_hyperthermia_level_4
+        has_crisis_level = crisis_hyperthermia_level_5
+    }
+}
+pf_c_crisis_four = {
+    OR = {
+        has_crisis_level = crisis_level_4
+        has_crisis_level = crisis_level_5
+        has_crisis_level = crisis_cosmogenesis_level_4
+        has_crisis_level = crisis_cosmogenesis_level_5
+        has_crisis_level = crisis_behemoth_level_4
+        has_crisis_level = crisis_behemoth_level_5
+        has_crisis_level = crisis_hyperthermia_level_4
+        has_crisis_level = crisis_hyperthermia_level_5
+    }
+}
+pf_c_crisis_five = {
+    OR = {
+        has_crisis_level = crisis_level_5
+        has_crisis_level = crisis_cosmogenesis_level_5
+        has_crisis_level = crisis_behemoth_level_5
+        has_crisis_level = crisis_hyperthermia_level_5
+    }
+}
+
+# The interval starts at discovery. Site two also requires an explicit site-one verdict.
+pf_c_site1_ready = {
+    pf_c_active = yes
+    has_country_flag = pf_c_met
+    any_owned_leader = { has_leader_flag = pf_c_denia }
+    pf_c_crisis_two = yes
+    has_country_flag = pf_c_project_open
+    NOR = { has_country_flag = pf_c_archive_wait has_country_flag = pf_c_site1_created }
+}
+
+pf_c_site2_ready = {
+    pf_c_active = yes
+    has_country_flag = pf_c_site1_created
+    has_country_flag = pf_c_site1_resolved
+    pf_c_crisis_four = yes
+    NOR = {
+        has_country_flag = pf_c_site1_interval
+        has_country_flag = pf_c_site2_created
+    }
+}
+
+# Fleet scope, FROM is the archaeological site.
+pf_c_can_excavate_residual_archive = {
+    custom_tooltip = {
+        fail_text = pf_denia_breakdown_only_phrolova
+        exists = leader
+        leader = { has_leader_flag = Phrolova_scientist }
+    }
+    owner = { pf_c_active = yes }
+    from = {
+        planet = {
+            has_planet_flag = pf_c_digsite@root.owner
+            solar_system = { is_owned_by = root.owner }
+        }
+    }
+}
