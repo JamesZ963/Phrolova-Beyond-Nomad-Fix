@@ -1,0 +1,76 @@
+pf_c_site1_journal = {
+    situation_log_category = pf_beyond_journal
+    icon = gfx/interface/icons/situation_log/situation_log_main_quest.dds
+    picture = GFX_pf_c_archive_site1
+}
+
+pf_c_site2_journal = {
+    situation_log_category = pf_beyond_journal
+    icon = gfx/interface/icons/situation_log/situation_log_main_quest.dds
+    picture = GFX_pf_c_archive_site2
+}
+
+pf_c_anchor_journal = {
+    situation_log_category = pf_beyond_journal
+    icon = gfx/interface/icons/situation_log/situation_log_main_quest.dds
+    picture = GFX_pf_c_anchor_engineering
+    counter = {
+        pf_c_anchor_ritual_info = { show_when_zero = no }
+        pf_c_anchor_ritual_info_menace_200 = { show_when_zero = no }
+        pf_c_anchor_ritual_info_menace_300 = { show_when_zero = no }
+        pf_c_anchor_ritual_info_menace_400 = { show_when_zero = no }
+        pf_c_anchor_ritual_info_menace_500 = { show_when_zero = no }
+        pf_c_anchor_ritual_info_menace_600 = { show_when_zero = no }
+        pf_c_anchor_ritual_info_advanced_logic_200 = { show_when_zero = no }
+        pf_c_anchor_ritual_info_advanced_logic_300 = { show_when_zero = no }
+        pf_c_anchor_ritual_info_advanced_logic_400 = { show_when_zero = no }
+        pf_c_anchor_ritual_info_advanced_logic_500 = { show_when_zero = no }
+        pf_c_anchor_ritual_info_advanced_logic_600 = { show_when_zero = no }
+        pf_c_anchor_ritual_info_feral_insight_200 = { show_when_zero = no }
+        pf_c_anchor_ritual_info_feral_insight_300 = { show_when_zero = no }
+        pf_c_anchor_ritual_info_feral_insight_400 = { show_when_zero = no }
+        pf_c_anchor_ritual_info_feral_insight_500 = { show_when_zero = no }
+        pf_c_anchor_ritual_info_feral_insight_600 = { show_when_zero = no }
+        pf_c_anchor_ritual_info_entropy_crystals_200 = { show_when_zero = no }
+        pf_c_anchor_ritual_info_entropy_crystals_300 = { show_when_zero = no }
+        pf_c_anchor_ritual_info_entropy_crystals_400 = { show_when_zero = no }
+        pf_c_anchor_ritual_info_entropy_crystals_500 = { show_when_zero = no }
+        pf_c_anchor_ritual_info_entropy_crystals_600 = { show_when_zero = no }
+    }
+}
+
+pf_c_shadow_project_journal = {
+    situation_log_category = pf_beyond_journal
+    icon = gfx/interface/icons/situation_log/situation_log_main_quest.dds
+    picture = GFX_pf_c_shadow_project
+}
+
+pf_c_shipyard_journal = {
+    situation_log_category = pf_beyond_journal
+    icon = gfx/interface/icons/situation_log/situation_log_main_quest.dds
+    picture = GFX_pf_c_archive_site1
+}
+
+pf_c_lament_journal = {
+    situation_log_category = pf_beyond_journal
+    icon = gfx/interface/icons/situation_log/situation_log_main_quest.dds
+    picture = GFX_pf_c_lament_last_act_small
+    counter = {
+        pf_c_lament_connected = {}
+        pf_c_lament_tier_00 = { show_when_zero = no }
+        pf_c_lament_tier_01 = { show_when_zero = no }
+        pf_c_lament_tier_02 = { show_when_zero = no }
+        pf_c_lament_tier_03 = { show_when_zero = no }
+        pf_c_lament_tier_04 = { show_when_zero = no }
+        pf_c_lament_tier_05 = { show_when_zero = no }
+        pf_c_lament_tier_06 = { show_when_zero = no }
+        pf_c_lament_tier_07 = { show_when_zero = no }
+        pf_c_lament_tier_08 = { show_when_zero = no }
+        pf_c_lament_tier_09 = { show_when_zero = no }
+        pf_c_lament_tier_10 = { show_when_zero = no }
+        pf_c_lament_tier_10_menace = { show_when_zero = no }
+        pf_c_lament_tier_10_advanced_logic = { show_when_zero = no }
+        pf_c_lament_tier_10_feral_insight = { show_when_zero = no }
+        pf_c_lament_tier_10_entropy_crystals = { show_when_zero = no }
+    }
+}

@@ -1,0 +1,15 @@
+component_set = { key = "WUWAMECH_ALEPH_WEAPON_SET" icon = "GFX_ship_part_perdition_beam" icon_frame = 1 }
+component_set = { key = "WUWAMECH_ALEPH_X_CANNON_SET" icon = "GFX_ship_part_arc_emitter_2" icon_frame = 1 }
+component_set = { key = "WUWAMECH_ALEPH_L_CANNON_SET" icon = "GFX_pf46_light_array" icon_frame = 1 }
+component_set = { key = "WUWAMECH_ALEPH_P_DEFENCE_SET" icon = "GFX_pf46_ancient_pd" icon_frame = 1 }
+component_set = { key = "WUWAMECH_ALEPH_REACTOR_SET" icon = "GFX_ship_part_dark_matter_power_core" icon_frame = 1 }
+component_set = { key = "WUWAMECH_ALEPH_DRIVE_SET" icon = "GFX_ship_part_psi_jump_drive_1" icon_frame = 1 }
+component_set = { key = "WUWAMECH_ALEPH_THRUSTER_SET" icon = "GFX_ship_part_thruster_5" icon_frame = 1 }
+component_set = { key = "WUWAMECH_ALEPH_SENSOR_SET" icon = "GFX_ship_part_sensor_4" icon_frame = 1 }
+component_set = { key = "WUWAMECH_ALEPH_COMPUTER_SET" icon = "GFX_ship_part_computer_line_precog" icon_frame = 1 }
+component_set = { key = "WUWAMECH_ALEPH_AURA_SET" icon = "GFX_ship_part_aura_targeting_grid" icon_frame = 1 }
+component_set = { key = "WUWAMECH_ALEPH_ARMOR_SET" icon = "GFX_ship_part_dragon_armor" icon_frame = 1 }
+component_set = { key = "WUWAMECH_ALEPH_SHIELD_SET" icon = "GFX_ship_part_dark_matter_shield" icon_frame = 1 }
+component_set = { key = "WUWAMECH_ALEPH_AUX_CONTROL_SET" icon = "GFX_ship_part_computer_line_precog" icon_frame = 1 }
+component_set = { key = "WUWAMECH_ALEPH_AUX_COOLING_SET" icon = "GFX_ship_part_computer_artillery_advanced" icon_frame = 1 }
+component_set = { key = "WUWAMECH_ALEPH_AUX_TRACKING_SET" icon = "GFX_ship_part_sensor_4" icon_frame = 1 }

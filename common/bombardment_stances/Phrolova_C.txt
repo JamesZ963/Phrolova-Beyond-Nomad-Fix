@@ -1,0 +1,11 @@
+pf_c_bubble = {
+    trigger = { pf_c_ritual_fleet = yes }
+    default = no
+    stop_when_armies_dead = no
+    stop_when_ground_combat = yes
+    accept_surrender = no
+    planet_damage = 1.0
+    army_damage = 0.25
+    kill_pop_chance = { base = 0 }
+    ai_weight = { weight = 0 }
+}

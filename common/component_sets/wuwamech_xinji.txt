@@ -1,0 +1,12 @@
+component_set = { key = "WUWAMECH_XINJI_WEAPON_SET" icon = "GFX_ship_part_perdition_beam" icon_frame = 1 }
+component_set = { key = "WUWAMECH_XINJI_REACTOR_SET" icon = "GFX_ship_part_dark_matter_power_core" icon_frame = 1 }
+component_set = { key = "WUWAMECH_XINJI_DRIVE_SET" icon = "GFX_ship_part_psi_jump_drive_1" icon_frame = 1 }
+component_set = { key = "WUWAMECH_XINJI_THRUSTER_SET" icon = "GFX_ship_part_thruster_5" icon_frame = 1 }
+component_set = { key = "WUWAMECH_XINJI_SENSOR_SET" icon = "GFX_ship_part_sensor_4" icon_frame = 1 }
+component_set = { key = "WUWAMECH_XINJI_COMPUTER_SET" icon = "GFX_ship_part_computer_line_precog" icon_frame = 1 }
+component_set = { key = "WUWAMECH_XINJI_AURA_SET" icon = "GFX_ship_part_aura_targeting_grid" icon_frame = 1 }
+component_set = { key = "WUWAMECH_XINJI_ARMOR_SET" icon = "GFX_ship_part_armor_5" icon_frame = 1 }
+component_set = { key = "WUWAMECH_XINJI_SHIELD_SET" icon = "GFX_ship_part_shield_5" icon_frame = 1 }
+component_set = { key = "WUWAMECH_XINJI_AUX_CONTROL_SET" icon = "GFX_ship_part_computer_line_precog" icon_frame = 1 }
+component_set = { key = "WUWAMECH_XINJI_AUX_COOLING_SET" icon = "GFX_ship_part_reactor_booster_3" icon_frame = 1 }
+component_set = { key = "WUWAMECH_XINJI_AUX_TRACKING_SET" icon = "GFX_ship_part_sensor_4" icon_frame = 1 }

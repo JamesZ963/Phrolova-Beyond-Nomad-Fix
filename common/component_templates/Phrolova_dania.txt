@@ -1,0 +1,22 @@
+utility_component_template = {
+    key = PF_DANIA_STAGE_SHAPE
+    size = aux
+    icon = GFX_ship_part_pf_dania_stage_shape
+    icon_frame = 1
+    power = -25
+    resources = {
+        category = ship_components
+        cost = { alloys = 25 sr_dark_matter = 2 }
+        upkeep = { energy = 0.25 sr_dark_matter = 0.02 }
+    }
+    prerequisites = { tech_pf_dania_stage_shape }
+    component_set = PF_DANIA_STAGE_SHAPE_SET
+    modifier = {
+        ship_shield_hardening_add = 0.20
+        ship_armor_hardening_add = 0.20
+        ship_disengage_chance_mult = 0.30
+        ship_experience_gain_mult = 0.50
+        ship_hull_regen_add_perc = 0.03
+    }
+    ai_weight = { weight = 0 }
+}

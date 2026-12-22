@@ -1,0 +1,7 @@
+pf_c_denia_contact = {
+    length = 1
+    icon = GFX_pf_edict_denia
+    potential = { is_ai = no pf_c_active = yes has_country_flag = pf_c_met any_owned_leader = { has_leader_flag = pf_c_denia } }
+    effect = { country_event = { id = pf_c.600 } }
+    ai_weight = { weight = 0 }
+}

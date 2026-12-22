@@ -1,0 +1,33 @@
+pf_c_site_1 = {
+    desc = pf_denia_breakdown_site_1_desc
+    picture = GFX_pf_c_archive_site1
+    stages = 3
+    weight = 0
+    potential = { exists = owner }
+    allow = { pf_c_can_excavate_residual_archive = yes }
+    visible = {
+        default_site_visible_trigger = yes
+        from = { planet = { has_planet_flag = pf_c_digsite@root } }
+    }
+    on_roll_failed = { from = { add_stage_clues = 2 } }
+    stage = { difficulty = 3 icon = GFX_archaeology_runes_E1 event = pf_c.161 }
+    stage = { difficulty = 3 icon = GFX_archaeology_runes_E2 event = pf_c.162 }
+    stage = { difficulty = 3 icon = GFX_archaeology_runes_E3 event = pf_c.163 }
+}
+
+pf_c_site_2 = {
+    desc = pf_denia_breakdown_site_2_desc
+    picture = GFX_pf_c_archive_site2
+    stages = 3
+    weight = 0
+    potential = { exists = owner }
+    allow = { pf_c_can_excavate_residual_archive = yes }
+    visible = {
+        default_site_visible_trigger = yes
+        from = { planet = { has_planet_flag = pf_c_digsite@root } }
+    }
+    on_roll_failed = { from = { add_stage_clues = 2 } }
+    stage = { difficulty = 4 icon = GFX_archaeology_runes_E1 event = pf_c.171 }
+    stage = { difficulty = 4 icon = GFX_archaeology_runes_E2 event = pf_c.172 }
+    stage = { difficulty = 4 icon = GFX_archaeology_runes_E3 event = pf_c.173 }
+}

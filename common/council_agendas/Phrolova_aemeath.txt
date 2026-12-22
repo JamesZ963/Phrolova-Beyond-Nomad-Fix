@@ -1,0 +1,22 @@
+agenda_pf_ame_rescue = {
+    agenda_cost = 7000
+    agenda_cooldown = 10800
+    potential = { pf_ame_defender_agenda_ready = yes }
+    allow = { pf_ame_defender_agenda_ready = yes }
+    modifier = { ship_speed_mult = 0.20 }
+    agenda_finish_modifier_duration = 3600
+    finish_modifier = agenda_pf_ame_rescue_finish
+}
+
+agenda_pf_ame_letters = {
+    agenda_cost = 7000
+    agenda_cooldown = 10800
+    potential = { pf_ame_will_agenda_ready = yes }
+    allow = { pf_ame_will_agenda_ready = yes }
+    modifier = {
+        shipsize_cultural_envoy_ship_speed_mult = 0.20
+        shipsize_cultural_envoy_ship_evasion_add = 10
+    }
+    agenda_finish_modifier_duration = 3600
+    finish_modifier = agenda_pf_ame_letters_finish
+}

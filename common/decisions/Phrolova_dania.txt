@@ -1,0 +1,55 @@
+decision_pf_dania_bubble_threshold = {
+    icon = decision_pf_dania_bubble_threshold
+    enactment_time = 0
+    potential = {
+        is_colony = yes
+        owner = { has_country_flag = pf_denia_bond_2 }
+        NOR = { pf_dania_has_shelter = yes pf_dania_governed_colony = yes }
+    }
+    allow = {
+        is_controlled_by = owner
+        owner = { pf_dania_shelter_capacity = yes }
+    }
+    resources = { category = decisions cost = { energy = 500 sr_dark_matter = 50 } }
+    effect = {
+        if = {
+            limit = {
+                is_controlled_by = owner
+                owner = { pf_dania_shelter_capacity = yes }
+                NOR = { pf_dania_has_shelter = yes pf_dania_governed_colony = yes }
+            }
+            pf_dania_apply_shelter = yes
+        }
+        custom_tooltip = pf_denia_shelter_upkeep
+    }
+    ai_weight = { weight = 0 }
+}
+
+decision_pf_dania_remove_shelter = {
+    icon = decision_pf_dania_bubble_threshold
+    enactment_time = 0
+    potential = {
+        pf_dania_has_paid_shelter = yes
+        NOT = { pf_dania_governed_colony = yes }
+    }
+    allow = { is_controlled_by = owner }
+    effect = {
+        custom_tooltip = pf_denia_remove_shelter_effect
+        hidden_effect = { pf_dania_remove_shelter = yes }
+    }
+    ai_weight = { weight = 0 }
+}
+
+decision_pf_dania_daylight = {
+    icon = decision_politics
+    enactment_time = 0
+    potential = { pf_solaris_owner = yes owner = { pf_dania_ending_ready = yes } }
+    allow = { pf_solaris_owner = yes }
+    effect = {
+        owner = {
+            remove_country_flag = pf_dania_birthday_away
+            country_event = { id = pf_dania.50 }
+        }
+    }
+    ai_weight = { weight = 0 }
+}

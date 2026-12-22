@@ -1,0 +1,36 @@
+decision_pf_c_sacrifice = {
+    owned_planets_only = yes
+    icon = decision_pf_c_sacrifice
+    enactment_time = 0
+    potential = { owner = { pf_c_can_sacrifice = yes } }
+    allow = {
+        custom_tooltip = { fail_text = pf_denia_breakdown_ritual_protected pf_c_ritual_target = yes }
+        custom_tooltip = { fail_text = pf_denia_breakdown_ritual_control pf_c_ritual_controls_planet = yes }
+        custom_tooltip = { fail_text = pf_denia_breakdown_ritual_pending NOT = { has_planet_flag = pf_c_ritual_pending } }
+    }
+    effect = {
+        custom_tooltip = pf_denia_breakdown_ritual_effect
+        if = { limit = { pf_c_ritual_habitat = yes } custom_tooltip = pf_denia_breakdown_ritual_habitat }
+        else_if = { limit = { is_ringworld = yes } custom_tooltip = pf_denia_breakdown_ritual_ring }
+        else_if = { limit = { is_planet_class = pc_cosmogenesis_world } custom_tooltip = pf_denia_breakdown_ritual_lathe }
+        else = { custom_tooltip = pf_denia_breakdown_ritual_surface }
+        hidden_effect = {
+            if = {
+                limit = { pf_c_ritual_target = yes pf_c_ritual_controls_planet = yes owner = { pf_c_can_sacrifice = yes } NOT = { has_planet_flag = pf_c_ritual_pending } }
+                owner = { save_event_target_as = pf_c_ritual_sponsor }
+                set_planet_flag = pf_c_ritual_own_colony
+                pf_c_inscribe_ritual = yes
+            }
+        }
+    }
+    ai_weight = { weight = 0 }
+}
+
+decision_pf_c_birthday = {
+    owned_planets_only = yes
+    icon = decision_celebration_of_ideals
+    enactment_time = 0
+    potential = { pf_c_birthday_solaris = yes owner = { pf_c_birthday_unlocked = yes } }
+    effect = { custom_tooltip = pf_denia_breakdown_birthday_decision_effect hidden_effect = { owner = { pf_c_resume_birthday = yes } } }
+    ai_weight = { weight = 0 }
+}

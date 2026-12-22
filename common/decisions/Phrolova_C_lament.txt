@@ -1,0 +1,55 @@
+decision_pf_c_local_lament = {
+    owned_planets_only = yes
+    icon = decision_pf_c_local_lament
+    enactment_time = 0
+    potential = {
+        has_building = building_pf_c_fractsidus_lab
+        owner = { has_country_flag = pf_c_site2_civic_adopted }
+    }
+    allow = {
+        pf_c_ritual_controls_planet = yes
+        custom_tooltip = { fail_text = pf_denia_breakdown_lament_require has_active_building = building_pf_c_fractsidus_lab pop_amount >= 1000 planet_devastation < 50 }
+        custom_tooltip = {
+            fail_text = pf_denia_breakdown_lament_cooldown
+            NOT = { has_planet_flag = pf_c_lament_planet_cooldown }
+            owner = { NOT = { has_country_flag = pf_c_lament_empire_cooldown } }
+        }
+    }
+    effect = {
+        custom_tooltip = pf_denia_breakdown_lament_decision_effect
+        hidden_effect = {
+            if = {
+                limit = {
+                    has_active_building = building_pf_c_fractsidus_lab
+                    pop_amount >= 1000
+                    planet_devastation < 50
+                    pf_c_ritual_controls_planet = yes
+                    NOT = { has_planet_flag = pf_c_lament_planet_cooldown }
+                    owner = { has_country_flag = pf_c_site2_civic_adopted NOT = { has_country_flag = pf_c_lament_empire_cooldown } }
+                }
+                set_timed_planet_flag = { flag = pf_c_lament_planet_cooldown days = 3600 }
+                add_planet_devastation = 35
+                pf_c_pay_populations = { AMOUNT = 500 }
+                add_modifier = { modifier = pf_c_lament_aftershock days = 1800 }
+                add_modifier = { modifier = pf_c_lament_resonance days = 1800 }
+                owner = {
+                    set_timed_country_flag = { flag = pf_c_lament_empire_cooldown days = 1080 }
+                    add_resource = { alloys = 3000 sr_dark_matter = 500 }
+                    pf_c_archive_ambition_reward = { AMOUNT = 300 }
+                    pf_c_refresh_labs = yes
+                    pf_c_refresh_dissonance = { DAYS = 360 }
+                    if = {
+                        limit = {
+                            has_country_flag = pf_c_horizon_open
+                            check_variable = { which = pf_c_horizon_points value < 200 }
+                            check_variable = { which = pf_c_local_lament_credits value < 2 }
+                        }
+                        change_variable = { which = pf_c_local_lament_credits value = 1 }
+                        pf_c_horizon_credit = { POINTS = 25 }
+                    }
+                }
+            }
+        }
+    }
+    ai_weight = { weight = 0 }
+}

@@ -1,0 +1,4 @@
+planet_pf_c_echoes = {
+    parent = planet_jobs
+    generate_mult_modifiers = { produces }
+}

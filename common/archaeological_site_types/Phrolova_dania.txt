@@ -1,0 +1,16 @@
+pf_dania_site_1 = {
+    desc = pf_denia_site_1_desc
+    picture = GFX_pf_dania_corridor_small
+    stages = 3
+    weight = 0
+    potential = { exists = owner }
+    allow = { pf_dania_can_excavate = yes }
+    visible = {
+        default_site_visible_trigger = yes
+        from = { planet = { has_planet_flag = pf_dania_site@root } }
+    }
+    on_roll_failed = { from = { add_stage_clues = 2 } }
+    stage = { difficulty = 6 icon = GFX_archaeology_runes_E1 event = pf_dania.31 }
+    stage = { difficulty = 6 icon = GFX_archaeology_runes_E2 event = pf_dania.32 }
+    stage = { difficulty = 6 icon = GFX_archaeology_runes_E3 event = pf_dania.33 }
+}

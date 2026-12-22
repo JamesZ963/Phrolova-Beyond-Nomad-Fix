@@ -1,0 +1,15 @@
+pf_dania_guide_site = {
+    situation_log_category = pf_beyond_journal
+    icon = gfx/interface/icons/situation_log/situation_log_main_quest.dds
+    picture = GFX_pf_dania_corridor_small
+}
+pf_dania_guide_rehab = {
+    situation_log_category = pf_beyond_journal
+    icon = gfx/interface/icons/situation_log/situation_log_main_quest.dds
+    picture = GFX_pf_art_denia_meet_small
+}
+pf_dania_guide_ending = {
+    situation_log_category = pf_beyond_journal
+    icon = gfx/interface/icons/situation_log/situation_log_main_quest.dds
+    picture = GFX_pf_dania_daylight_small
+}

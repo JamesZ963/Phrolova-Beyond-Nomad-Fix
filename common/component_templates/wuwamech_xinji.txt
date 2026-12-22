@@ -1,0 +1,188 @@
+weapon_component_template = {
+    key = "WUWAMECH_XINJI_WEAPON"
+    size = titanic
+    type = instant
+    icon = "GFX_ship_part_perdition_beam"
+    icon_frame = 1
+    component_set = "WUWAMECH_XINJI_WEAPON_SET"
+    potential = { is_ship_size = wuwamech_xinji }
+    slot_restriction = { wuwamech_xinji_slot }
+    firing_arc = 180
+    min_range = 0
+    use_ship_main_target = yes
+    tags = { weapon_type_energy t_slot }
+    ai_tags = { weapon_role_artillery }
+    projectile_gfx = "wuwamech_xinji_shot"
+    prio_projectile = yes
+    resources = { category = ship_components cost = { alloys = 1000 } upkeep = { energy = 2 alloys = 0 } }
+    ai_weight = { weight = 0 }
+
+    # Weapon stats (construction costs and upkeep remain in resources).
+    damage = { min = 40000.0 max = 40000.0 }
+    windup = { min = 1.5 max = 1.5 }
+    power = -500.00
+    total_fire_time = 30.0
+    range = 12
+    accuracy = 1
+    tracking = 1
+    hull_damage = 3.0
+    armor_damage = 1
+    shield_damage = 1
+    armor_penetration = 1
+    shield_penetration = 1
+    size_damage_factor = 0
+    military_power_multiplier = 1.00
+}
+
+utility_component_template = {
+    key = "WUWAMECH_XINJI_REACTOR"
+    icon = "GFX_ship_part_dark_matter_power_core"
+    icon_frame = 1
+    component_set = "WUWAMECH_XINJI_REACTOR_SET"
+    potential = { is_ship_size = wuwamech_xinji }
+    size = small
+    power = 10000
+    resources = { category = ship_components cost = { alloys = 1215 sr_dark_matter = 16 } upkeep = { energy = 5.93 alloys = 0.593 } }
+    ai_weight = { weight = 0 }
+}
+
+utility_component_template = {
+    key = "WUWAMECH_XINJI_DRIVE"
+    icon = "GFX_ship_part_psi_jump_drive_1"
+    icon_frame = 1
+    component_set = "WUWAMECH_XINJI_DRIVE_SET"
+    potential = { is_ship_size = wuwamech_xinji }
+    size = small
+    power = -30
+    ftl = yes
+    jumpdrive = yes
+    ship_modifier = { ship_disengage_opportunities_add = 2 ship_windup_mult = -0.8 ship_ftl_jumpdrive_range_mult = 0.50 }
+    ai_weight = { weight = 0 }
+}
+
+utility_component_template = {
+    key = "WUWAMECH_XINJI_THRUSTER"
+    icon = "GFX_ship_part_thruster_5"
+    icon_frame = 1
+    component_set = "WUWAMECH_XINJI_THRUSTER_SET"
+    potential = { is_ship_size = wuwamech_xinji }
+    size = small
+    power = -480
+    modifier = { ship_base_speed_mult = 1.25 ship_evasion_add = 4 }
+    ai_weight = { weight = 0 }
+}
+
+utility_component_template = {
+    key = "WUWAMECH_XINJI_SENSOR"
+    icon = "GFX_ship_part_sensor_4"
+    icon_frame = 1
+    component_set = "WUWAMECH_XINJI_SENSOR_SET"
+    potential = { is_ship_size = wuwamech_xinji }
+    size = medium
+    power = -20
+    sensor_range = 4
+    hyperlane_range = 5
+    ship_modifier = { ship_tracking_add = 15 }
+    ai_weight = { weight = 0 }
+}
+
+utility_component_template = {
+    key = "WUWAMECH_XINJI_COMPUTER"
+    icon = "GFX_ship_part_computer_line_precog"
+    icon_frame = 1
+    component_set = "WUWAMECH_XINJI_COMPUTER_SET"
+    potential = { is_ship_size = wuwamech_xinji }
+    size = small
+    power = -25
+    ship_behavior = "wuwamech_xinji_behavior"
+    upgrade_path = line
+    ship_modifier = { ship_fire_rate_mult = 0.15 ship_accuracy_add = 15 ship_tracking_add = 10 }
+    ai_weight = { weight = 0 }
+}
+
+utility_component_template = {
+    key = "WUWAMECH_XINJI_AURA"
+    icon = "GFX_ship_part_aura_targeting_grid"
+    icon_frame = 1
+    component_set = "WUWAMECH_XINJI_AURA_SET"
+    potential = { is_ship_size = wuwamech_xinji }
+    size = medium
+    power = -6297
+    hostile_aura = {
+        name = "wuwamech_xinji_combat_aura"
+        system_wide = yes
+        apply_on = ships
+        stack_info = { id = suizhe_suppression priority = 100 }
+        modifier = {
+            ship_weapon_damage = -0.25
+            ship_accuracy_mult = -0.25
+            ship_weapon_range_mult = -0.40
+            ship_disengage_chance_mult = -0.40
+        }
+    }
+    ai_weight = { weight = 0 }
+}
+
+utility_component_template = {
+    key = "WUWAMECH_XINJI_ARMOR"
+    icon = "GFX_ship_part_armor_5"
+    icon_frame = 1
+    component_set = "WUWAMECH_XINJI_ARMOR_SET"
+    potential = { is_ship_size = wuwamech_xinji }
+    size = large
+    power = 0
+    modifier = { ship_armor_add = 10000 }
+    ship_modifier = { ship_armor_hardening_add = 0.05 }
+    resources = { category = ship_components cost = { alloys = 258 } upkeep = { energy = 1.02 alloys = 0.304 } }
+    ai_weight = { weight = 0 }
+}
+
+utility_component_template = {
+    key = "WUWAMECH_XINJI_SHIELD"
+    icon = "GFX_ship_part_shield_5"
+    icon_frame = 1
+    component_set = "WUWAMECH_XINJI_SHIELD_SET"
+    potential = { is_ship_size = wuwamech_xinji }
+    size = large
+    power = -220
+    modifier = { ship_shield_add = 10000 ship_shield_regen_add_static = 8.125 }
+    ship_modifier = { ship_shield_hardening_add = 0.05 }
+    resources = { category = ship_components cost = { alloys = 170 sr_dark_matter = 1 } upkeep = { energy = 1.02 alloys = 0.304 } }
+    ai_weight = { weight = 0 }
+}
+
+utility_component_template = {
+    key = "WUWAMECH_XINJI_AUX_CONTROL"
+    icon = "GFX_ship_part_computer_line_precog"
+    icon_frame = 1
+    component_set = "WUWAMECH_XINJI_AUX_CONTROL_SET"
+    potential = { is_ship_size = wuwamech_xinji }
+    size = aux
+    power = 0
+    ship_modifier = { ship_accuracy_add = 5 }
+    ai_weight = { weight = 0 }
+}
+
+utility_component_template = {
+    key = "WUWAMECH_XINJI_AUX_COOLING"
+    icon = "GFX_ship_part_reactor_booster_3"
+    icon_frame = 1
+    component_set = "WUWAMECH_XINJI_AUX_COOLING_SET"
+    potential = { is_ship_size = wuwamech_xinji }
+    size = aux
+    power = 0
+    ship_modifier = { ship_fire_rate_mult = 0.05 }
+    ai_weight = { weight = 0 }
+}
+
+utility_component_template = {
+    key = "WUWAMECH_XINJI_AUX_TRACKING"
+    icon = "GFX_ship_part_sensor_4"
+    icon_frame = 1
+    component_set = "WUWAMECH_XINJI_AUX_TRACKING_SET"
+    potential = { is_ship_size = wuwamech_xinji }
+    size = aux
+    power = 0
+    sensor_range = 1
+    ai_weight = { weight = 0 }
+}
