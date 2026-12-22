@@ -164,7 +164,7 @@ pf_c_fund_anchor_project = {
 pf_c_install_anchor = {
     pf_find_targets = yes
     if = {
-        limit = { exists = event_target:pf_aleph_system event_target:pf_aleph_system = { is_owned_by = event_target:pf_owner } }
+        limit = { exists = event_target:pf_aleph_system event_target:pf_aleph_system = { pf_c_anchor_site_system_access = yes } }
         event_target:pf_aleph_system = {
             spawn_megastructure = {
                 type = pf_c_anchor_$STAGE$
@@ -522,7 +522,7 @@ pf_c_refresh_anchor_journal = {
             if = {
                 limit = {
                     exists = event_target:pf_aleph_system.star
-                    event_target:pf_aleph_system = { is_owned_by = event_target:pf_owner }
+                    event_target:pf_aleph_system = { pf_c_anchor_site_system_access = yes }
                 }
                 if = {
                     limit = { pf_c_anchor_one_available = yes }
