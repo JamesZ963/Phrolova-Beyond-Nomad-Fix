@@ -115,7 +115,16 @@ pf_c_can_excavate_residual_archive = {
     from = {
         planet = {
             has_planet_flag = pf_c_digsite@root.owner
-            solar_system = { is_owned_by = root.owner }
+            solar_system = {
+                OR = {
+                    is_owned_by = root.owner
+                    # Unowned system: check who owns the waystation instead.
+                    AND = {
+                        has_owner = no
+                        any_starbase_in_system = { owner = { is_same_value = root.owner } }
+                    }
+                }
+            }
         }
     }
 }
