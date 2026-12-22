@@ -1,0 +1,822 @@
+namespace = Phrolova_event
+# B线第一轮：B00-B05、莫宁通讯、三阶段调试原型。正式对白、好感与平衡数值不在此文件定稿。
+
+# ---------- B00 拆解后的资格 ----------
+country_event = {
+ id = Phrolova_event.9400
+ is_triggered_only = yes
+ title = pf_mornye_heart_legacy_title
+ desc = { trigger = { has_country_flag = pf_descent_b_redirect } text = PF_DESCENT_B_REDIRECT_DESC }
+ desc = { trigger = { NOT = { has_country_flag = pf_descent_b_redirect } } text = pf_mornye_heart_legacy_desc }
+ picture = GFX_pf_art_heart_repaired_small
+ trigger = { pf_b_eligible = yes NOR = { has_country_flag = pf_b00_done has_country_flag = pf_descent_outcome_pending } }
+ immediate = {
+  set_country_flag = pf_b00_done
+  set_timed_country_flag = { flag = pf_b01_dismantle_wait days = 360 }
+  if = { limit = { NOT = { has_modifier = pf_heart_legacy } } add_modifier = { modifier = pf_heart_legacy days = -1 } }
+  if = { limit = { has_country_flag = pf_shorekeeper_recruited } country_event = { id = Phrolova_event.9410 days = 360 } }
+  else = { set_country_flag = pf_b01_pending }
+ }
+ option = { name = PF_DESCENT_B_REDIRECT_REPLY trigger = { has_country_flag = pf_descent_b_redirect } }
+ option = { name = pf_mornye_chapter_00_0 trigger = { NOT = { has_country_flag = pf_descent_b_redirect } } }
+}
+
+# ---------- B01 极点维护信号 ----------
+country_event = {
+    id = Phrolova_event.9410
+    is_triggered_only = yes
+    title = pf_mornye_beneath_the_ice_title
+    desc = pf_mornye_beneath_the_ice_desc
+    picture = GFX_pf_art_solaris_2_small
+    trigger = {
+        has_country_flag = pf_b00_done
+        NOT = {
+            has_country_flag = pf_b01_dismantle_wait
+        }
+        has_country_flag = pf_shorekeeper_recruited
+        NOT = {
+            has_country_flag = pf_b01_started
+        }
+        NOT = {
+            has_country_flag = pf_b01_done
+        }
+    }
+    immediate = {
+        pf_create_shorekeeper = yes
+        pf_speaker_shorekeeper = yes
+        set_country_flag = pf_b01_started
+        remove_country_flag = pf_b01_pending
+        pf_b_enable_project = {
+            KEY = PF_B01_POLAR_SURVEY
+        }
+        if = {
+            limit = {
+                NOT = {
+                    has_country_flag = pf_b_polar_clock_initialized
+                }
+            }
+            set_country_flag = pf_b_polar_clock_initialized
+            set_variable = {
+                which = pf_b_polar_days
+                value = 0
+            }
+        }
+        if = {
+            limit = {
+                NOT = {
+                    has_country_flag = pf_b_polar_ticking
+                }
+            }
+            set_country_flag = pf_b_polar_ticking
+            country_event = {
+                id = Phrolova_event.9840
+                days = 1
+            }
+        }
+    }
+    event_window_type = leader_conversation
+    custom_gui = pf_scroll_dialogue_9410
+    custom_gui_option = pf_character_conversation_option
+    picture_event_data = {
+        portrait = event_target:pf_speaker
+        tooltip = no
+    }
+    option = {
+        name = pf_mornye_chapter_01_0
+    }
+}
+
+# ---------- B02 封闭舱室 ----------
+country_event = {
+ id = Phrolova_event.9411
+ is_triggered_only = yes
+ title = pf_mornye_sealed_chamber_title
+ desc = pf_mornye_sealed_chamber_desc
+ picture = GFX_pf_art_solaris_2_small
+ trigger = { has_country_flag = pf_b01_done NOT = { has_country_flag = pf_b02_done } }
+ immediate = {
+  pf_create_shorekeeper = yes
+  pf_speaker_shorekeeper = yes
+  
+ }
+
+ event_window_type = leader_conversation
+ custom_gui = pf_scroll_dialogue_9411
+ custom_gui_option = "pf_character_conversation_option"
+ picture_event_data = { portrait = event_target:pf_speaker tooltip = no }
+ option = { name = pf_mornye_chapter_02_0 }
+}
+
+# ---------- B03 安全唤醒与莫宁招募 ----------
+country_event = {
+ id = Phrolova_event.9412
+ is_triggered_only = yes
+ title = pf_mornye_before_awakening_title
+ desc = pf_mornye_before_awakening_desc
+ picture = GFX_pf_art_solaris_2_small
+ trigger = { has_country_flag = pf_b02_done NOT = { has_country_flag = pf_b03_wake_done } }
+ immediate = {
+  pf_create_shorekeeper = yes
+  pf_speaker_shorekeeper = yes
+  
+ }
+
+ event_window_type = leader_conversation
+ custom_gui = "pf_b_shorekeeper_conversation"
+ custom_gui_option = "pf_character_conversation_option"
+ picture_event_data = { portrait = event_target:pf_speaker tooltip = no }
+ option = { name = pf_mornye_chapter_03_0 }
+}
+
+country_event = {
+ id = Phrolova_event.9417
+ is_triggered_only = yes
+ title = pf_mornye_cg_meet_title
+ desc = pf_mornye_cg_meet_desc
+ picture = GFX_pf_art_morin_meet
+ trigger = {
+  has_country_flag = pf_b03_wake_done
+  NOT = {
+   has_country_flag = pf_morin_recruited
+  }
+  NOT = {
+   has_country_flag = pf_cg_morin_meet_seen
+  }
+ }
+ diplomatic = yes
+ custom_gui = pf_ui_pf_art_morin_meet
+ custom_gui_option = pf_cinematic_option
+ option = {
+  name = PF_cg_continue
+  hidden_effect = {
+   country_event = {
+    id = Phrolova_event.9413
+   }
+  }
+ }
+ immediate = {
+  set_country_flag = pf_cg_morin_meet_seen
+  set_country_flag = pf_morin_pending
+  set_country_flag = pf28_memory_seen_9417
+ }
+}
+
+country_event = {
+ id = Phrolova_event.9413
+ is_triggered_only = yes
+ title = pf_mornye_first_meeting_title
+ desc = pf_mornye_first_meeting_desc
+ picture = GFX_leader_recruitment_bg_renowned
+ trigger = { has_country_flag = pf_b03_wake_done NOT = { has_country_flag = pf_morin_recruited } }
+ immediate = { set_country_flag = pf_morin_pending remove_country_flag = pf_morin_recruit_question pf_preview_morin = yes if = { limit = { NOT = { has_country_flag = pf_morin_recruit_music_played } } play_sound = pf_theme_morin set_country_flag = pf_morin_recruit_music_played } }
+ event_window_type = leader_recruit
+ auto_opens = yes
+ show_sound = event_default
+ picture_event_data = { portrait = event_target:pf_speaker room = shroud_room }
+ option = { name = pf_mornye_recruit_detail trigger = { NOT = { has_country_flag = pf_morin_recruit_question } } response_text = pf_mornye_recruit_detail_reply is_dialog_only = yes set_country_flag = pf_morin_recruit_question }
+ option = { name = pf_mornye_recruit_world trigger = { has_country_flag = pf_morin_recruit_question } response_text = pf_mornye_recruit_world_reply is_dialog_only = yes }
+ option = { name = pf_mornye_recruit_body trigger = { has_country_flag = pf_morin_recruit_question } response_text = pf_mornye_recruit_body_reply is_dialog_only = yes }
+ option = { name = pf_mornye_recruit_back trigger = { has_country_flag = pf_morin_recruit_question } response_text = pf_mornye_recruit_back_reply is_dialog_only = yes remove_country_flag = pf_morin_recruit_question }
+ option = { name = pf_mornye_recruit_self trigger = { NOT = { has_country_flag = pf_morin_recruit_question } } response_text = pf_mornye_recruit_self_reply is_dialog_only = yes }
+ option = { name = pf_mornye_recruit_help trigger = { NOT = { has_country_flag = pf_morin_recruit_question } } response_text = pf_mornye_recruit_help_reply is_dialog_only = yes }
+ 
+ option = {
+  name = pf_mornye_chapter_03_recruit
+  tag = hire_leader
+  hidden_effect = {
+   if = {
+    limit = { NOT = { has_country_flag = pf_morin_recruited } }
+    pf_hire_companion = { PERSONA = morin FLAG = pf_morin CANDIDATE = pf_speaker }
+    if = {
+     limit = { any_owned_leader = { pf_guard_persona_morin = yes is_pool_leader = no } }
+     remove_country_flag = pf_morin_pending
+     set_country_flag = pf_morin_recruited
+     set_country_flag = pf_b03_done
+     pf_morin_recruit_timeline = yes
+     country_event = { id = Phrolova_event.9833 }
+    }
+   }
+  }
+ }
+ option = { name = pf_mornye_chapter_03_later tag = dismiss_leader hidden_effect = { set_country_flag = pf_morin_pending  country_event = { id = Phrolova_event.9833 } } }
+}
+
+# ---------- B04 碎片检验 ----------
+country_event = {
+ id = Phrolova_event.9414
+ is_triggered_only = yes
+ title = pf_mornye_core_proposal_title
+ desc = pf_mornye_core_proposal_desc
+ picture = GFX_pf_art_morin_project_small
+ trigger = { has_country_flag = pf_b04_started NOT = { has_country_flag = pf_morin_fragment_wait } NOT = { has_country_flag = pf_b04_done } NOT = { has_country_flag = pf_b04_briefing_seen } }
+ immediate = { pf_speaker_morin = yes set_country_flag = pf_b04_briefing_seen }
+
+ event_window_type = leader_conversation
+ custom_gui = pf_scroll_dialogue_9414
+ custom_gui_option = "pf_character_conversation_option"
+ picture_event_data = { portrait = event_target:pf_speaker tooltip = no }
+ option = { name = pf_mornye_chapter_04_0 hidden_effect = {
+ if = { limit = { NOT = { has_country_flag = pf_b_local_research_active } } set_country_flag = pf_b05_done set_country_flag = pf_b_local_research_active set_variable = { which = pf_b_local_days value = 0 } }
+ if = { limit = { NOT = { has_country_flag = pf_b_local_ticking } } set_country_flag = pf_b_local_ticking country_event = { id = Phrolova_event.9841 days = 30 } }
+ country_event = { id = Phrolova_event.9833 }
+} }
+}
+
+country_event = {
+ id = Phrolova_event.9415
+ is_triggered_only = yes
+ title = pf_mornye_core_recalculation_title
+ desc = pf_mornye_core_recalculation_desc
+ picture = GFX_pf_art_morin_project_small
+ trigger = { has_country_flag = pf_b04_done NOT = { has_country_flag = pf_b05_started } }
+ immediate = { pf_speaker_morin = yes }
+
+ event_window_type = leader_conversation
+ custom_gui = pf_scroll_dialogue_Phrolova_event_9415
+ custom_gui_option = "pf_character_conversation_option"
+ picture_event_data = { portrait = event_target:pf_speaker tooltip = no }
+ option = { name = pf_mornye_chapter_05_0 custom_tooltip = pf_mornye_civil_recovery_reward hidden_effect = { country_event = { id = Phrolova_event.9843 } } }
+}
+
+# ---------- B05 工程提案 ----------
+country_event = {
+ id = Phrolova_event.9416
+ is_triggered_only = yes
+ title = pf_mornye_core_briefing_title
+ desc = pf_mornye_core_briefing_desc
+ picture = GFX_pf_art_morin_project_small
+ trigger = { has_country_flag = pf_b04_done NOT = { has_country_flag = pf_b05_done } }
+ immediate = { pf_speaker_morin = yes set_country_flag = pf_b05_started }
+
+ event_window_type = leader_conversation
+ custom_gui = pf_scroll_dialogue_9416
+ custom_gui_option = "pf_character_conversation_option"
+ picture_event_data = { portrait = event_target:pf_speaker tooltip = no }
+ option = { name = pf_mornye_chapter_05_approve hidden_effect = { set_country_flag = pf_b05_done remove_country_flag = pf_b05_pending remove_country_flag = pf_b05_started pf_b_merge_local_results = yes country_event = { id = Phrolova_event.9843 days = 1 } country_event = { id = Phrolova_event.9833 } } }
+ option = { name = pf_mornye_chapter_05_hold hidden_effect = { set_country_flag = pf_b05_pending  country_event = { id = Phrolova_event.9833 } } }
+}
+
+# ---------- B06-B10 研究节点 ----------
+
+country_event = {
+ id = Phrolova_event.9419
+ is_triggered_only = yes
+ title = pf_mornye_research_station_complete_title
+ desc = pf_mornye_research_station_complete_desc
+ picture = GFX_pf_art_morin_project_small
+ trigger = { has_country_flag = pf_b06_done }
+ immediate = { pf_speaker_morin = yes }
+
+ event_window_type = leader_conversation
+ custom_gui = "pf_morin_conversation"
+ custom_gui_option = "pf_character_conversation_option"
+ picture_event_data = { portrait = event_target:pf_speaker tooltip = no }
+ option = { name = pf_mornye_continue_research hidden_effect = { country_event = { id = Phrolova_event.9433 } } }
+}
+
+country_event = {
+ id = Phrolova_event.9431
+ is_triggered_only = yes
+ title = pf_mornye_research_continuation_complete_title
+ desc = pf_mornye_research_continuation_complete_desc
+ picture = GFX_pf_art_morin_project_small
+ trigger = { has_country_flag = pf_b07_done }
+ immediate = { pf_speaker_morin = yes }
+
+ event_window_type = leader_conversation
+ custom_gui = "pf_morin_conversation"
+ custom_gui_option = "pf_character_conversation_option"
+ picture_event_data = { portrait = event_target:pf_speaker tooltip = no }
+ option = { name = pf_mornye_continue_research hidden_effect = { country_event = { id = Phrolova_event.9433 } } }
+}
+
+country_event = {
+ id = Phrolova_event.9432
+ is_triggered_only = yes
+ title = pf_mornye_core_manufacture_complete_title
+ desc = pf_mornye_core_manufacture_complete_desc
+ picture = GFX_pf_art_morin_project_small
+ trigger = { has_country_flag = pf_b08_done }
+ immediate = { pf_speaker_morin = yes }
+
+ event_window_type = leader_conversation
+ custom_gui = "pf_morin_conversation"
+ custom_gui_option = "pf_character_conversation_option"
+ picture_event_data = { portrait = event_target:pf_speaker tooltip = no }
+ option = { name = pf_mornye_continue_research hidden_effect = { country_event = { id = Phrolova_event.9433 } } }
+}
+
+country_event = {
+ id = Phrolova_event.9434
+ is_triggered_only = yes
+ title = pf_mornye_unrecorded_reply_complete_title
+ desc = pf_mornye_unrecorded_reply_complete_desc
+ picture = GFX_pf_art_morin_record
+ diplomatic = yes
+ custom_gui = pf_ui_pf_art_morin_record
+ custom_gui_option = pf_cinematic_option
+ trigger = {
+  has_country_flag = pf_b09_done
+ }
+ option = {
+  name = pf_mornye_continue_research
+  custom_tooltip = pf_mornye_civil_tunnel_reward
+  hidden_effect = {
+   country_event = {
+    id = Phrolova_event.9435
+   }
+  }
+ }
+ immediate = {
+  set_country_flag = pf_b_record_cg_seen
+  set_country_flag = pf28_memory_seen_9434
+ }
+}
+
+country_event = {
+ id = Phrolova_event.9435
+ is_triggered_only = yes
+ title = pf_mornye_core_blueprint_complete_title
+ desc = pf_mornye_core_blueprint_complete_desc
+ picture = GFX_pf_art_morin_project_small
+ trigger = { has_country_flag = pf_b10_done }
+ immediate = { pf_speaker_morin = yes }
+
+ event_window_type = leader_conversation
+ custom_gui = pf_scroll_dialogue_9435
+ custom_gui_option = "pf_character_conversation_option"
+ picture_event_data = { portrait = event_target:pf_speaker tooltip = no }
+ option = { name = pf_mornye_continue_research hidden_effect = { country_event = { id = Phrolova_event.9833 } } }
+}
+
+country_event = {
+ id = Phrolova_event.9436
+ is_triggered_only = yes
+ title = pf_mornye_unrecorded_reply_site_title
+ desc = pf_mornye_unrecorded_reply_site_desc
+ picture = GFX_pf_art_mystery_small
+ option = { name = pf_mornye_unrecorded_reply_site_option }
+}
+
+fleet_event = {
+ id = Phrolova_event.9475
+ is_triggered_only = yes
+ hide_window = yes
+ trigger = {
+  owner = { has_country_flag = pf_aleph_created has_country_flag = pf_b_aleph_created_by_b NOT = { has_country_flag = pf_b_aleph_entered } }
+  solar_system = { has_star_flag = pf_aleph@root.owner }
+ }
+ immediate = { owner = { set_country_flag = pf_b_aleph_entered country_event = { id = Phrolova_event.9476 } } }
+}
+
+country_event = {
+ id = Phrolova_event.9476
+ is_triggered_only = yes
+ event_window_type = leader_conversation
+ title = pf_mornye_unrecorded_reply_first_entry_title
+ desc = pf_mornye_unrecorded_reply_first_entry_desc
+ picture = GFX_pf_art_morin_project_small
+ immediate = { pf_speaker_morin = yes }
+
+ custom_gui = "pf_morin_conversation"
+ custom_gui_option = "pf_character_conversation_option"
+ picture_event_data = { portrait = event_target:pf_speaker tooltip = no }
+ option = { name = pf_mornye_unrecorded_reply_first_entry_option }
+}
+
+country_event = {
+ id = Phrolova_event.9433
+ is_triggered_only = yes
+ title = pf_mornye_research_status_title
+ picture = GFX_pf_art_morin_project_small
+ desc = { trigger = { has_country_flag = pf_b09_started NOT = { has_country_flag = pf_b09_done } } text = pf_mornye_research_status_b09_run }
+ desc = { trigger = { has_country_flag = pf_b07_done has_country_flag = pf_b08_done NOT = { has_country_flag = pf_b09_started } NOT = { has_country_flag = pf_b09_done } } text = pf_mornye_research_status_b09_ready }
+ desc = { trigger = { has_country_flag = pf_b06_done NOT = { has_country_flag = pf_b09_done } } text = pf_mornye_research_status_b06 }
+ desc = { trigger = { has_country_flag = pf_b09_done NOT = { has_country_flag = pf_b10_done } } text = pf_mornye_research_status_b09 }
+ desc = { trigger = { has_country_flag = pf_b10_done } text = pf_mornye_research_status_b10 }
+ immediate = { pf_speaker_morin = yes }
+
+ event_window_type = leader_conversation
+ custom_gui = "pf_morin_conversation"
+ custom_gui_option = "pf_character_conversation_option"
+ picture_event_data = { portrait = event_target:pf_speaker tooltip = no }
+ option = { name = PF_close
+
+ }
+}
+
+# ---------- 三阶段调试原型完成 ----------
+country_event = {
+ id = Phrolova_event.9420
+ is_triggered_only = yes
+ title = pf_mornye_core_structure_title
+ desc = pf_mornye_core_structure_desc
+ picture = GFX_pf_art_morin_project_small
+ trigger = { has_country_flag = pf_b_forge_stage_1 NOT = { has_country_flag = pf_b_forge_stage_2 } }
+ immediate = { pf_speaker_morin = yes }
+
+ event_window_type = leader_conversation
+ custom_gui = pf_scroll_dialogue_9420
+ custom_gui_option = "pf_character_conversation_option"
+ picture_event_data = { portrait = event_target:pf_speaker tooltip = no }
+ option = { name = pf_mornye_stage_1_0 custom_tooltip = pf_mornye_civil_trial_reward hidden_effect = { country_event = { id = Phrolova_event.9455 } } }
+}
+
+country_event = {
+ id = Phrolova_event.9421
+ is_triggered_only = yes
+ title = pf_mornye_core_light_title
+ desc = pf_mornye_core_light_desc
+ picture = GFX_pf_art_morin_project_small
+ trigger = { has_country_flag = pf_b_forge_stage_2 NOT = { has_country_flag = pf_b_forge_stage_3 } }
+ immediate = { pf_speaker_morin = yes }
+
+ event_window_type = leader_conversation
+ custom_gui = pf_scroll_dialogue_9421
+ custom_gui_option = "pf_character_conversation_option"
+ picture_event_data = { portrait = event_target:pf_speaker tooltip = no }
+ option = { name = pf_mornye_stage_2_0 custom_tooltip = pf_mornye_civil_forge_reward if = { limit = { has_country_flag = pf_b14_done } custom_tooltip = pf_mornye_civil_strong_reward } }
+}
+
+country_event = {
+ id = Phrolova_event.9422
+ is_triggered_only = yes
+ title = pf_mornye_departure_title
+ desc = pf_mornye_departure_desc
+ picture = GFX_pf_art_morin_forge_small
+ trigger = { has_country_flag = pf_b_forge_stage_3 }
+ immediate = { pf_speaker_morin = yes set_country_flag = pf_b16_completion_seen }
+
+ event_window_type = leader_conversation
+ custom_gui = pf_scroll_dialogue_9422
+ custom_gui_option = "pf_character_conversation_option"
+ picture_event_data = { portrait = event_target:pf_speaker tooltip = no }
+ option = { name = pf_mornye_stage_3_0 custom_tooltip = pf_mornye_dingjie_available hidden_effect = { set_country_flag = pf_b_dingjie_confirmed country_event = { id = Phrolova_event.9472 } } }
+ 
+}
+
+# ---------- 莫宁单实例修复 ----------
+country_event = {
+ id = Phrolova_event.9430
+ is_triggered_only = yes
+ hide_window = yes
+ immediate = {
+  country_event = {
+   id = Phrolova_event.11100
+  }
+ }
+}
+
+# ---------- 调试菜单 ----------
+country_event = {
+ id = Phrolova_event.9440
+ is_triggered_only = yes
+ title = pf_mornye_debug_core_title
+ desc = pf_mornye_debug_core_desc
+ picture = Phrolova_events_yansuan
+ option = {
+  name = pf_mornye_dbg_setup
+  hidden_effect = {
+   pf_b_debug_setup = yes
+  }
+ 
+ 
+
+ tooltip = {
+  custom_tooltip = pf_mornye_res_energy_100000_minerals_100000_alloys_100000
+ }
+}
+ option = {
+  name = pf_mornye_dbg_stage_1
+  trigger = {
+   NOT = {
+    has_country_flag = pf_b_forge_stage_1
+   }
+   NOT = {
+    has_country_flag = pf_b_forge_stage_1_started
+   }
+  }
+  allow = {
+   pf_b_has_solaris = yes
+   custom_tooltip = {
+    fail_text = pf_mornye_need_materials
+    pf_b_can_pay_stage_1 = yes
+   }
+  }
+  hidden_effect = {
+   pf_b_forge_pay_1 = yes
+   pf_b_forge_start_1 = yes
+   country_event = {
+    id = Phrolova_event.9833
+   }
+  }
+ }
+ option = {
+  name = pf_mornye_dbg_stage_2
+  trigger = {
+   has_country_flag = pf_b_forge_stage_1
+   NOT = {
+    has_country_flag = pf_b_forge_stage_2
+   }
+   NOT = {
+    has_country_flag = pf_b_forge_stage_2_started
+   }
+  }
+  allow = {
+   pf_b_has_solaris = yes
+   custom_tooltip = {
+    fail_text = pf_mornye_need_materials
+    pf_b_can_pay_stage_2 = yes
+   }
+  }
+  hidden_effect = {
+   pf_b_forge_pay_2 = yes
+   pf_b_forge_start_2 = yes
+   country_event = {
+    id = Phrolova_event.9833
+   }
+  }
+ }
+ option = {
+  name = pf_mornye_dbg_stage_3
+  trigger = {
+   has_country_flag = pf_b_forge_stage_2
+   NOT = {
+    has_country_flag = pf_b_forge_stage_3
+   }
+   NOT = {
+    has_country_flag = pf_b_forge_stage_3_started
+   }
+  }
+  allow = {
+   pf_b_has_solaris = yes
+   custom_tooltip = {
+    fail_text = pf_mornye_need_materials
+    pf_b_can_pay_stage_3 = yes
+   }
+  }
+  hidden_effect = {
+   pf_b_forge_pay_3 = yes
+   pf_b_forge_start_3 = yes
+   country_event = {
+    id = Phrolova_event.9833
+   }
+  }
+ }
+ option = {
+  name = pf_mornye_dbg_wave_1
+  trigger = {
+   has_country_flag = pf_b_forge_stage_1
+  }
+  hidden_effect = {
+   pf_b11_spawn_raid = yes
+  }
+ }
+ option = {
+  name = pf_mornye_dbg_wave_2
+  trigger = {
+   has_country_flag = pf_b_forge_stage_2
+  }
+  hidden_effect = {
+   pf_b15_spawn_raid = yes
+  }
+ }
+ option = {
+  name = pf_mornye_dbg_grant
+  hidden_effect = {
+   add_resource = {
+    energy = @pf_b_debug_energy
+    minerals = @pf_b_debug_minerals
+    alloys = @pf_b_debug_alloys
+   }
+  }
+ 
+ 
+
+ tooltip = {
+  custom_tooltip = pf_mornye_res_energy_100000_minerals_100000_alloys_100000
+ }
+}
+ option = {
+  name = pf_mornye_dbg_reset
+  hidden_effect = {
+   pf_b_debug_reset = yes
+  }
+ }
+ option = {
+  name = pf_mornye_dbg_status
+  hidden_effect = {
+   country_event = {
+    id = Phrolova_event.9801
+   }
+  }
+ }
+ option = {
+  name = PF_close
+ }
+ option = {
+  name = PF_debug_back
+  hidden_effect = {
+   country_event = {
+    id = Phrolova_event.12204
+   }
+  }
+ }
+}
+
+# ---------- 莫宁通讯 ----------
+country_event = {
+ id = Phrolova_event.9800
+ is_triggered_only = yes
+ trigger = {
+  has_country_flag = pf_morin_recruited
+ }
+ title = pf_mornye_edict_contact
+ desc = pf_mornye_contact_desc
+ picture = GFX_leader_recruitment_bg_renowned
+ event_window_type = leader_conversation
+ custom_gui = pf_morin_contact_menu
+ custom_gui_option = pf_contact_menu_option
+ picture_event_data = {
+  portrait = event_target:pf_speaker
+  tooltip = no
+ }
+ immediate = {
+  pf_guard_all_leaders = yes
+  pf_speaker_morin = yes
+ }
+ option = {
+  name = PF_CONTACT_CHAT
+  hidden_effect = {
+   country_event = {
+    id = Phrolova_event.9809
+   }
+  }
+ }
+ option = {
+  name = PF_CONTACT_APPEARANCE
+  hidden_effect = {
+   country_event = {
+    id = Phrolova_event.11081
+   }
+  }
+ }
+ option = {
+  name = PF_CONTACT_BYE
+ }
+}
+
+country_event = {
+ id = Phrolova_event.9809
+ is_triggered_only = yes
+ trigger = {
+  has_country_flag = pf_morin_recruited
+ }
+ title = pf_mornye_chat_title
+ desc = pf_mornye_chat_desc
+ picture = GFX_leader_recruitment_bg_renowned
+ immediate = {
+  pf_speaker_morin = yes
+ }
+ event_window_type = leader_conversation
+ custom_gui = pf_morin_contact_menu
+ custom_gui_option = pf_contact_menu_option
+ picture_event_data = {
+  portrait = event_target:pf_speaker
+  tooltip = no
+ }
+ option = {
+  name = pf_mornye_contact_self
+  hidden_effect = {
+   country_event = {
+    id = Phrolova_event.11080
+   }
+  }
+ }
+ option = {
+  name = PF_CONTACT_MEMORIES
+  hidden_effect = {
+   country_event = {
+    id = Phrolova_event.11340
+   }
+  }
+ }
+ option = {
+  name = pf_mornye_class_ask
+  trigger = {
+   has_country_flag = pf_morin_bond_1
+  }
+  hidden_effect = {
+   country_event = {
+    id = Phrolova_event.9811
+   }
+  }
+ }
+ option = {
+  name = pf_mornye_pin_ask
+  trigger = {
+   has_country_flag = pf_morin_bond_3
+  }
+  hidden_effect = {
+   country_event = {
+    id = Phrolova_event.9812
+   }
+  }
+ }
+ option = {
+  name = pf_mornye_morin_solaris
+  hidden_effect = {
+   country_event = {
+    id = Phrolova_event.9802
+   }
+  }
+ }
+ option = {
+  name = pf_mornye_post_progress
+  trigger = {
+   has_country_flag = pf_b21_done
+  }
+  hidden_effect = {
+   country_event = {
+    id = Phrolova_event.9483
+   }
+  }
+ }
+ option = {
+  name = pf_mornye_back
+  hidden_effect = {
+   country_event = {
+    id = Phrolova_event.9800
+   }
+  }
+ }
+}
+
+country_event = {
+ id = Phrolova_event.9801
+ is_triggered_only = yes
+ title = pf_mornye_topic_core_progress_title
+ picture = GFX_pf_art_morin_project_small
+ desc = { trigger = { OR = { has_country_flag = pf_b_forge_stage_1 has_country_flag = pf_b_forge_stage_2 has_country_flag = pf_b_forge_stage_3 } NOT = { pf_b_has_solaris = yes } } text = pf_mornye_status_forge_paused }
+ desc = { trigger = { OR = { has_country_flag = pf_b_forge_stage_1 has_country_flag = pf_b_forge_stage_2 has_country_flag = pf_b_forge_stage_3 } pf_b_has_solaris = yes NOT = { pf_b_forge_has_any = yes } pf_b_forge_any_in_system = yes } text = pf_mornye_status_forge_blocked }
+ desc = { trigger = { has_country_flag = pf_b_forge_stage_3 } text = pf_mornye_status_stage_3 }
+ desc = { trigger = { has_country_flag = pf_b_forge_stage_3_started NOT = { has_country_flag = pf_b_forge_stage_3 } } text = pf_mornye_status_stage_3_run }
+ desc = { trigger = { has_country_flag = pf_b_forge_stage_2 NOT = { has_country_flag = pf_b_forge_stage_3 } } text = pf_mornye_status_stage_2 }
+ desc = { trigger = { has_country_flag = pf_b_forge_stage_2_started NOT = { has_country_flag = pf_b_forge_stage_2 } } text = pf_mornye_status_stage_2_run }
+ desc = { trigger = { has_country_flag = pf_b_forge_stage_1 NOT = { has_country_flag = pf_b_forge_stage_2 } } text = pf_mornye_status_stage_1 }
+ desc = { trigger = { has_country_flag = pf_b_forge_stage_1_started NOT = { has_country_flag = pf_b_forge_stage_1 } } text = pf_mornye_status_stage_1_run }
+ desc = { trigger = { has_country_flag = pf_b10_done NOT = { has_country_flag = pf_b_forge_stage_1_started } NOT = { has_country_flag = pf_b_forge_stage_1 } } text = pf_mornye_status_b10_ready }
+ desc = { trigger = { has_country_flag = pf_b09_done NOT = { has_country_flag = pf_b10_done } } text = pf_mornye_status_b09 }
+ desc = { trigger = { has_country_flag = pf_b09_started NOT = { has_country_flag = pf_b09_done } } text = pf_mornye_status_b09_started }
+ desc = { trigger = { has_country_flag = pf_b07_done has_country_flag = pf_b08_done NOT = { has_country_flag = pf_b09_started } NOT = { has_country_flag = pf_b09_done } } text = pf_mornye_status_b09_ready }
+ desc = { trigger = { has_country_flag = pf_b06_done NOT = { has_country_flag = pf_b09_done } } text = pf_mornye_status_b06 }
+ desc = { trigger = { has_country_flag = pf_b06_started NOT = { has_country_flag = pf_b06_done } } text = pf_mornye_status_b06_run }
+ desc = { trigger = { has_country_flag = pf_b05_done NOT = { has_country_flag = pf_b06_started } NOT = { has_country_flag = pf_b06_done } NOT = { has_country_flag = pf_b_forge_stage_1_started } NOT = { has_country_flag = pf_b_forge_stage_1 } } text = pf_mornye_status_b05 }
+ desc = { trigger = { has_country_flag = pf_b05_pending } text = pf_mornye_status_b05_pending }
+ desc = { trigger = { NOT = { has_country_flag = pf_b05_done } NOT = { has_country_flag = pf_b05_pending } } text = pf_mornye_status_early }
+ immediate = { pf_speaker_morin = yes }
+
+ event_window_type = leader_conversation
+ custom_gui = "pf_morin_conversation"
+ custom_gui_option = "pf_character_conversation_option"
+ picture_event_data = { portrait = event_target:pf_speaker tooltip = no }
+ option = { name = pf_mornye_back
+
+ hidden_effect = { country_event = { id = Phrolova_event.9800 } } }
+ option = { name = pf_mornye_investigate_research trigger = { has_country_flag = pf_b06_done } hidden_effect = { country_event = { id = Phrolova_event.9433 } } }
+ option = { name = pf_mornye_reopen_b05 trigger = { has_country_flag = pf_b05_pending } hidden_effect = { remove_country_flag = pf_b05_pending country_event = { id = Phrolova_event.9416 } } }
+}
+
+country_event = {
+ id = Phrolova_event.9802
+ is_triggered_only = yes
+ title = pf_mornye_topic_solaris_title
+ desc = pf_mornye_topic_solaris_desc
+ picture = GFX_pf_art_morin_project_small
+ immediate = { pf_speaker_morin = yes }
+
+ event_window_type = leader_conversation
+ custom_gui = pf_scroll_dialogue_9802
+ custom_gui_option = "pf_character_conversation_option"
+ picture_event_data = { portrait = event_target:pf_speaker tooltip = no }
+ option = { name = pf_mornye_back hidden_effect = { country_event = { id = Phrolova_event.9809 } } }
+}
+
+
+
+
+
+
+
+
+
+
+
+# ---------- 每月B线驱动 ----------
+country_event = {
+ id = Phrolova_event.9401
+ is_triggered_only = yes
+ hide_window = yes
+ trigger = { is_ai = no }
+ immediate = { pf_b_monthly = yes }
+}

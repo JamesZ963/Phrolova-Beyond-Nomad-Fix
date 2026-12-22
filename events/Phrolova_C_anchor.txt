@@ -1,0 +1,121 @@
+namespace = pf_c
+
+country_event = {
+    id = pf_c.205
+    is_triggered_only = yes
+    title = pf_denia_breakdown_anchor_control_title
+    desc = pf_denia_breakdown_anchor_control_desc
+    picture = GFX_pf_c_anchor_engineering
+    trigger = { pf_c_active = yes }
+    option = {
+        name = PF_DESCENT_RECORD
+    }
+}
+
+country_event = {
+    id = pf_c.210
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_anchor_first_ring_title
+    desc = pf_denia_breakdown_scene_anchor_first_ring_desc
+    picture = GFX_pf_c_anchor_engineering
+    option = { name = PF_DESCENT_RECORD custom_tooltip = pf_denia_breakdown_anchor_ack_1 }
+}
+
+country_event = {
+    id = pf_c.220
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_anchor_echo_title
+    desc = pf_denia_breakdown_scene_anchor_echo_desc
+    picture = GFX_pf_c_anchor_engineering
+    option = { name = PF_DESCENT_RECORD custom_tooltip = pf_denia_breakdown_anchor_ack_2 }
+}
+
+country_event = {
+    id = pf_c.230
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_anchor_axis_title
+    desc = pf_denia_breakdown_scene_anchor_axis_desc
+    picture = GFX_pf_c_anchor_engineering
+    option = { name = PF_DESCENT_RECORD custom_tooltip = pf_denia_breakdown_anchor_ack_3 }
+}
+country_event = {
+    id = pf_c.240
+    is_triggered_only = yes
+    title = pf_denia_breakdown_anchor_constant_title
+    desc = pf_denia_breakdown_anchor_constant_desc
+    picture = GFX_pf_c_anchor_engineering
+    trigger = { has_country_flag = pf_c_anchor_calibrated }
+    option = { name = PF_DESCENT_RECORD custom_tooltip = pf_denia_breakdown_anchor_ack_zero }
+}
+
+country_event = {
+    id = pf_c.250
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_shadow_first_recall_title
+    desc = pf_denia_breakdown_scene_shadow_first_recall_desc
+    picture = GFX_pf_c_anchor_engineering
+    option = { name = PF_DESCENT_RECORD }
+}
+country_event = {
+    id = pf_c.260
+    is_triggered_only = yes
+    title = pf_denia_breakdown_resonance_title
+    desc = { trigger = { pf24_nemesis_resonance = yes } text = pf_denia_breakdown_scene_resonance_nemesis_desc }
+    desc = { trigger = { pf24_cosmogenesis_resonance = yes } text = pf_denia_breakdown_scene_resonance_cosmogenesis_desc }
+    desc = { trigger = { pf24_behemoth_resonance = yes } text = pf_denia_breakdown_scene_resonance_behemoth_desc }
+    desc = { trigger = { pf30_hyperthermia_resonance = yes } text = pf_denia_breakdown_scene_resonance_dendro_desc }
+    picture = GFX_pf_c_anchor_engineering
+    option = { name = PF_DESCENT_RECORD }
+}
+# Keep the old delayed event valid for saves with it already queued.
+country_event = {
+    id = pf_c.500
+    hide_window = yes
+    is_triggered_only = yes
+    trigger = { has_country_flag = pf_c_ending_wait }
+    immediate = { pf_c_update_anchor = yes }
+}
+
+country_event = {
+    id = pf_c.502
+    hide_window = yes
+    is_triggered_only = yes
+    trigger = { has_country_flag = pf_c_invitation_scheduled }
+    immediate = {
+        remove_country_flag = pf_c_invitation_scheduled
+        set_country_flag = pf_c_invitation_delay_elapsed
+        pf_c_update_birthday_invitation = yes
+    }
+}
+country_event = {
+    id = pf_c.501
+    is_triggered_only = yes
+    trigger = {
+        has_country_flag = pf_c_invitation_delay_elapsed
+        NOT = { has_country_flag = pf_c_ending_ready }
+        any_owned_planet = { pf_c_birthday_solaris = yes }
+    }
+    title = pf_denia_breakdown_scene_birthday_invitation_title
+    desc = pf_denia_breakdown_scene_birthday_invitation_desc
+    picture = GFX_pf_c_before_door_small
+    immediate = { set_country_flag = pf_c_ending_ready }
+    option = {
+        name = PF_DESCENT_RECORD
+        if = {
+            limit = {
+                pf_c_birthday_unlocked = yes
+                any_owned_planet = { pf_c_birthday_solaris = yes }
+            }
+            custom_tooltip = pf_denia_breakdown_birthday_invite
+        }
+    }
+}
+
+country_event = {
+    id = pf_c.251
+    is_triggered_only = yes
+    title = pf_denia_breakdown_shadow_loss_title
+    desc = pf_denia_breakdown_scene_shadow_first_loss_desc
+    picture = GFX_pf_c_anchor_engineering
+    option = { name = PF_DESCENT_RECORD }
+}

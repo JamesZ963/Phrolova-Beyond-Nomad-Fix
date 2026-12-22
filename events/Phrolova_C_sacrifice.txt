@@ -1,0 +1,144 @@
+namespace = pf_c
+
+# The daily callback is attributed to a country. Verify the actor and all fleet requirements together.
+planet_event = {
+    id = pf_c.300
+    hide_window = yes
+    is_triggered_only = yes
+    trigger = {
+        from? = { pf_c_can_sacrifice = yes }
+        pf_c_ritual_colony = yes
+        planet_devastation >= 20
+        NOT = { has_planet_flag = pf_c_ritual_pending }
+        has_orbital_bombardment_stance = pf_c_bubble
+        owner = { is_at_war_with = from }
+        any_fleet_in_orbit = {
+            owner = { is_same_value = from }
+            uses_orbital_bombardment_stance = pf_c_bubble
+            pf_c_ritual_fleet = yes
+        }
+    }
+    immediate = {
+        from = { save_event_target_as = pf_c_ritual_sponsor }
+        pf_c_inscribe_ritual = yes
+    }
+}
+
+# The sponsor is carried by this delayed event chain. Clear reservation before applying destructive effects.
+planet_event = {
+    id = pf_c.320
+    hide_window = yes
+    is_triggered_only = yes
+    trigger = { has_planet_flag = pf_c_ritual_pending }
+    immediate = {
+        remove_planet_flag = pf_c_ritual_pending
+        remove_modifier = pf_c_void_contract
+        if = {
+            limit = {
+                pf_c_ritual_colony = yes
+                event_target:pf_c_ritual_sponsor = { pf_c_can_finish_sacrifice = yes }
+                NAND = {
+                    is_capital = yes
+                    owner = { is_same_value = event_target:pf_c_ritual_sponsor }
+                }
+                OR = {
+                    AND = {
+                        has_planet_flag = pf_c_ritual_own_colony
+                        owner = { is_same_value = event_target:pf_c_ritual_sponsor }
+                        controller = { is_same_value = event_target:pf_c_ritual_sponsor }
+                    }
+                    AND = {
+                        NOT = { has_planet_flag = pf_c_ritual_own_colony }
+                        OR = {
+                            controller = { is_same_value = event_target:pf_c_ritual_sponsor }
+                            AND = {
+                                controller = { is_same_value = root.owner }
+                                owner = { is_at_war_with = event_target:pf_c_ritual_sponsor }
+                            }
+                        }
+                    }
+                }
+            }
+            pf_c_settle_ritual = yes
+        }
+        else = {
+            remove_planet_flag = pf_c_ritual_own_colony
+            if = { limit = { exists = event_target:pf_c_ritual_sponsor } event_target:pf_c_ritual_sponsor = { country_event = { id = pf_c.321 } } }
+        }
+    }
+}
+
+country_event = {
+    id = pf_c.321
+    is_triggered_only = yes
+    title = pf_denia_breakdown_ritual_cancel_title
+    desc = pf_denia_breakdown_ritual_cancel_desc
+    picture = GFX_pf_art_mystery_small
+    option = { name = PF_DESCENT_RECORD }
+}
+country_event = {
+    id = pf_c.322
+    is_triggered_only = yes
+    title = pf_denia_breakdown_ritual_first_title
+    desc = {
+        trigger = { has_country_flag = pf_c_first_ritual_owned }
+        text = pf_denia_breakdown_scene_blockade_desc
+    }
+    desc = {
+        trigger = { NOT = { has_country_flag = pf_c_first_ritual_owned } }
+        text = pf_denia_breakdown_scene_orbital_echo_desc
+    }
+    picture = GFX_pf_art_mystery_small
+    option = { name = PF_DESCENT_RECORD }
+}
+country_event = {
+    id = pf_c.323
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_lost_starlight_title
+    desc = {
+        trigger = { has_country_flag = pf_c_first_ritual_habitat }
+        text = pf_denia_breakdown_scene_return_habitat_desc
+    }
+    desc = {
+        trigger = { has_country_flag = pf_c_first_ritual_construct NOT = { has_country_flag = pf_c_first_ritual_habitat } }
+        text = pf_denia_breakdown_ritual_first_construct_desc
+    }
+    desc = {
+        trigger = { NOR = { has_country_flag = pf_c_first_ritual_habitat has_country_flag = pf_c_first_ritual_construct } }
+        text = pf_denia_breakdown_scene_return_colony_desc
+    }
+    picture = GFX_pf_art_mystery_small
+    option = { name = PF_DESCENT_RECORD }
+}
+country_event = {
+    id = pf_c.324
+    is_triggered_only = yes
+    title = pf_denia_breakdown_ritual_construct_title
+    desc = pf_denia_breakdown_ritual_first_construct_desc
+    picture = GFX_pf_art_mystery_small
+    option = { name = PF_DESCENT_RECORD }
+}
+country_event = {
+    id = pf_c.325
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_own_roster_title
+    desc = pf_denia_breakdown_scene_own_roster_desc
+    picture = GFX_pf_art_mystery_small
+    option = { name = PF_DESCENT_RECORD }
+}
+country_event = {
+    id = pf_c.326
+    is_triggered_only = yes
+    title = pf_denia_breakdown_ritual_construct_title
+    desc = pf_denia_breakdown_scene_folded_habitat_desc
+    picture = GFX_pf_art_mystery_small
+    option = { name = PF_DESCENT_RECORD }
+}
+country_event = {
+    id = pf_c.327
+    is_triggered_only = yes
+    title = pf_denia_breakdown_ritual_construct_title
+    desc = pf_denia_breakdown_scene_folded_ringworld_desc
+    picture = GFX_pf_art_mystery_small
+    option = { name = PF_DESCENT_RECORD }
+}

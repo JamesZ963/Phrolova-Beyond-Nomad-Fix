@@ -1,0 +1,81 @@
+namespace = pf_c
+ship_event = {
+    id = pf_c.270
+    hide_window = yes
+    is_triggered_only = yes
+    trigger = {
+        owner = { has_technology = tech_pf_c_shipyard }
+        is_ship_class = shipclass_military
+        NOR = { is_ship_size = wuwamech_aleph has_ship_flag = pf_c_yard_stamped }
+        from? = { solar_system = { starbase = { has_starbase_building = sb_pf_c_reckless_shipyard } } }
+    }
+    immediate = {
+        set_ship_flag = pf_c_yard_stamped
+        if = {
+            limit = { OR = { is_ship_size = corvette is_ship_size = small_ship_fallen_empire is_ship_size = frigate is_ship_size = destroyer } }
+            add_modifier = { modifier = pf_c_stripped_light days = -1 }
+            if = {
+                limit = { owner = { check_variable = { which = pf_c_lab_count value >= 3 } } }
+                add_modifier = { modifier = pf_c_stripped_penetration days = -1 }
+            }
+        }
+        else_if = {
+            limit = { OR = { is_ship_size = mauler_stage_1 is_ship_size = mauler_stage_2 is_ship_size = mauler_stage_3 } }
+            add_modifier = { modifier = pf_c_stripped_bio days = -1 }
+        }
+        else = { add_modifier = { modifier = pf_c_stripped_heavy days = -1 } }
+    }
+}
+country_event = {
+    id = pf_c.271
+    hide_window = yes
+    is_triggered_only = yes
+    trigger = {
+        has_country_flag = pf_c_site2_civic_adopted
+        from? = { NOT = { is_same_value = root } }
+        exists = fromfromfrom
+        fromfrom? = { is_ship_class = shipclass_military OR = { is_ship_size = corvette is_ship_size = frigate is_ship_size = destroyer is_ship_size = cruiser is_ship_size = battleship is_ship_size = titan } }
+    }
+    immediate = {
+        pf_c_refresh_labs = yes
+        if = { limit = { fromfrom = { is_ship_size = corvette } } pf_c_recover_wreck = { BASE = 140 SIZE = 1 } }
+        else_if = { limit = { fromfrom = { is_ship_size = frigate } } pf_c_recover_wreck = { BASE = 140 SIZE = 1 } }
+        else_if = { limit = { fromfrom = { is_ship_size = destroyer } } pf_c_recover_wreck = { BASE = 280 SIZE = 2 } }
+        else_if = { limit = { fromfrom = { is_ship_size = cruiser } } pf_c_recover_wreck = { BASE = 550 SIZE = 4 } }
+        else_if = { limit = { fromfrom = { is_ship_size = battleship } } pf_c_recover_wreck = { BASE = 1100 SIZE = 8 } }
+        else_if = { limit = { fromfrom = { is_ship_size = titan } } pf_c_recover_wreck = { BASE = 2200 SIZE = 16 } }
+    }
+}
+country_event = {
+    id = pf_c.182
+    is_triggered_only = yes
+    title = pf_denia_breakdown_arch_reopen_title
+    desc = pf_denia_breakdown_arch_reopen_reply
+    picture = GFX_pf_c_archive_feedback2
+    option = { name = pf_denia_breakdown_site_report_ack }
+}
+
+country_event = {
+    id = pf_c.272
+    hide_window = yes
+    is_triggered_only = yes
+    trigger = { has_country_flag = pf_c_site1_resolved }
+    immediate = {
+        if = { limit = { NOT = { has_technology = tech_pf_c_shipyard } } give_technology = { tech = tech_pf_c_shipyard message = no } }
+        pf_c_refresh_shipyard_journal = yes
+        if = {
+            limit = { has_country_flag = pf_c_site1_lab_adopted NOT = { has_technology = tech_pf_c_laboratory } }
+            pf_c_adopt_lab = yes
+        }
+        if = {
+            limit = {
+                has_country_flag = pf_c_site2_civic_adopted
+                NOR = { has_valid_civic = civic_pf_c_lament has_valid_civic = civic_pf_c_lament_hive has_valid_civic = civic_pf_c_lament_machine }
+                NOT = { has_country_flag = pf_c_military_civic_migrated }
+            }
+            set_country_flag = pf_c_military_civic_migrated
+            pf_c_adopt_lament_civic = yes
+        }
+        pf_c_refresh_labs = yes
+    }
+}

@@ -1,0 +1,75 @@
+namespace = pf_c
+
+country_event = {
+    id = pf_c.135
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_faded_album_title
+    desc = pf_denia_breakdown_scene_faded_album_desc
+    picture = GFX_pf_c_anchor_engineering
+    trigger = { pf_c_active = yes }
+    immediate = { remove_country_flag = pf_c_album_pending }
+    option = { name = PF_DESCENT_RECORD }
+    after = { pf_c_update_stages = yes }
+}
+country_event = {
+    id = pf_c.141
+    is_triggered_only = yes
+    title = pf_denia_breakdown_phrolova_update
+    desc = pf_denia_breakdown_scene_phrolova_message_desc
+    picture = Phrolova_events_yansuan
+    diplomatic = yes
+    event_window_type = leader_conversation
+    custom_gui = pf_phrolova_conversation
+    custom_gui_option = pf_character_conversation_option
+    picture_event_data = { portrait = event_target:pf_speaker tooltip = no }
+    trigger = { pf_c_active = yes has_Phrolova_leader = yes }
+    immediate = { pf_speaker_phrolova = yes }
+    option = { name = PF_DESCENT_RECORD }
+}
+country_event = {
+    id = pf_c.700
+    is_triggered_only = yes
+    trigger = { pf_c_active = yes }
+    title = pf_denia_breakdown_scene_empty_census_title
+    desc = pf_denia_breakdown_scene_empty_census_desc
+    picture = GFX_pf_art_mystery_small
+    option = { name = pf_denia_breakdown_census_keep add_resource = { unity = 500 } }
+    option = { name = pf_denia_breakdown_census_study add_resource = { physics_research = 500 } }
+}
+country_event = {
+    id = pf_c.701
+    is_triggered_only = yes
+    trigger = { pf_c_active = yes pf_c_has_solaris_for_birthday = yes }
+    title = pf_denia_breakdown_scene_theater_title
+    desc = pf_denia_breakdown_scene_theater_desc
+    picture = GFX_pf_c_before_door_small
+    option = { name = PF_DESCENT_RECORD }
+}
+country_event = {
+    id = pf_c.702
+    is_triggered_only = yes
+    trigger = { pf_c_active = yes }
+    title = pf_denia_breakdown_scene_shorekeeper_chart_title
+    desc = pf_denia_breakdown_scene_shorekeeper_chart_desc
+    picture = GFX_pf_c_far_shore_watch
+    option = { name = PF_DESCENT_RECORD }
+}
+country_event = {
+    id = pf_c.703
+    is_triggered_only = yes
+    trigger = { pf_c_active = yes }
+    title = pf_denia_breakdown_scene_resonance_afterimage_title
+    desc = pf_denia_breakdown_scene_resonance_afterimage_desc
+    picture = GFX_pf_c_shadow_project
+    option = { name = PF_DESCENT_RECORD }
+}
+
+country_event = {
+    id = pf_c.125
+    is_triggered_only = yes
+    title = pf_denia_breakdown_scene_horizon_boundary_title
+    desc = pf_denia_breakdown_scene_horizon_boundary_desc
+    picture = GFX_pf_c_shadow_project
+    trigger = { pf_c_active = yes }
+    option = { name = PF_DESCENT_RECORD }
+}

@@ -1,0 +1,34 @@
+namespace = pf_project_recovery
+
+event = {
+    id = pf_project_recovery.1
+    is_triggered_only = yes
+    hide_window = yes
+    immediate = {
+        every_playable_country = {
+            limit = { is_ai = no }
+            if = {
+                limit = { has_country_flag = pf_ame_secret_started }
+                pf_open_ame_secret = yes
+            }
+            if = {
+                limit = { has_country_flag = pf_ame_frequency_paid }
+                pf_open_ame_frequency = yes
+            }
+            if = {
+                limit = { has_country_flag = pf_aemeath_recruited has_country_flag = pf075_ame_clock }
+                pf075_open_prepare = yes
+                pf075_open_restart = yes
+                pf075_find_wreck = yes
+                if = {
+                    limit = { pf40_rebuild_eligible = yes NOT = { has_special_project = PF_AMX_REBUILD } }
+                    pf075_suizhe_maintenance = yes
+                }
+            }
+            if = {
+                limit = { NOT = { has_special_project = PF_B09_TUNNEL } }
+                pf_b09_resume = yes
+            }
+        }
+    }
+}

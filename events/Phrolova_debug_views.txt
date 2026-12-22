@@ -1,0 +1,811 @@
+namespace = Phrolova_event
+
+namespace = pf_debug_view
+
+country_event = {
+ id = pf_debug_view.1001
+ is_triggered_only = yes
+ title = pf_phrolova_cg_meet_title
+ picture = GFX_pf_art_phrolova_meet
+ diplomatic = yes
+ custom_gui = pf_ui_pf_art_phrolova_meet
+ custom_gui_option = pf_cinematic_option
+ desc = pf_phrolova_cg_meet_desc
+ option = { name = PF_cg_continue hidden_effect = { country_event = { id = Phrolova_event.12920 } } }
+ option = { name = PF_debug_back hidden_effect = { country_event = { id = Phrolova_event.12920 } } }
+}
+
+country_event = {
+ id = pf_debug_view.1002
+ is_triggered_only = yes
+ title = pf_phrolova_recruit_title
+ picture = GFX_leader_recruitment_bg_renowned
+ event_window_type = leader_recruit
+ picture_event_data = { portrait = event_target:pf_speaker room = shroud_room }
+ desc = pf_phrolova_recruit_desc
+ immediate = { pf_preview_phrolova = yes }
+ option = { name = pf_phrolova_branch response_text = pf_phrolova_branch_reply is_dialog_only = yes }
+ option = { name = pf_phrolova_branch_0 response_text = pf_phrolova_branch_0_reply is_dialog_only = yes }
+ option = { name = pf_phrolova_branch_1 response_text = pf_phrolova_branch_1_reply is_dialog_only = yes }
+ option = { name = pf_phrolova_branch_back response_text = pf_phrolova_branch_back_reply is_dialog_only = yes }
+ option = { name = pf_phrolova_q0 response_text = pf_phrolova_q0_reply is_dialog_only = yes }
+ option = { name = pf_phrolova_q1 response_text = pf_phrolova_q1_reply is_dialog_only = yes }
+ option = { name = pf_phrolova_q2 response_text = pf_phrolova_q2_reply is_dialog_only = yes }
+ option = { name = PF_recruit hidden_effect = { country_event = { id = Phrolova_event.12921 } } }
+ option = { name = PF_debug_back tag = dismiss_leader hidden_effect = { country_event = { id = Phrolova_event.12921 } } }
+}
+
+country_event = {
+ id = pf_debug_view.1003
+ is_triggered_only = yes
+ title = pf_phrolova_solaris_echoes_title
+ picture = GFX_leader_recruitment_bg_renowned
+ diplomatic = yes
+ event_window_type = leader_conversation
+ custom_gui_option = pf_character_conversation_option
+ picture_event_data = {
+  portrait = event_target:pf_speaker
+  tooltip = no
+ }
+ custom_gui = pf_scroll_dialogue_310
+ desc = pf_phrolova_solaris_echoes_desc
+ immediate = { pf_speaker_phrolova = yes }
+ option = { name = PF_full_310_0 hidden_effect = { country_event = { id = Phrolova_event.12921 } } }
+ option = { name = PF_debug_back hidden_effect = { country_event = { id = Phrolova_event.12921 } } }
+}
+
+country_event = {
+ id = pf_debug_view.1004
+ is_triggered_only = yes
+ title = pf_phrolova_solaris_arrival_title
+ picture = GFX_pf17_solaris
+ diplomatic = yes
+ custom_gui = pf_cinematic_solaris
+ custom_gui_option = pf_cinematic_option
+ desc = pf_phrolova_solaris_arrival_desc
+ option = { name = PF_full_311_0 hidden_effect = { country_event = { id = Phrolova_event.12921 } } }
+ option = { name = PF_debug_back hidden_effect = { country_event = { id = Phrolova_event.12921 } } }
+}
+
+country_event = {
+ id = pf_debug_view.1005
+ is_triggered_only = yes
+ title = pf_phrolova_home_title
+ diplomatic = yes
+ picture = GFX_pf_art_075_phrolova_home
+ custom_gui = pf_ui_pf_art_075_phrolova_home
+ custom_gui_option = pf_cinematic_option
+ desc = pf_phrolova_home_desc
+ option = { name = PF075_CONTINUE hidden_effect = { country_event = { id = Phrolova_event.12920 } } }
+ option = { name = PF_debug_back hidden_effect = { country_event = { id = Phrolova_event.12920 } } }
+}
+
+country_event = {
+ id = pf_debug_view.1006
+ is_triggered_only = yes
+ title = pf_phrolova_reserved_seat_title
+ picture = GFX_leader_recruitment_bg_renowned
+ diplomatic = yes
+ event_window_type = leader_conversation
+ custom_gui_option = pf_character_conversation_option
+ picture_event_data = {
+  portrait = event_target:pf_speaker
+  tooltip = no
+ }
+ custom_gui = pf_scroll_dialogue_234
+ desc = pf_phrolova_reserved_seat_desc
+ immediate = { pf_speaker_phrolova = yes }
+ option = { name = PF_bond_4_a hidden_effect = { country_event = { id = Phrolova_event.12921 } } }
+ option = { name = PF_debug_back hidden_effect = { country_event = { id = Phrolova_event.12921 } } }
+}
+
+country_event = {
+ id = pf_debug_view.1007
+ is_triggered_only = yes
+ title = pf_phrolova_relic_requiem_title
+ picture = GFX_leader_recruitment_bg_renowned
+ diplomatic = yes
+ event_window_type = leader_conversation
+ custom_gui_option = pf_character_conversation_option
+ picture_event_data = {
+  portrait = event_target:pf_speaker
+  tooltip = no
+ }
+ custom_gui = pf_scroll_dialogue_332
+ desc = pf_phrolova_relic_requiem_desc
+ immediate = { pf_speaker_phrolova = yes }
+ option = { name = PF_full_332_0 hidden_effect = { country_event = { id = Phrolova_event.12921 } } }
+ option = { name = PF_debug_back hidden_effect = { country_event = { id = Phrolova_event.12921 } } }
+}
+
+country_event = {
+ id = pf_debug_view.1008
+ is_triggered_only = yes
+ title = PF17_1780_title
+ picture = GFX_pf_art_relic_1780
+ diplomatic = yes
+ custom_gui = pf_ui_pf_art_relic_1780
+ custom_gui_option = pf_cinematic_option
+ desc = PF17_1780_desc
+ option = { name = PF17_oblivion_display_reply hidden_effect = { country_event = { id = Phrolova_event.12921 } } }
+ option = { name = PF_debug_back hidden_effect = { country_event = { id = Phrolova_event.12921 } } }
+}
+
+country_event = {
+ id = pf_debug_view.1009
+ is_triggered_only = yes
+ title = pf_phrolova_grand_title
+ diplomatic = yes
+ picture = GFX_pf_art_075_phrolova_grand
+ custom_gui = pf_ui_pf_art_075_phrolova_grand
+ custom_gui_option = pf_cinematic_option
+ desc = pf_phrolova_grand_desc
+ option = { name = PF075_CONTINUE hidden_effect = { country_event = { id = Phrolova_event.12920 } } }
+ option = { name = PF_debug_back hidden_effect = { country_event = { id = Phrolova_event.12920 } } }
+}
+
+country_event = {
+ id = pf_debug_view.1010
+ is_triggered_only = yes
+ title = pf_phrolova_finale_title
+ picture = GFX_leader_recruitment_bg_renowned
+ diplomatic = yes
+ event_window_type = leader_conversation
+ custom_gui_option = pf_character_conversation_option
+ picture_event_data = {
+  portrait = event_target:pf_speaker
+  tooltip = no
+ }
+ custom_gui = pf_scroll_dialogue_235
+ desc = pf_phrolova_finale_desc
+ immediate = { pf_speaker_phrolova = yes }
+ option = { name = PF_bond_5_a hidden_effect = { country_event = { id = Phrolova_event.12921 } } }
+ option = { name = PF_debug_back hidden_effect = { country_event = { id = Phrolova_event.12921 } } }
+}
+
+country_event = {
+ id = pf_debug_view.1101
+ is_triggered_only = yes
+ title = pf_denia_cg_meet_title
+ picture = GFX_pf_art_denia_meet
+ diplomatic = yes
+ custom_gui = pf_ui_pf_art_denia_meet
+ custom_gui_option = pf_cinematic_option
+ desc = pf_denia_cg_meet_desc
+ option = { name = PF_cg_continue hidden_effect = { country_event = { id = Phrolova_event.12922 } } }
+ option = { name = PF_debug_back hidden_effect = { country_event = { id = Phrolova_event.12922 } } }
+}
+
+country_event = {
+ id = pf_debug_view.1102
+ is_triggered_only = yes
+ title = pf_denia_recruit_title
+ picture = GFX_leader_recruitment_bg_renowned
+ event_window_type = leader_recruit
+ picture_event_data = { portrait = event_target:pf_speaker room = shroud_room }
+ desc = pf_denia_recruit_desc
+ immediate = { pf_preview_denia = yes }
+ option = { name = pf_denia_branch response_text = pf_denia_branch_reply is_dialog_only = yes }
+ option = { name = pf_denia_branch_0 response_text = pf_denia_branch_0_reply is_dialog_only = yes }
+ option = { name = pf_denia_branch_1 response_text = pf_denia_branch_1_reply is_dialog_only = yes }
+ option = { name = pf_denia_branch_back response_text = pf_denia_branch_back_reply is_dialog_only = yes }
+ option = { name = pf_denia_q0 response_text = pf_denia_q0_reply is_dialog_only = yes }
+ option = { name = pf_denia_q1 response_text = pf_denia_q1_reply is_dialog_only = yes }
+ option = { name = pf_denia_q2 response_text = pf_denia_q2_reply is_dialog_only = yes }
+ option = { name = pf_denia_b_recruit_question response_text = pf_denia_b_recruit_reply is_dialog_only = yes }
+ option = { name = PF_full_700_0 hidden_effect = { country_event = { id = Phrolova_event.12923 } } }
+ option = { name = PF_debug_back tag = dismiss_leader hidden_effect = { country_event = { id = Phrolova_event.12923 } } }
+}
+
+country_event = {
+ id = pf_debug_view.1103
+ is_triggered_only = yes
+ title = pf_denia_bond
+ picture = GFX_leader_recruitment_bg_renowned
+ event_window_type = leader_conversation
+ custom_gui_option = pf_character_conversation_option
+ picture_event_data = {
+		portrait = event_target:pf_speaker
+		tooltip = no
+	}
+ custom_gui = pf_scroll_dialogue_11561
+ desc = pf_denia_bond_1_desc
+ immediate = { pf_speaker_denia = yes }
+ option = { name = PF17_listen hidden_effect = { country_event = { id = Phrolova_event.12923 } } }
+ option = { name = PF_debug_back hidden_effect = { country_event = { id = Phrolova_event.12923 } } }
+}
+
+country_event = {
+ id = pf_debug_view.1104
+ is_triggered_only = yes
+ title = pf_denia_cg_memory_title
+ picture = GFX_pf_art_denia_memory
+ diplomatic = yes
+ custom_gui = pf_ui_pf_art_denia_memory
+ custom_gui_option = pf_cinematic_option
+ desc = pf_denia_cg_memory_desc
+ option = { name = PF_cg_continue hidden_effect = { country_event = { id = Phrolova_event.12922 } } }
+ option = { name = PF_debug_back hidden_effect = { country_event = { id = Phrolova_event.12922 } } }
+}
+
+country_event = {
+ id = pf_debug_view.1105
+ is_triggered_only = yes
+ title = pf_denia_bond
+ picture = GFX_leader_recruitment_bg_renowned
+ event_window_type = leader_conversation
+ custom_gui_option = pf_character_conversation_option
+ picture_event_data = {
+		portrait = event_target:pf_speaker
+		tooltip = no
+	}
+ custom_gui = pf_scroll_dialogue_11562
+ desc = pf_denia_bond_2_desc
+ immediate = { pf_speaker_denia = yes }
+ option = { name = PF17_listen hidden_effect = { country_event = { id = Phrolova_event.12923 } } }
+ option = { name = PF_debug_back hidden_effect = { country_event = { id = Phrolova_event.12923 } } }
+}
+
+country_event = {
+ id = pf_debug_view.1106
+ is_triggered_only = yes
+ title = pf_denia_bond
+ picture = GFX_leader_recruitment_bg_renowned
+ event_window_type = leader_conversation
+ custom_gui_option = pf_character_conversation_option
+ picture_event_data = {
+		portrait = event_target:pf_speaker
+		tooltip = no
+	}
+ custom_gui = pf_scroll_dialogue_11563
+ desc = pf_denia_bond_3_desc
+ immediate = { pf_speaker_denia = yes }
+ option = { name = PF17_listen hidden_effect = { country_event = { id = Phrolova_event.12923 } } }
+ option = { name = PF_debug_back hidden_effect = { country_event = { id = Phrolova_event.12923 } } }
+}
+
+country_event = {
+ id = pf_debug_view.1107
+ is_triggered_only = yes
+ title = pf_denia_excavation_reflection_title
+ picture = GFX_pf_dania_reflection
+ diplomatic = yes
+ custom_gui = pf_ui_pf_dania_reflection
+ custom_gui_option = pf_cinematic_option
+ desc = pf_denia_excavation_reflection_cg_desc
+ option = { name = PF_MEMORY_BACK hidden_effect = { country_event = { id = Phrolova_event.12922 } } }
+ option = { name = PF_debug_back hidden_effect = { country_event = { id = Phrolova_event.12922 } } }
+}
+
+country_event = {
+ id = pf_debug_view.1108
+ is_triggered_only = yes
+ title = pf_denia_finale_title
+ picture = GFX_pf_dania_daylight
+ diplomatic = yes
+ custom_gui = pf_ui_pf_dania_daylight
+ custom_gui_option = pf_cinematic_option
+ desc = pf_denia_finale_a
+ option = { name = PF_MEMORY_BACK hidden_effect = { country_event = { id = Phrolova_event.12922 } } }
+ option = { name = PF_debug_back hidden_effect = { country_event = { id = Phrolova_event.12922 } } }
+}
+
+country_event = {
+ id = pf_debug_view.1109
+ is_triggered_only = yes
+ title = pf_denia_r_mended_doll
+ picture = GFX_pf_dania_doll_display
+ diplomatic = yes
+ custom_gui = pf_ui_pf_dania_doll_display
+ custom_gui_option = pf_cinematic_option
+ desc = pf_denia_r_mended_doll_desc
+ option = { name = pf_denia_relic_mended_doll_ok hidden_effect = { country_event = { id = Phrolova_event.12923 } } }
+ option = { name = PF_debug_back hidden_effect = { country_event = { id = Phrolova_event.12923 } } }
+}
+
+country_event = {
+ id = pf_debug_view.1201
+ is_triggered_only = yes
+ title = pf_shorekeeper_cg_meet_title
+ picture = GFX_pf_art_shorekeeper_meet
+ diplomatic = yes
+ custom_gui = pf_ui_pf_art_shorekeeper_meet
+ custom_gui_option = pf_cinematic_option
+ desc = pf_shorekeeper_cg_meet_desc
+ option = { name = PF_cg_continue hidden_effect = { country_event = { id = Phrolova_event.12924 } } }
+ option = { name = PF_debug_back hidden_effect = { country_event = { id = Phrolova_event.12924 } } }
+}
+
+country_event = {
+ id = pf_debug_view.1202
+ is_triggered_only = yes
+ title = pf_shorekeeper_recruit_title
+ picture = GFX_leader_recruitment_bg_renowned
+ event_window_type = leader_recruit
+ picture_event_data = { portrait = event_target:pf_speaker room = shroud_room }
+ desc = pf_shorekeeper_recruit_desc
+ immediate = { pf_preview_shorekeeper = yes }
+ option = { name = pf_shorekeeper_branch response_text = pf_shorekeeper_branch_reply is_dialog_only = yes }
+ option = { name = pf_shorekeeper_branch_0 response_text = pf_shorekeeper_branch_0_reply is_dialog_only = yes }
+ option = { name = pf_shorekeeper_branch_1 response_text = pf_shorekeeper_branch_1_reply is_dialog_only = yes }
+ option = { name = pf_shorekeeper_branch_back response_text = pf_shorekeeper_branch_back_reply is_dialog_only = yes }
+ option = { name = pf_shorekeeper_q0 response_text = pf_shorekeeper_q0_reply is_dialog_only = yes }
+ option = { name = pf_shorekeeper_q1 response_text = pf_shorekeeper_q1_reply is_dialog_only = yes }
+ option = { name = pf_shorekeeper_q2 response_text = pf_shorekeeper_q2_reply is_dialog_only = yes }
+ option = { name = PF_full_800_0 hidden_effect = { country_event = { id = Phrolova_event.12925 } } }
+ option = { name = PF_debug_back tag = dismiss_leader hidden_effect = { country_event = { id = Phrolova_event.12925 } } }
+}
+
+country_event = {
+ id = pf_debug_view.1203
+ is_triggered_only = yes
+ title = pf_shorekeeper_activation_title
+ picture = GFX_pf_sk_activation
+ diplomatic = yes
+ custom_gui = pf_ui_pf_sk_activation
+ custom_gui_option = pf_cinematic_option
+ desc = pf_shorekeeper_activation_desc
+ option = { name = pf_shorekeeper_activation_reply hidden_effect = { country_event = { id = Phrolova_event.12924 } } }
+ option = { name = PF_debug_back hidden_effect = { country_event = { id = Phrolova_event.12924 } } }
+}
+
+country_event = {
+ id = pf_debug_view.1204
+ is_triggered_only = yes
+ title = pf_shorekeeper_highest_title
+ picture = GFX_pf_sk_highest
+ diplomatic = yes
+ custom_gui = pf_ui_pf_sk_highest
+ custom_gui_option = pf_cinematic_option
+ desc = pf_shorekeeper_highest_desc
+ option = { name = pf_shorekeeper_highest_reply hidden_effect = { country_event = { id = Phrolova_event.12924 } } }
+ option = { name = PF_debug_back hidden_effect = { country_event = { id = Phrolova_event.12924 } } }
+}
+
+country_event = {
+ id = pf_debug_view.1301
+ is_triggered_only = yes
+ title = pf_aemeath_recruit_title
+ picture = GFX_leader_recruitment_bg_renowned
+ event_window_type = leader_recruit
+ picture_event_data = {
+        portrait = event_target:pf_speaker
+        room = shroud_room
+    }
+ desc = pf_aemeath_recruit_desc
+ immediate = { pf_preview_aemeath = yes event_target:pf_speaker = { change_leader_portrait = PF_aemeath_recruit } }
+ option = { name = pf_aemeath_branch response_text = pf_aemeath_branch_reply is_dialog_only = yes }
+ option = { name = pf_aemeath_branch_0 response_text = pf_aemeath_branch_0_reply is_dialog_only = yes }
+ option = { name = pf_aemeath_branch_1 response_text = pf_aemeath_branch_1_reply is_dialog_only = yes }
+ option = { name = pf_aemeath_branch_back response_text = pf_aemeath_branch_back_reply is_dialog_only = yes }
+ option = { name = pf_aemeath_q0 response_text = pf_aemeath_q0_reply is_dialog_only = yes }
+ option = { name = pf_aemeath_q1 response_text = pf_aemeath_q1_reply is_dialog_only = yes }
+ option = { name = pf_aemeath_q2 response_text = pf_aemeath_q2_reply is_dialog_only = yes }
+ option = { name = pf_aemeath_recruit hidden_effect = { country_event = { id = Phrolova_event.12927 } } }
+ option = { name = PF_debug_back tag = dismiss_leader hidden_effect = { country_event = { id = Phrolova_event.12927 } } }
+}
+
+country_event = {
+ id = pf_debug_view.1302
+ is_triggered_only = yes
+ title = pf_aemeath_edict_contact
+ picture = GFX_leader_recruitment_bg_renowned
+ diplomatic = yes
+ event_window_type = leader_conversation
+ custom_gui = pf_aemeath_contact_menu
+ custom_gui_option = pf_contact_menu_option
+ picture_event_data = {
+  portrait = event_target:pf_speaker
+  tooltip = no
+ }
+ desc = pf_aemeath_contact_desc_event_916
+ immediate = { pf_speaker_aemeath = yes }
+ option = { name = PF_CONTACT_CHAT hidden_effect = { country_event = { id = Phrolova_event.12927 } } }
+ option = { name = PF_CONTACT_APPEARANCE hidden_effect = { country_event = { id = Phrolova_event.12927 } } }
+ option = { name = PF_CONTACT_BYE hidden_effect = { country_event = { id = Phrolova_event.12927 } } }
+ option = { name = PF_debug_back hidden_effect = { country_event = { id = Phrolova_event.12927 } } }
+}
+
+country_event = {
+ id = pf_debug_view.1303
+ is_triggered_only = yes
+ title = pf_aemeath_name
+ picture = GFX_leader_recruitment_bg_renowned
+ diplomatic = yes
+ event_window_type = leader_conversation
+ custom_gui = pf_aemeath_contact_menu
+ custom_gui_option = pf_contact_menu_option
+ picture_event_data = {
+  portrait = event_target:pf_speaker
+  tooltip = no
+ }
+ desc = PF_TX28_1740_PF17_chat_intro
+ immediate = { pf_speaker_aemeath = yes }
+ option = { name = pf_aemeath_contact_q0 hidden_effect = { country_event = { id = Phrolova_event.12927 } } }
+ option = { name = PF_CONTACT_MEMORIES hidden_effect = { country_event = { id = Phrolova_event.12927 } } }
+ option = { name = pf_aemeath_ambition_topic hidden_effect = { country_event = { id = Phrolova_event.12927 } } }
+ option = { name = pf_aemeath_contact_q1 hidden_effect = { country_event = { id = Phrolova_event.12927 } } }
+ option = { name = pf_aemeath_topic0 hidden_effect = { country_event = { id = Phrolova_event.12927 } } }
+ option = { name = pf_aemeath_topic1 hidden_effect = { country_event = { id = Phrolova_event.12927 } } }
+ option = { name = pf_aemeath_topic2 hidden_effect = { country_event = { id = Phrolova_event.12927 } } }
+ option = { name = pf_aemeath_topic3 hidden_effect = { country_event = { id = Phrolova_event.12927 } } }
+ option = { name = pf_aemeath_topic4 hidden_effect = { country_event = { id = Phrolova_event.12927 } } }
+ option = { name = pf_aemeath_pending hidden_effect = { country_event = { id = Phrolova_event.12927 } } }
+ option = { name = pf_aemeath_launch_reply hidden_effect = { country_event = { id = Phrolova_event.12927 } } }
+ option = { name = pf_aemeath_rebuild_reply hidden_effect = { country_event = { id = Phrolova_event.12927 } } }
+ option = { name = pf_aemeath_choice_resume hidden_effect = { country_event = { id = Phrolova_event.12927 } } }
+ option = { name = PF_debug_back hidden_effect = { country_event = { id = Phrolova_event.12927 } } }
+}
+
+country_event = {
+ id = pf_debug_view.1304
+ is_triggered_only = yes
+ title = pf_aemeath_name
+ picture = GFX_leader_recruitment_bg_renowned
+ diplomatic = yes
+ event_window_type = leader_conversation
+ custom_gui = pf_aemeath_contact_menu
+ custom_gui_option = "pf_contact_menu_option"
+ picture_event_data = { portrait = event_target:pf_speaker tooltip = no }
+ desc = PF_TX28_1760_PF17_chat_intro
+ immediate = { pf_speaker_aemeath = yes }
+ option = { name = pf_aemeath_skin_0 hidden_effect = { country_event = { id = Phrolova_event.12927 } } }
+ option = { name = pf_aemeath_skin_1 hidden_effect = { country_event = { id = Phrolova_event.12927 } } }
+ option = { name = pf_aemeath_skin_2 hidden_effect = { country_event = { id = Phrolova_event.12927 } } }
+ option = { name = PF_debug_back hidden_effect = { country_event = { id = Phrolova_event.12927 } } }
+}
+
+country_event = {
+ id = pf_debug_view.1305
+ is_triggered_only = yes
+ title = pf_aemeath_appointment_1_title
+ picture = GFX_leader_recruitment_bg_renowned
+ diplomatic = yes
+ event_window_type = leader_conversation
+ custom_gui = pf_scroll_dialogue_910
+ custom_gui_option = pf_character_conversation_option
+ picture_event_data = {
+  portrait = event_target:pf_speaker
+  tooltip = no
+ }
+ desc = pf_aemeath_appointment_1_desc
+ immediate = { pf_speaker_aemeath = yes }
+ option = { name = pf_aemeath_interaction_1_0 hidden_effect = { country_event = { id = Phrolova_event.12927 } } }
+ option = { name = pf_aemeath_interaction_1_1 hidden_effect = { country_event = { id = Phrolova_event.12927 } } }
+ option = { name = PF_debug_back hidden_effect = { country_event = { id = Phrolova_event.12927 } } }
+}
+
+country_event = {
+ id = pf_debug_view.1306
+ is_triggered_only = yes
+ title = pf_aemeath_appointment_2_title
+ picture = GFX_leader_recruitment_bg_renowned
+ diplomatic = yes
+ event_window_type = leader_conversation
+ custom_gui = pf_scroll_dialogue_911
+ custom_gui_option = pf_character_conversation_option
+ picture_event_data = {
+  portrait = event_target:pf_speaker
+  tooltip = no
+ }
+ desc = pf_aemeath_appointment_2_desc
+ immediate = { pf_speaker_aemeath = yes }
+ option = { name = pf_aemeath_interaction_2_0 hidden_effect = { country_event = { id = Phrolova_event.12927 } } }
+ option = { name = pf_aemeath_interaction_2_1 hidden_effect = { country_event = { id = Phrolova_event.12927 } } }
+ option = { name = PF_debug_back hidden_effect = { country_event = { id = Phrolova_event.12927 } } }
+}
+
+country_event = {
+ id = pf_debug_view.1307
+ is_triggered_only = yes
+ title = pf_aemeath_appointment_3_title
+ picture = GFX_leader_recruitment_bg_renowned
+ diplomatic = yes
+ event_window_type = leader_conversation
+ custom_gui = pf_scroll_dialogue_912
+ custom_gui_option = pf_character_conversation_option
+ picture_event_data = {
+  portrait = event_target:pf_speaker
+  tooltip = no
+ }
+ desc = pf_aemeath_appointment_3_desc
+ immediate = { pf_speaker_aemeath = yes }
+ option = { name = pf_aemeath_interaction_3_0 hidden_effect = { country_event = { id = Phrolova_event.12930 } } }
+ option = { name = pf_aemeath_interaction_3_1 hidden_effect = { country_event = { id = Phrolova_event.12930 } } }
+ option = { name = PF_debug_back hidden_effect = { country_event = { id = Phrolova_event.12930 } } }
+}
+
+country_event = {
+ id = pf_debug_view.1308
+ is_triggered_only = yes
+ title = pf_aemeath_appointment_4_title
+ picture = GFX_leader_recruitment_bg_renowned
+ diplomatic = yes
+ event_window_type = leader_conversation
+ custom_gui = pf_scroll_dialogue_913
+ custom_gui_option = pf_character_conversation_option
+ picture_event_data = {
+  portrait = event_target:pf_speaker
+  tooltip = no
+ }
+ desc = pf_aemeath_appointment_4_desc
+ immediate = { pf_speaker_aemeath = yes }
+ option = { name = pf_aemeath_interaction_4_0 hidden_effect = { country_event = { id = Phrolova_event.12930 } } }
+ option = { name = pf_aemeath_interaction_4_1 hidden_effect = { country_event = { id = Phrolova_event.12930 } } }
+ option = { name = PF_debug_back hidden_effect = { country_event = { id = Phrolova_event.12930 } } }
+}
+
+country_event = {
+ id = pf_debug_view.1401
+ is_triggered_only = yes
+ title = pf_mornye_cg_meet_title
+ picture = GFX_pf_art_morin_meet
+ diplomatic = yes
+ custom_gui = pf_ui_pf_art_morin_meet
+ custom_gui_option = pf_cinematic_option
+ desc = pf_mornye_cg_meet_desc
+ option = { name = PF_cg_continue hidden_effect = { country_event = { id = Phrolova_event.12928 } } }
+ option = { name = PF_debug_back hidden_effect = { country_event = { id = Phrolova_event.12928 } } }
+}
+
+country_event = {
+ id = pf_debug_view.1402
+ is_triggered_only = yes
+ title = pf_mornye_unrecorded_reply_complete_title
+ picture = GFX_pf_art_morin_record
+ diplomatic = yes
+ custom_gui = pf_ui_pf_art_morin_record
+ custom_gui_option = pf_cinematic_option
+ desc = pf_mornye_unrecorded_reply_complete_desc
+ option = { name = pf_mornye_continue_research hidden_effect = { country_event = { id = Phrolova_event.12928 } } }
+ option = { name = PF_debug_back hidden_effect = { country_event = { id = Phrolova_event.12928 } } }
+}
+
+country_event = {
+ id = pf_debug_view.1403
+ is_triggered_only = yes
+ title = pf_mornye_finale_title
+ picture = GFX_pf_art_morin_ending
+ diplomatic = yes
+ custom_gui = pf_ui_pf_art_morin_ending
+ custom_gui_option = pf_cinematic_option
+ desc = pf_mornye_finale_desc
+ option = { name = pf_mornye_finale_option hidden_effect = { country_event = { id = Phrolova_event.12928 } } }
+ option = { name = PF_debug_back hidden_effect = { country_event = { id = Phrolova_event.12928 } } }
+}
+
+country_event = {
+ id = pf_debug_view.1404
+ is_triggered_only = yes
+ title = pf_denia_mornye_epilogue_title
+ picture = GFX_pf_art_morin_ending_denia
+ diplomatic = yes
+ custom_gui = pf_ui_pf_art_morin_ending_denia
+ custom_gui_option = pf_cinematic_option
+ desc = pf_denia_mornye_epilogue_desc
+ option = { name = pf_denia_mornye_epilogue_option hidden_effect = { country_event = { id = Phrolova_event.12928 } } }
+ option = { name = PF_debug_back hidden_effect = { country_event = { id = Phrolova_event.12928 } } }
+}
+
+country_event = {
+ id = pf_debug_view.1405
+ is_triggered_only = yes
+ title = pf_shorekeeper_mornye_epilogue_title
+ picture = GFX_pf_art_morin_ending_shore
+ diplomatic = yes
+ custom_gui = pf_ui_pf_art_morin_ending_shore
+ custom_gui_option = pf_cinematic_option
+ desc = pf_shorekeeper_mornye_epilogue_desc
+ option = { name = pf_shorekeeper_mornye_epilogue_option hidden_effect = { country_event = { id = Phrolova_event.12928 } } }
+ option = { name = PF_debug_back hidden_effect = { country_event = { id = Phrolova_event.12928 } } }
+}
+
+country_event = {
+ id = pf_debug_view.1406
+ is_triggered_only = yes
+ title = pf_mornye_memory_snowfall_title
+ picture = GFX_pf_art_morin_memory
+ diplomatic = yes
+ custom_gui = pf_ui_pf_art_morin_memory
+ custom_gui_option = pf_cinematic_option
+ desc = pf_mornye_memory_snowfall_desc
+ option = { name = pf_mornye_memory_snowfall_option hidden_effect = { country_event = { id = Phrolova_event.12928 } } }
+ option = { name = PF_debug_back hidden_effect = { country_event = { id = Phrolova_event.12928 } } }
+}
+
+country_event = {
+ id = pf_debug_view.5501
+ is_triggered_only = yes
+ title = pf_aemeath_cg_meet_title
+ picture = GFX_pf_art_aemeath_meet
+ diplomatic = yes
+ custom_gui = pf_ui_pf_art_aemeath_meet
+ custom_gui_option = pf_cinematic_option
+ desc = pf_aemeath_cg_meet_desc
+ option = { name = PF_cg_continue hidden_effect = { country_event = { id = Phrolova_event.12926 } } }
+ option = { name = PF_debug_back hidden_effect = { country_event = { id = Phrolova_event.12926 } } }
+}
+
+country_event = {
+ id = pf_debug_view.5502
+ is_triggered_only = yes
+ title = pf_aemeath_return_path_title
+ picture = GFX_leader_recruitment_bg_renowned
+ diplomatic = yes
+ event_window_type = leader_conversation
+ custom_gui_option = pf_character_conversation_option
+ picture_event_data = {
+  portrait = event_target:pf_speaker
+  tooltip = no
+ }
+ custom_gui = pf_scroll_dialogue_Phrolova_event_914
+ desc = pf_aemeath_return_path_desc
+ immediate = { pf_speaker_phrolova = yes }
+ option = { name = pf_aemeath_keep_channel hidden_effect = { country_event = { id = Phrolova_event.12930 } } }
+ option = { name = PF_debug_back hidden_effect = { country_event = { id = Phrolova_event.12930 } } }
+}
+
+country_event = {
+ id = pf_debug_view.5503
+ is_triggered_only = yes
+ title = pf_aemeath_life_title
+ diplomatic = yes
+ picture = GFX_pf_art_075_aemeath_life2
+ custom_gui = pf_ui_pf_art_075_aemeath_life2
+ custom_gui_option = pf_cinematic_option
+ desc = pf_aemeath_life_desc
+ option = { name = PF075_CONTINUE hidden_effect = { country_event = { id = Phrolova_event.12926 } } }
+ option = { name = PF_debug_back hidden_effect = { country_event = { id = Phrolova_event.12926 } } }
+}
+
+country_event = {
+ id = pf_debug_view.5504
+ is_triggered_only = yes
+ title = pf_aemeath_prepared_title
+ diplomatic = yes
+ event_window_type = leader_conversation
+ custom_gui = pf_scroll_dialogue_Phrolova_event_11011
+ custom_gui_option = pf_character_conversation_option
+ picture = GFX_leader_recruitment_bg_renowned
+ picture_event_data = {
+  portrait = event_target:pf_speaker
+  tooltip = no
+ }
+ desc = pf_aemeath_prepared_desc
+ immediate = { pf_speaker_aemeath = yes }
+ option = { name = PF075_CONTINUE hidden_effect = { country_event = { id = Phrolova_event.12930 } } }
+ option = { name = PF_debug_back hidden_effect = { country_event = { id = Phrolova_event.12930 } } }
+}
+
+country_event = {
+ id = pf_debug_view.5505
+ is_triggered_only = yes
+ title = pf_aemeath_choice_title
+ diplomatic = yes
+ event_window_type = leader_conversation
+ custom_gui = pf_aemeath_conversation
+ custom_gui_option = pf_character_conversation_option
+ picture = GFX_leader_recruitment_bg_renowned
+ picture_event_data = {
+        portrait = event_target:pf_speaker
+        tooltip = no
+    }
+ desc = pf_aemeath_choice_desc
+ immediate = { pf_speaker_aemeath = yes }
+ option = { name = pf_aemeath_choose_melee hidden_effect = { country_event = { id = Phrolova_event.12930 } } }
+ option = { name = pf_aemeath_choose_imperial hidden_effect = { country_event = { id = Phrolova_event.12930 } } }
+ option = { name = PF_debug_back hidden_effect = { country_event = { id = Phrolova_event.12930 } } }
+}
+
+country_event = {
+ id = pf_debug_view.5506
+ is_triggered_only = yes
+ title = pf_aemeath_restarted_title
+ diplomatic = yes
+ picture = GFX_pf_art_075_suizhe_restart
+ custom_gui = pf_ui_pf_art_075_suizhe_restart
+ custom_gui_option = pf_cinematic_option
+ desc = pf_aemeath_restarted_desc
+ option = { name = PF075_CONTINUE hidden_effect = { country_event = { id = Phrolova_event.12926 } } }
+ option = { name = PF_debug_back hidden_effect = { country_event = { id = Phrolova_event.12926 } } }
+}
+
+country_event = {
+ id = pf_debug_view.5507
+ is_triggered_only = yes
+ title = pf_aemeath_return_title
+ diplomatic = yes
+ picture = GFX_pf_art_075_aemeath_life
+ custom_gui = pf_ui_pf_art_075_aemeath_life
+ custom_gui_option = pf_cinematic_option
+ desc = pf_aemeath_return_desc
+ option = { name = PF075_CONTINUE hidden_effect = { country_event = { id = Phrolova_event.12926 } } }
+ option = { name = PF_debug_back hidden_effect = { country_event = { id = Phrolova_event.12926 } } }
+}
+
+country_event = {
+ id = pf_debug_view.5508
+ is_triggered_only = yes
+ title = pf_aemeath_final_title
+ diplomatic = yes
+ picture = GFX_pf_art_075_aemeath_final
+ custom_gui = pf_ui_pf_art_075_aemeath_final
+ custom_gui_option = pf_cinematic_option
+ desc = pf_aemeath_final_desc
+ option = { name = pf_aemeath_final_next hidden_effect = { country_event = { id = Phrolova_event.12926 } } }
+ option = { name = PF_debug_back hidden_effect = { country_event = { id = Phrolova_event.12926 } } }
+}
+
+country_event = {
+ id = pf_debug_view.5601
+ is_triggered_only = yes
+ title = pf_aemeath_defender_1_title
+ diplomatic = yes
+ custom_gui = pf_ui_pf_art_ame_defender_intro
+ custom_gui_option = pf_cinematic_option
+ picture = GFX_pf_art_ame_defender_intro
+ desc = pf_aemeath_defender_1_desc
+ option = { name = pf_aemeath_defender_confirm hidden_effect = { country_event = { id = Phrolova_event.12246 } } }
+ option = { name = PF_debug_back hidden_effect = { country_event = { id = Phrolova_event.12246 } } }
+}
+
+country_event = {
+ id = pf_debug_view.5602
+ is_triggered_only = yes
+ title = pf_aemeath_defender_5_title
+ diplomatic = yes
+ event_window_type = leader_conversation
+ custom_gui = pf_aemeath_conversation
+ custom_gui_option = pf_character_conversation_option
+ picture = GFX_leader_recruitment_bg_renowned
+ picture_event_data = { portrait = event_target:pf_speaker tooltip = no }
+ desc = pf_aemeath_defender_5_desc
+ immediate = { pf_speaker_aemeath = yes }
+ option = { name = pf_aemeath_defender_final_confirm hidden_effect = { country_event = { id = Phrolova_event.12246 } } }
+ option = { name = PF_debug_back hidden_effect = { country_event = { id = Phrolova_event.12246 } } }
+}
+
+country_event = {
+ id = pf_debug_view.5603
+ is_triggered_only = yes
+ title = pf_aemeath_will_first_title
+ diplomatic = yes
+ custom_gui = pf_ui_pf_art_ame_will_intro
+ custom_gui_option = pf_cinematic_option
+ picture = GFX_pf_art_ame_will_intro
+ desc = pf_aemeath_will_first_desc
+ option = { name = pf_aemeath_will_first_confirm hidden_effect = { country_event = { id = Phrolova_event.12246 } } }
+ option = { name = PF_debug_back hidden_effect = { country_event = { id = Phrolova_event.12246 } } }
+}
+
+country_event = {
+ id = pf_debug_view.5604
+ is_triggered_only = yes
+ title = pf_aemeath_will_hall_title
+ diplomatic = yes
+ event_window_type = leader_conversation
+ custom_gui = pf_scroll_dialogue_ame_hall
+ custom_gui_option = pf_character_conversation_option
+ picture = GFX_leader_recruitment_bg_renowned
+ picture_event_data = { portrait = event_target:pf_speaker tooltip = no }
+ desc = pf_aemeath_will_hall_desc
+ immediate = { pf_speaker_aemeath = yes }
+ option = { name = pf_aemeath_will_hall_travel hidden_effect = { country_event = { id = Phrolova_event.12246 } } }
+ option = { name = pf_aemeath_will_hall_stay hidden_effect = { country_event = { id = Phrolova_event.12246 } } }
+ option = { name = PF_debug_back hidden_effect = { country_event = { id = Phrolova_event.12246 } } }
+}
+
+country_event = {
+ id = pf_debug_view.5605
+ is_triggered_only = yes
+ title = pf_aemeath_name
+ diplomatic = yes
+ event_window_type = leader_conversation
+ custom_gui = pf_aemeath_conversation
+ custom_gui_option = pf_character_conversation_option
+ picture = GFX_leader_recruitment_bg_renowned
+ picture_event_data = { portrait = event_target:pf_speaker tooltip = no }
+ desc = pf_aemeath_will_chat
+ immediate = { pf_speaker_aemeath = yes }
+ option = { name = PF_debug_back hidden_effect = { country_event = { id = Phrolova_event.12246 } } }
+}

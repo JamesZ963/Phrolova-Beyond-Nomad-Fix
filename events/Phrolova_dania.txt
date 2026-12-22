@@ -1,0 +1,495 @@
+namespace = Phrolova_event
+
+namespace = pf_dania
+
+# Each route page binds its own full text to a fixed scroll viewport.
+country_event = {
+    id = pf_dania.20
+    is_triggered_only = yes
+    hide_window = yes
+    immediate = {
+        if = {
+            limit = { has_country_flag = pf_descent_d_route }
+            country_event = { id = pf_dania.21 }
+        }
+        else_if = {
+            limit = { has_country_flag = pf_denia_b_route }
+            country_event = { id = pf_dania.22 }
+        }
+        else = { country_event = { id = pf_dania.23 } }
+    }
+}
+
+country_event = {
+    id = pf_dania.21
+    is_triggered_only = yes
+    title = pf_denia_whispering_rift_title
+    desc = pf_denia_whispering_rift_d
+    picture = GFX_leader_recruitment_bg_renowned
+    event_window_type = leader_conversation
+    custom_gui = pf_scroll_dania_21
+    custom_gui_option = pf_character_conversation_option
+    picture_event_data = { portrait = event_target:pf_speaker tooltip = no }
+    immediate = { pf_speaker_denia = yes }
+    option = {
+        name = pf_denia_whispering_rift_ok
+        custom_tooltip = pf_denia_site_hint
+        hidden_effect = {
+            if = {
+                limit = {
+                    pf_dania_in_party = yes
+                    has_country_flag = pf_denia_bond_2
+                    NOT = { has_country_flag = pf_dania_site_intro }
+                }
+                set_country_flag = pf_dania_site_intro
+                pf_dania_place_site = yes
+            }
+        }
+    }
+}
+
+country_event = {
+    id = pf_dania.22
+    is_triggered_only = yes
+    title = pf_denia_whispering_rift_title
+    desc = pf_denia_whispering_rift_b
+    picture = GFX_leader_recruitment_bg_renowned
+    event_window_type = leader_conversation
+    custom_gui = pf_scroll_dania_22
+    custom_gui_option = pf_character_conversation_option
+    picture_event_data = { portrait = event_target:pf_speaker tooltip = no }
+    immediate = { pf_speaker_denia = yes }
+    option = {
+        name = pf_denia_whispering_rift_ok
+        custom_tooltip = pf_denia_site_hint
+        hidden_effect = {
+            if = {
+                limit = {
+                    pf_dania_in_party = yes
+                    has_country_flag = pf_denia_bond_2
+                    NOT = { has_country_flag = pf_dania_site_intro }
+                }
+                set_country_flag = pf_dania_site_intro
+                pf_dania_place_site = yes
+            }
+        }
+    }
+}
+
+country_event = {
+    id = pf_dania.23
+    is_triggered_only = yes
+    title = pf_denia_whispering_rift_title
+    desc = pf_denia_whispering_rift_a
+    picture = GFX_leader_recruitment_bg_renowned
+    event_window_type = leader_conversation
+    custom_gui = pf_scroll_dania_23
+    custom_gui_option = pf_character_conversation_option
+    picture_event_data = { portrait = event_target:pf_speaker tooltip = no }
+    immediate = { pf_speaker_denia = yes }
+    option = {
+        name = pf_denia_whispering_rift_ok
+        custom_tooltip = pf_denia_site_hint
+        hidden_effect = {
+            if = {
+                limit = {
+                    pf_dania_in_party = yes
+                    has_country_flag = pf_denia_bond_2
+                    NOT = { has_country_flag = pf_dania_site_intro }
+                }
+                set_country_flag = pf_dania_site_intro
+                pf_dania_place_site = yes
+            }
+        }
+    }
+}
+
+country_event = {
+    id = pf_dania.40
+    is_triggered_only = yes
+    title = pf_denia_recovery_title
+    desc = pf_denia_recovery_desc
+    picture = GFX_leader_recruitment_bg_renowned
+    event_window_type = leader_conversation
+    custom_gui = pf_scroll_dania_40
+    custom_gui_option = pf_character_conversation_option
+    picture_event_data = { portrait = event_target:pf_speaker tooltip = no }
+    trigger = {
+        pf_dania_in_party = yes
+        has_country_flag = pf_dania_chapter_3
+        NOR = { has_country_flag = pf_dania_rehab has_country_flag = pf_dania_healed }
+    }
+    immediate = {
+        pf_speaker_denia = yes
+        pf_dania_sync_trait = yes
+        pf_dania_refresh_governor = yes
+    }
+    option = {
+        name = pf_denia_recovery_ok
+        custom_tooltip = pf_denia_heal_hint
+        hidden_effect = {
+            if = {
+                limit = {
+                    pf_dania_in_party = yes
+                    has_country_flag = pf_dania_chapter_3
+                    NOR = { has_country_flag = pf_dania_rehab has_country_flag = pf_dania_healed }
+                }
+                set_country_flag = pf_dania_healed
+                set_timed_country_flag = { flag = pf_denia_bond_wait days = 30 }
+                pf28_refresh_guide_denia = yes
+            }
+        }
+    }
+}
+
+country_event = {
+    id = pf_dania.41
+    is_triggered_only = yes
+    hide_window = yes
+    trigger = { has_country_flag = pf_dania_chapter_3 NOT = { has_country_flag = pf_dania_healed } }
+    immediate = {
+        remove_country_flag = pf_dania_rehab
+        if = {
+            limit = { pf_dania_in_party = yes NOT = { has_active_event = { pf_dania.40 } } }
+            country_event = { id = pf_dania.40 }
+        }
+    }
+}
+
+country_event = {
+    id = pf_dania.50
+    is_triggered_only = yes
+    title = pf_denia_finale_title
+    desc = {
+        trigger = { has_country_flag = pf_descent_d_route }
+        text = pf_denia_finale_d
+    }
+    desc = {
+        trigger = { NOT = { has_country_flag = pf_descent_d_route } has_country_flag = pf_denia_b_route }
+        text = pf_denia_finale_b
+    }
+    desc = {
+        trigger = { NOR = { has_country_flag = pf_descent_d_route has_country_flag = pf_denia_b_route } }
+        text = pf_denia_finale_a
+    }
+    picture = GFX_pf_dania_daylight
+    diplomatic = yes
+    custom_gui = pf_ui_pf_dania_daylight
+    custom_gui_option = pf_cinematic_option
+    trigger = {
+        pf_dania_ending_available = yes
+    }
+    immediate = { play_sound = pf_theme_dania_birthday }
+    option = { name = pf_denia_finale_ok1 pf_dania_finish = yes }
+}
+
+country_event = {
+    id = pf_dania.51
+    is_triggered_only = yes
+    title = pf_denia_r_mended_doll
+    desc = pf_denia_r_mended_doll_desc
+    picture = GFX_pf_dania_doll_display
+    diplomatic = yes
+    custom_gui = pf_ui_pf_dania_doll_display
+    custom_gui_option = pf_cinematic_option
+    option = { name = pf_denia_relic_mended_doll_ok }
+}
+
+country_event = {
+    id = pf_dania.61
+    is_triggered_only = yes
+    title = pf_denia_topic_whispers_title
+    desc = pf_denia_topic_whispers_desc
+    picture = GFX_leader_recruitment_bg_renowned
+    event_window_type = leader_conversation
+    custom_gui = pf_character_conversation
+    custom_gui_option = pf_character_conversation_option
+    picture_event_data = { portrait = event_target:pf_speaker tooltip = no }
+    immediate = { pf_speaker_denia = yes }
+    option = { name = PF_replay_back hidden_effect = { country_event = { id = Phrolova_event.1700 } } }
+}
+
+country_event = {
+    id = pf_dania.62
+    is_triggered_only = yes
+    title = pf_denia_topic_night_sky_title
+    desc = pf_denia_topic_night_sky_desc
+    picture = GFX_leader_recruitment_bg_renowned
+    event_window_type = leader_conversation
+    custom_gui = pf_character_conversation
+    custom_gui_option = pf_character_conversation_option
+    picture_event_data = { portrait = event_target:pf_speaker tooltip = no }
+    immediate = { pf_speaker_denia = yes }
+    option = { name = PF_replay_back hidden_effect = { country_event = { id = Phrolova_event.1700 } } }
+}
+
+fleet_event = {
+    id = pf_dania.31
+    is_triggered_only = yes
+    archaeology = yes
+    show_sound = event_default
+    location = from
+    title = pf_denia_excavation_silence_title
+    desc = pf_denia_excavation_silence_desc
+    picture = GFX_pf_dania_corridor_small
+    immediate = { from = { set_site_progress_locked = yes } }
+    option = {
+        name = pf_denia_excavation_silence_ok
+        if = {
+            limit = {
+                pf_dania_can_excavate = yes
+                owner = { NOT = { has_country_flag = pf_dania_chapter_1 } }
+            }
+            hidden_effect = {
+                from = { planet = { set_planet_flag = pf_dania_chapter_1_paid } }
+                owner = { set_country_flag = pf_dania_chapter_1 }
+            }
+            owner = {
+                add_monthly_resource_mult = { resource = physics_research value = 6 min = 1000 max = 25000 }
+                add_monthly_resource_mult = { resource = society_research value = 6 min = 1000 max = 25000 }
+            }
+        }
+    }
+    after = {
+        hidden_effect = {
+            from = {
+                if = {
+                    limit = { planet = { NOT = { has_planet_flag = pf_dania_chapter_1_paid } } }
+                    set_current_stage = 0
+                }
+                set_site_progress_locked = no
+            }
+        }
+    }
+}
+
+fleet_event = {
+    id = pf_dania.32
+    is_triggered_only = yes
+    archaeology = yes
+    show_sound = event_default
+    location = from
+    title = pf_denia_excavation_reflection_title
+    desc = pf_denia_excavation_reflection_desc
+    picture = GFX_pf_dania_reflection_small
+    immediate = { from = { set_site_progress_locked = yes } }
+    option = {
+        name = pf_denia_excavation_reflection_ok
+        if = {
+            limit = {
+                pf_dania_can_excavate = yes
+                owner = { NOT = { has_country_flag = pf_dania_chapter_2 } }
+            }
+            hidden_effect = {
+                from = { planet = { set_planet_flag = pf_dania_chapter_2_paid } }
+                owner = { set_country_flag = pf_dania_chapter_2 }
+            }
+            owner = {
+                add_monthly_resource_mult = { resource = unity value = 6 min = 1500 max = 30000 }
+                add_resource = { sr_dark_matter = 300 }
+                hidden_effect = { country_event = { id = pf_dania.34 } }
+            }
+        }
+    }
+    after = {
+        hidden_effect = {
+            from = {
+                if = {
+                    limit = { planet = { NOT = { has_planet_flag = pf_dania_chapter_2_paid } } }
+                    set_current_stage = 1
+                }
+                set_site_progress_locked = no
+            }
+        }
+    }
+}
+
+fleet_event = {
+    id = pf_dania.33
+    is_triggered_only = yes
+    archaeology = yes
+    show_sound = event_default
+    location = from
+    title = pf_denia_excavation_awakening_title
+    desc = pf_denia_excavation_awakening_desc
+    picture = GFX_pf_dania_corridor_small
+    immediate = { from = { set_site_progress_locked = yes } }
+    option = {
+        name = pf_denia_excavation_awakening_ok
+        if = {
+            limit = {
+                pf_dania_can_excavate = yes
+                owner = { NOT = { has_country_flag = pf_dania_chapter_3 } }
+            }
+            hidden_effect = {
+                from = { planet = { set_planet_flag = pf_dania_chapter_3_paid } }
+                owner = {
+                    set_country_flag = pf_dania_chapter_3
+                    set_timed_country_flag = { flag = pf_dania_rehab days = 360 }
+                    pf_dania_sync_trait = yes
+                }
+            }
+            owner = {
+                add_resource = { minor_artifacts = 100 }
+                hidden_effect = {
+                    give_technology = { tech = tech_pf_dania_stage_shape message = no }
+                    country_event = { id = pf_dania.41 days = 360 }
+                    pf28_refresh_guide_denia = yes
+                }
+            }
+            custom_tooltip = pf_denia_excavation_awakening_reward
+        }
+    }
+    after = {
+        hidden_effect = {
+            from = {
+                if = {
+                    limit = { planet = { NOT = { has_planet_flag = pf_dania_chapter_3_paid } } }
+                    set_current_stage = 2
+                }
+                set_site_progress_locked = no
+            }
+        }
+    }
+}
+
+country_event = {
+    id = pf_dania.34
+    is_triggered_only = yes
+    title = pf_denia_excavation_reflection_title
+    desc = pf_denia_excavation_reflection_cg_desc
+    picture = GFX_pf_dania_reflection
+    diplomatic = yes
+    custom_gui = pf_ui_pf_dania_reflection
+    custom_gui_option = pf_cinematic_option
+    option = { name = pf_denia_reflection_ok }
+}
+
+country_event = {
+    id = pf_dania.132
+    is_triggered_only = yes
+    title = pf_denia_excavation_reflection_title
+    desc = pf_denia_excavation_reflection_cg_desc
+    picture = GFX_pf_dania_reflection
+    diplomatic = yes
+    custom_gui = pf_ui_pf_dania_reflection
+    custom_gui_option = pf_cinematic_option
+    option = { name = PF_MEMORY_BACK hidden_effect = { country_event = { id = Phrolova_event.11310 } } }
+}
+
+country_event = {
+    id = pf_dania.150
+    is_triggered_only = yes
+    title = pf_denia_finale_title
+    desc = {
+        trigger = { has_country_flag = pf_descent_d_route }
+        text = pf_denia_finale_d
+    }
+    desc = {
+        trigger = { NOT = { has_country_flag = pf_descent_d_route } has_country_flag = pf_denia_b_route }
+        text = pf_denia_finale_b
+    }
+    desc = {
+        trigger = { NOR = { has_country_flag = pf_descent_d_route has_country_flag = pf_denia_b_route } }
+        text = pf_denia_finale_a
+    }
+    picture = GFX_pf_dania_daylight
+    diplomatic = yes
+    custom_gui = pf_ui_pf_dania_daylight
+    custom_gui_option = pf_cinematic_option
+    immediate = { play_sound = pf_theme_dania_birthday }
+    option = { name = PF_MEMORY_BACK hidden_effect = { country_event = { id = Phrolova_event.11310 } } }
+}
+
+country_event = {
+    id = pf_dania.900
+    is_triggered_only = yes
+    title = pf_denia_debug_name
+    desc = pf_denia_debug_desc
+    picture = GFX_pf_dania_corridor_small
+ option = {
+  name = pf_denia_debug_reflection
+  hidden_effect = { country_event = { id = pf_dania.132 } }
+ }
+ option = {
+  name = pf_denia_debug_daylight
+  hidden_effect = { country_event = { id = pf_dania.150 } }
+ }
+ option = {
+  name = pf_denia_debug_relic
+  hidden_effect = { country_event = { id = pf_dania.51 } }
+ }
+    option = {
+        name = pf_denia_debug_grant
+        if = { limit = { NOT = { has_relic = r_pf_dania_mended_doll } } add_relic = r_pf_dania_mended_doll }
+        hidden_effect = { country_event = { id = pf_dania.51 } }
+    }
+    option = {
+        name = pf_denia_debug_advance
+        trigger = { pf_dania_in_party = yes }
+        hidden_effect = {
+            pf_dania_initialize = yes
+            remove_country_flag = pf_denia_bond_wait
+            remove_country_flag = pf_dania_wait_site
+            remove_country_flag = pf_dania_rehab
+            remove_country_flag = pf_dania_wait_ending
+            pf_dania_monthly = yes
+            if = { limit = { has_country_flag = pf_denia_bond_pending } country_event = { id = Phrolova_event.9713 } }
+        }
+    }
+ option = {
+  name = PF_back
+  hidden_effect = { country_event = { id = Phrolova_event.12201 } }
+ }
+}
+
+country_event = {
+    id = pf_dania.52
+    is_triggered_only = yes
+    hide_window = yes
+    trigger = {
+        pf_dania_ending_ready = yes
+        NOT = { any_owned_planet = { pf_solaris_owner = yes } }
+    }
+    immediate = {
+        set_country_flag = pf_dania_birthday_away
+        country_event = { id = pf_dania.50 }
+    }
+}
+
+leader_event = {
+    id = pf_dania.90
+    is_triggered_only = yes
+    hide_window = yes
+    trigger = { has_trait = trait_pf_dania_unspoken_lie_3 exists = owner }
+    immediate = { owner = { country_event = { id = pf_dania.92 days = 1 } } }
+}
+
+country_event = {
+    id = pf_dania.91
+    is_triggered_only = yes
+    hide_window = yes
+    trigger = { from? = { has_trait = trait_pf_dania_unspoken_lie_3 } }
+    immediate = { country_event = { id = pf_dania.92 days = 1 } }
+}
+
+country_event = {
+    id = pf_dania.92
+    is_triggered_only = yes
+    hide_window = yes
+    trigger = { pf_dania_recovered = yes }
+    immediate = { pf_dania_refresh_governor = yes }
+}
+
+country_event = {
+    id = pf_dania.93
+    is_triggered_only = yes
+    hide_window = yes
+    trigger = { pf_dania_in_party = yes }
+    immediate = {
+        pf_dania_initialize = yes
+        pf_dania_sync_trait = yes
+        remove_modifier = pf_dania_soldier_service_2
+        pf_dania_refresh_governor = yes
+    }
+}

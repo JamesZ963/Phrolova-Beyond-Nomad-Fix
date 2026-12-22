@@ -1,0 +1,89 @@
+namespace = Phrolova_event
+
+country_event = {
+    id = Phrolova_event.11033
+    is_triggered_only = yes
+    title = pf_aemeath_will_first_title
+    desc = pf_aemeath_will_first_desc
+    trigger = { pf_ame_will_intro_available = yes }
+    immediate = {
+        set_country_flag = pf28_memory_seen_11033
+        set_country_flag = pf_ame_will_intro_seen
+    }
+    diplomatic = yes
+    custom_gui = pf_ui_pf_art_ame_will_intro
+    custom_gui_option = pf_cinematic_option
+    picture = GFX_pf_art_ame_will_intro
+    option = {
+        name = pf_aemeath_will_first_confirm
+        custom_tooltip = pf_aemeath_will_unlock
+        hidden_effect = {
+            set_country_flag = pf_ame_will_intro_done
+            set_timed_country_flag = { flag = pf_ame_will_hall_wait days = 30 }
+        }
+    }
+}
+
+country_event = {
+    id = Phrolova_event.11034
+    is_triggered_only = yes
+    title = pf_aemeath_will_hall_title
+    desc = pf_aemeath_will_hall_desc
+    trigger = { pf_ame_will_hall_available = yes }
+    immediate = {
+        pf_speaker_aemeath = yes
+        set_country_flag = pf_ame_will_hall_seen
+    }
+    diplomatic = yes
+    event_window_type = leader_conversation
+    custom_gui = pf_scroll_dialogue_ame_hall
+    custom_gui_option = pf_character_conversation_option
+    picture = GFX_leader_recruitment_bg_renowned
+    picture_event_data = { portrait = event_target:pf_speaker tooltip = no }
+    option = {
+        name = pf_aemeath_will_hall_travel
+        add_modifier = { modifier = pf_ame_envoy_story days = 3600 }
+        hidden_effect = { set_country_flag = pf_ame_will_hall_done }
+    }
+    option = {
+        name = pf_aemeath_will_hall_stay
+        add_modifier = { modifier = pf_ame_hall_story days = 3600 }
+        hidden_effect = { set_country_flag = pf_ame_will_hall_done }
+    }
+}
+
+country_event = {
+    id = Phrolova_event.11035
+    is_triggered_only = yes
+    title = pf_aemeath_name
+    desc = {
+        trigger = { pf30_defender_ambition = yes has_country_flag = pf075_first_aid_seen }
+        text = pf_aemeath_defender_aid_chat
+    }
+    desc = {
+        trigger = { pf30_defender_ambition = yes NOT = { has_country_flag = pf075_first_aid_seen } }
+        text = pf_aemeath_defender_chat
+    }
+    desc = {
+        trigger = { pf_ame_force_of_will = yes has_country_flag = pf_ame_will_hall_done }
+        text = pf_aemeath_will_hall_chat
+    }
+    desc = {
+        trigger = { pf_ame_force_of_will = yes NOT = { has_country_flag = pf_ame_will_hall_done } }
+        text = pf_aemeath_will_chat
+    }
+    trigger = {
+        OR = { pf_ame_defender_agenda_ready = yes pf_ame_will_agenda_ready = yes }
+    }
+    immediate = { pf_speaker_aemeath = yes }
+    diplomatic = yes
+    event_window_type = leader_conversation
+    custom_gui = pf_aemeath_conversation
+    custom_gui_option = pf_character_conversation_option
+    picture = GFX_leader_recruitment_bg_renowned
+    picture_event_data = { portrait = event_target:pf_speaker tooltip = no }
+    option = {
+        name = PF_back
+        hidden_effect = { country_event = { id = Phrolova_event.1740 } }
+    }
+}
