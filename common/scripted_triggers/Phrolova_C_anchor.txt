@@ -1,5 +1,29 @@
 pf_c_anchor_controls_site = {
-    any_system_within_border = { has_star_flag = pf_aleph@prev }
+    if = {
+        limit = { is_nomadic = yes }
+        # Waystations are non-primary starbases; only the current country's own one counts.
+        any_owned_nonprimary_starbase = {
+            is_waystation_starbase = yes
+            solar_system = { has_star_flag = pf_aleph@prev.owner }
+        }
+    }
+    else = {
+        any_system_within_border = { has_star_flag = pf_aleph@prev }
+    }
+}
+
+# System scope. Nomads use their own waystation; settled empires must own the system.
+pf_c_anchor_site_system_access = {
+    if = {
+        limit = { event_target:pf_owner = { is_nomadic = yes } }
+        any_starbase_in_system = {
+            is_waystation_starbase = yes
+            owner = { is_same_value = event_target:pf_owner }
+        }
+    }
+    else = {
+        is_owned_by = event_target:pf_owner
+    }
 }
 
 pf_c_anchor_owned = {
