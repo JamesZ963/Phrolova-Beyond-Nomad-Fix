@@ -1,0 +1,34 @@
+pf_ame_heart_defender = {
+    icon = "gfx/interface/icons/modifiers/pf_mod_heart.dds"
+    ship_repair_hull_mult = 0.50
+    ship_repair_armor_mult = 0.50
+    ship_shield_regen_mult = 0.50
+}
+
+pf_ame_heart_will = {
+    icon = "gfx/interface/icons/modifiers/pf_mod_heart.dds"
+    ideological_reach_mult = 0.20
+    ideological_strength_bonus_mult = 0.25
+}
+
+agenda_pf_ame_rescue_finish = {
+    icon = "gfx/interface/icons/agenda_icons/pf_ame_rescue.dds"
+    ship_windup_mult = -0.40
+    starbase_shipyard_build_speed_mult = 0.20
+}
+
+agenda_pf_ame_letters_finish = {
+    icon = "gfx/interface/icons/agenda_icons/pf_ame_letters.dds"
+    shipsize_cultural_envoy_ship_speed_mult = 0.20
+    megastructures_galactic_halls_cost_mult = -0.20
+}
+
+pf_ame_envoy_story = {
+    icon = "gfx/interface/icons/modifiers/pf_mod_envoy.dds"
+    ship_cultural_envoy_consumer_goods_upkeep_mult = -0.15
+}
+
+pf_ame_hall_story = {
+    icon = "gfx/interface/icons/modifiers/pf_mod_ideological_hall.dds"
+    hall_ideological_reach_mult = 0.15
+}

@@ -1,0 +1,21 @@
+pf_mornye_science_fleet_navigation = {
+    icon = "gfx/interface/icons/modifiers/mod_ship_sensor_range_add.dds"
+    ship_sensor_range_add = 3
+    ship_hyperlane_range_add = 3
+    ship_cloaking_strength_add = 3
+    ship_speed_mult = 0.30
+    ship_ftl_jumpdrive_range_mult = 1.00
+    ship_jumpdrive_cooldown_mult = -0.50
+    ship_anomaly_generation_chance_mult = 0.40
+    ship_anomaly_research_speed_mult = 0.40
+    science_ship_survey_speed = 0.40
+    ship_archaeological_site_excavation_speed_mult = 0.40
+}
+
+pf_mornye_science_fleet_excavation = {
+    icon = "gfx/interface/icons/modifiers/mod_country_astral_rift_speed_mult.dds"
+    ship_archaeological_site_excavation_speed_mult = 0.30
+    ship_astral_rift_speed_mult = 0.30
+    ship_archaeological_site_clues_add = 4
+    ship_astral_rift_clues_add = 4
+}

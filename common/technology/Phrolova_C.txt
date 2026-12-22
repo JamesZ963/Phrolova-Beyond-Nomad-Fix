@@ -1,0 +1,9 @@
+tech_pf_c_reverse_anchor = {
+    area = engineering
+    category = { voidcraft }
+    tier = 4
+    cost = 16000
+    icon = tech_mine_dark_matter
+    weight = 0
+    potential = { pf_c_active = yes }
+}

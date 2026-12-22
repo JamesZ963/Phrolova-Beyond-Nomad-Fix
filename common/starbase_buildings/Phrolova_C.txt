@@ -1,0 +1,36 @@
+sb_pf_c_reckless_shipyard = {
+    icon = "GFX_sb_pf_c_reckless_shipyard"
+    construction_days = 360
+    category = sm_naval_support_cat
+    potential = {
+        exists = owner
+        solar_system = { has_star_flag = pf_aleph@root.owner }
+        owner = { has_technology = tech_pf_c_shipyard }
+        NOT = { has_starbase_building = sb_pf_c_reckless_shipyard }
+    }
+    possible = {
+        custom_tooltip = {
+            fail_text = pf_denia_breakdown_shipyard_starhold
+            has_starbase_size >= starbase_starhold
+        }
+        custom_tooltip = {
+            fail_text = pf_denia_breakdown_shipyard_module
+            has_starbase_module = shipyard
+        }
+    }
+    resources = { category = starbase_buildings cost = { alloys = 1500 } upkeep = { energy = 25 sr_dark_matter = 6 } }
+    station_modifier = {
+        starbase_shipyard_capacity_add = 8
+        starbase_shipyard_build_speed_mult = 2.0
+        starbase_shipyard_build_cost_mult = -0.50
+    }
+    on_finished = {
+        owner = {
+            set_country_flag = pf_c_shipyard_built
+            pf_c_refresh_shipyard_journal = yes
+        }
+    }
+    custom_tooltip = pf_denia_breakdown_shipyard_extra
+    show_in_tech = tech_pf_c_shipyard
+    ai_weight = { weight = 0 }
+}

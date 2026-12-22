@@ -1,0 +1,88 @@
+agenda_pf_c_forced_jump_finish = {
+    custom_tooltip = pf_denia_breakdown_jump_finish_tooltip
+    show_only_custom_tooltip = no
+    icon = "gfx/interface/icons/modifiers/pf_mod_forced_jump.dds"
+        ship_jumpdrive_cooldown_mult = -0.50
+        ship_ftl_jumpdrive_range_mult = 2.50
+        fleet_mia_time_mult = -0.45
+        ship_windup_mult = -0.45
+        ship_speed_mult = 0.30
+        ships_upkeep_mult = 0.25
+        ship_hull_mult = -0.20
+        ship_hull_regen_add_perc = -0.30
+        ship_emergency_ftl_mult = 0.40
+}
+pf_c_stripped_light = {
+    icon = gfx/interface/icons/modifiers/mod_ship_hull_mult.dds
+    ship_fire_rate_mult = 0.50
+    ship_weapon_damage = 0.25
+    ship_speed_mult = 0.50
+    ship_hull_mult = -0.50
+    ship_evasion_add = -20
+    ship_disengage_opportunities_add = -3
+}
+pf_c_stripped_bio = {
+    icon = gfx/interface/icons/modifiers/mod_ship_hull_mult.dds
+    ship_weapon_damage = 0.25
+    ship_speed_mult = 0.50
+    ship_hull_mult = -0.50
+    ship_evasion_add = -15
+}
+pf_c_stripped_heavy = {
+    icon = gfx/interface/icons/modifiers/mod_ship_hull_mult.dds
+    ship_hull_mult = -0.30
+    ship_evasion_add = -20
+    ship_disengage_opportunities_add = -2
+}
+pf_c_stripped_penetration = {
+    icon = gfx/interface/icons/modifiers/mod_ship_hull_mult.dds
+    ship_shield_penetration_add = 0.15
+    ship_armor_penetration_add = 0.15
+}
+pf_c_lament_network = {
+    icon = gfx/interface/icons/jobs/job_pf_blackflower.dds
+    shipsize_corvette_weapon_damage = 0.03
+    shipsize_corvette_fire_rate_mult = 0.025
+    shipsize_small_ship_fallen_empire_weapon_damage = 0.03
+    shipsize_small_ship_fallen_empire_fire_rate_mult = 0.025
+    shipsize_frigate_weapon_damage = 0.03
+    shipsize_frigate_fire_rate_mult = 0.025
+    shipsize_destroyer_weapon_damage = 0.03
+    shipsize_destroyer_fire_rate_mult = 0.025
+    shipsize_cruiser_weapon_damage = 0.03
+    shipsize_cruiser_fire_rate_mult = 0.025
+    shipsize_battleship_weapon_damage = 0.03
+    shipsize_battleship_fire_rate_mult = 0.025
+    country_naval_cap_mult = 0.035
+    country_base_sr_dark_matter_produces_add = 2
+    planet_stability_add = -2
+    planet_crime_no_happiness_add = 1
+    logistic_growth_mult = -0.02
+    planet_pop_assembly_mult = -0.02
+    ship_disengage_chance_mult = -0.05
+}
+pf_c_dissonant_surge_1 = {
+    icon = gfx/interface/icons/planet_modifiers/pf_c_lament_resonance.dds
+    ship_fire_rate_mult = 0.15
+    ship_weapon_damage = 0.15
+    ship_speed_mult = 0.10
+}
+pf_c_dissonant_surge_2 = {
+    icon = gfx/interface/icons/planet_modifiers/pf_c_lament_resonance.dds
+    ship_fire_rate_mult = 0.25
+    ship_weapon_damage = 0.25
+    ship_speed_mult = 0.20
+    ships_upkeep_mult = 0.15
+}
+pf_c_lament_aftershock = {
+    icon = gfx/interface/icons/planet_modifiers/pf_c_lament_aftershock.dds
+    planet_stability_add = -5
+    logistic_growth_mult = -0.50
+    planet_pop_assembly_mult = -0.50
+    planet_jobs_produces_mult = -0.25
+    planet_crime_no_happiness_add = 10
+}
+pf_c_lament_resonance = {
+    icon = gfx/interface/icons/planet_modifiers/pf_c_lament_resonance.dds
+    planet_pf_c_echoes_produces_mult = 1.25
+}

@@ -1,0 +1,10 @@
+tech_pf_dania_stage_shape = {
+    cost = 10000
+    area = physics
+    tier = 3
+    category = { field_manipulation }
+    icon = tech_pf_dania_stage_shape
+    weight = 0
+    potential = { has_country_flag = pf_dania_chapter_3 }
+    ai_weight = { weight = 0 }
+}
