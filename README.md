@@ -1,13 +1,12 @@
 # Phrolova: Beyond Nomad Fix
 
-A Stellaris compatibility patch for nomadic empires using content from the Phrolova mod. The changes focus on archaeological-site access, moving Solaris content onto a nomadic empire's capital arkship, and allowing Anchor megastructure projects to use owned Waystations.
+A Stellaris compatibility patch for nomadic empires using content from the Phrolova mod. The changes focus on archaeological-site access, moving Solaris content onto a nomadic empire's capital arkship, and replacing some within border checks with Waystation in system checks.
 
-The current working branch is `main`.
+The current working branch is `main`. Mod version 0.9.
 
 ## Changes
 
+- **Archaeological-site access** — Removed a redundant system-ownership restriction from the shared Phrolova archaeological sites and adjusted route-specific `can_excavate` checks to permit excavation in unowned systems when the player owns a starbase there. Corrected the affected trigger placement. ([3c30197](https://github.com/JamesZ963/Phrolova-Beyond-Nomad-Fix/commit/3c30197), [b567bdc](https://github.com/JamesZ963/Phrolova-Beyond-Nomad-Fix/commit/b567bdc), [826c6bc](https://github.com/JamesZ963/Phrolova-Beyond-Nomad-Fix/commit/826c6bc))
+- **Solaris migration to the capital arkship** — Added `Phrolova_event.328`, triggered after completion of the Solaris archaeological site for nomadic empires. It transfers Solaris flags, features, and blockers to the capital arkship. ([a00264d](https://github.com/JamesZ963/Phrolova-Beyond-Nomad-Fix/commit/a00264d))
 - **Anchor / Waystation compatibility** — Updated C-route Anchor site detection so nomadic empires can qualify through an owned Waystation in the Aleph system. Project registration and Anchor megastructure spawning now use the same Waystation-owner check for nomads, while regular empires retain the original system-ownership requirement. ([4a03474](https://github.com/JamesZ963/Phrolova-Beyond-Nomad-Fix/commit/4a03474), [dc3a332](https://github.com/JamesZ963/Phrolova-Beyond-Nomad-Fix/commit/dc3a332))
 - **Special-project ship requirement** — Replaced a construction-ship requirement with a science-ship requirement for a special project, accommodating nomadic empires whose corresponding construction role is handled by a logistics ship. ([9437c57](https://github.com/JamesZ963/Phrolova-Beyond-Nomad-Fix/commit/9437c57))
-- **Solaris migration to the capital arkship** — Added `Phrolova_event.328`, triggered after completion of the Solaris archaeological site for nomadic empires. It transfers Solaris flags, features, and blockers to the capital arkship. ([a00264d](https://github.com/JamesZ963/Phrolova-Beyond-Nomad-Fix/commit/a00264d))
-- **Archaeological-site access** — Removed a redundant system-ownership restriction from the shared Phrolova archaeological sites and adjusted route-specific `can_excavate` checks to permit excavation in unowned systems when the player owns a starbase there. Corrected the affected trigger placement. ([3c30197](https://github.com/JamesZ963/Phrolova-Beyond-Nomad-Fix/commit/3c30197), [b567bdc](https://github.com/JamesZ963/Phrolova-Beyond-Nomad-Fix/commit/b567bdc), [826c6bc](https://github.com/JamesZ963/Phrolova-Beyond-Nomad-Fix/commit/826c6bc))
-
