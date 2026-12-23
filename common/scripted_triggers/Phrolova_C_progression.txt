@@ -66,3 +66,15 @@ pf_c_crisis_level_atleast_4 = {
 pf_c_crisis_level_atleast_5 = {
     OR = { has_crisis_level = crisis_level_5 has_crisis_level = crisis_cosmogenesis_level_5 has_crisis_level = crisis_behemoth_level_5 has_crisis_level = crisis_hyperthermia_level_5 }
 }
+
+# Planet scope. Match Divine Enforcer targets, but spare the sponsor's capital and Solaris.
+can_destroy_planet_with_PLANET_KILLER_PF_C_SACRIFICE = {
+    can_destroy_planet_with_PLANET_KILLER_GODRAY = yes
+    pf_c_ritual_colony = yes
+    NOT = {
+        AND = {
+            is_capital = yes
+            owner = { is_same_value = from.owner }
+        }
+    }
+}
