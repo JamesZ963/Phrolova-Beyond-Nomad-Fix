@@ -4,6 +4,10 @@ A nomadic empire compatibility patch for the Stellaris mod [Phrolova Beyond](htt
 
 The current working branch is `main`. Mod version 0.9.
 
+## Usage
+Download the files, paste and overwrite at steamapps\workshop\content\281990\3834610699
+To prevant mod updates breaking a save, it is recommended to create an offline copy of the mod at Documents\Paradox Interactive\Stellaris\mod.
+
 ## Changes
 
 - **Archaeological-site access** — Removed a redundant system-ownership restriction from the shared Phrolova archaeological sites and adjusted route-specific `can_excavate` checks to permit excavation in unowned systems when the player owns a starbase there. Corrected the affected trigger placement. ([3c30197](https://github.com/JamesZ963/Phrolova-Beyond-Nomad-Fix/commit/3c30197), [b567bdc](https://github.com/JamesZ963/Phrolova-Beyond-Nomad-Fix/commit/b567bdc), [826c6bc](https://github.com/JamesZ963/Phrolova-Beyond-Nomad-Fix/commit/826c6bc))
