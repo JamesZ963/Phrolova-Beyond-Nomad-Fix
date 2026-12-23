@@ -156,8 +156,28 @@ planet_event = {
         can_destroy_planet_with_PLANET_KILLER_PF_C_SACRIFICE = yes
     }
     immediate = {
+        # Preserve the planet target before the settlement effect removes or transforms it.
+        save_event_target_as = pf_c_ritual_world
         from.owner = { save_event_target_as = pf_c_ritual_sponsor }
         owner = { save_event_target_as = pf_c_ritual_victim }
+
+        # Match vanilla Colossus consequences: a 30-year ethics-attraction modifier,
+        # and full planet-destruction war exhaustion when the victim is at war with the attacker.
+        event_target:pf_c_ritual_victim = {
+            if = {
+                limit = { NOT = { has_ethic = ethic_gestalt_consciousness } }
+                add_modifier = { modifier = colossus_victim days = 10800 }
+            }
+            if = {
+                limit = { is_at_war_with = event_target:pf_c_ritual_sponsor }
+                add_static_war_exhaustion = {
+                    attacker = event_target:pf_c_ritual_sponsor
+                    location = event_target:pf_c_ritual_world
+                    value_for_planet_destruction = 1.0
+                }
+            }
+        }
+
         if = {
             limit = { owner = { is_same_value = event_target:pf_c_ritual_sponsor } }
             set_planet_flag = pf_c_ritual_own_colony
