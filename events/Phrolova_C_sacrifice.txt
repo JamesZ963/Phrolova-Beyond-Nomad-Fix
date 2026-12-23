@@ -151,7 +151,7 @@ planet_event = {
     trigger = {
         from = {
             exists = owner
-            owner = { has_country_flag = pf_c_sacrificial_colossus_unlocked }
+            owner = { has_technology = tech_pf_c_sacrificial_colossus }
         }
         can_destroy_planet_with_PLANET_KILLER_PF_C_SACRIFICE = yes
     }
