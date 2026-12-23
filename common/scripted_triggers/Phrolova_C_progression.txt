@@ -69,6 +69,7 @@ pf_c_crisis_level_atleast_5 = {
 
 # Planet scope. Match Divine Enforcer targets, but spare the sponsor's capital and Solaris.
 can_destroy_planet_with_PLANET_KILLER_PF_C_SACRIFICE = {
+    from.owner = { has_technology = tech_pf_c_sacrificial_colossus }
     can_destroy_planet_with_PLANET_KILLER_GODRAY = yes
     pf_c_ritual_colony = yes
     NOT = {
