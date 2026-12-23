@@ -1,0 +1,21 @@
+weapon_component_template = {
+    key = "PLANET_KILLER_PF_C_SACRIFICE"
+    size = planet_killer
+    type = planet_killer
+    icon = "ship_part_divine_enforcer"
+    icon_frame = 1
+    component_set = "PLANET_KILLER_PF_C_SACRIFICE"
+    potential = {
+        ship_uses_colossus_components = yes
+        has_country_flag = pf_c_sacrificial_colossus_unlocked
+    }
+    slot = W
+    category = utility
+    sets = { PLANET_KILLER_PF_C_SACRIFICE }
+    power = -7500
+    min_windup = 90
+    max_windup = 0
+    cooldown = 30
+    accuracy = 1
+    ai_weight = { weight = 0 }
+}
