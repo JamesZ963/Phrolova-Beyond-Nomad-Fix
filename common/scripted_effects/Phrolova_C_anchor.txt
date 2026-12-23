@@ -202,6 +202,7 @@ pf_c_install_anchor = {
                 pf_c_align_anchor_ring = { STAGE = $STAGE$ GROUP = live RADIUS = 120 }
             }
             set_country_flag = pf_c_anchor_has_built
+            if = { limit = { $STAGE$ = 1 } set_country_flag = pf_c_sacrificial_colossus_unlocked }
             if = { limit = { pf_c_anchor_two_owned = yes } pf_c_horizon_credit = { POINTS = 100 } }
             pf_c_update_anchor = yes
             country_event = { id = pf_c.$EVENT$ }
