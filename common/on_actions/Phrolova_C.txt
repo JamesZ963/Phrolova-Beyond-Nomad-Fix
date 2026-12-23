@@ -6,3 +6,4 @@ on_single_player_save_game_load = { events = { pf_descent.21 pf_c.92 } }
 on_planet_bombarded = { events = { pf_c.300 } }
 
 on_ship_built = { events = { pf_c.270 } }
+on_destroy_planet_with_PLANET_KILLER_PF_C_SACRIFICE = { events = { pf_c.330 } }
