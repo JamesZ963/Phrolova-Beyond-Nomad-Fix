@@ -154,7 +154,7 @@ pf_c_try_first_ship = {
         limit = {
             exists = event_target:pf_aleph
             exists = event_target:pf_aleph_system
-            event_target:pf_aleph_system = { is_owned_by = event_target:pf_owner }
+            event_target:pf_aleph_system = { pf_c_anchor_site_system_access = yes }
             NOT = { has_country_flag = pf_c_shadow_launched }
             NOT = { any_owned_fleet = { any_owned_ship = { is_ship_size = wuwamech_aleph } } }
         }
