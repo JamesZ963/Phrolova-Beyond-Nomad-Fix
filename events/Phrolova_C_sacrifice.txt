@@ -142,3 +142,42 @@ country_event = {
     picture = GFX_pf_art_mystery_small
     option = { name = PF_DESCENT_RECORD }
 }
+
+# Colossus firing: resolve immediately and reuse the established sacrifice settlement/reward path.
+planet_event = {
+    id = pf_c.330
+    hide_window = yes
+    is_triggered_only = yes
+    trigger = {
+        from = {
+            exists = owner
+            owner = { has_country_flag = pf_c_sacrificial_colossus_unlocked }
+        }
+        can_destroy_planet_with_PLANET_KILLER_PF_C_SACRIFICE = yes
+    }
+    immediate = {
+        from.owner = { save_event_target_as = pf_c_ritual_sponsor }
+        owner = { save_event_target_as = pf_c_ritual_victim }
+        if = {
+            limit = { owner = { is_same_value = event_target:pf_c_ritual_sponsor } }
+            set_planet_flag = pf_c_ritual_own_colony
+        }
+        pf_c_settle_ritual = yes
+        event_target:pf_c_ritual_victim = {
+            add_opinion_modifier = {
+                who = event_target:pf_c_ritual_sponsor
+                modifier = opinion_sacrificed_my_world
+            }
+        }
+        every_country = {
+            limit = {
+                NOT = { is_same_value = event_target:pf_c_ritual_sponsor }
+                NOT = { is_same_value = event_target:pf_c_ritual_victim }
+            }
+            add_opinion_modifier = {
+                who = event_target:pf_c_ritual_sponsor
+                modifier = opinion_sacrificed_a_world
+            }
+        }
+    }
+}
