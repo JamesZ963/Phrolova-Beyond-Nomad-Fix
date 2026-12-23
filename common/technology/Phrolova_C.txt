@@ -7,3 +7,18 @@ tech_pf_c_reverse_anchor = {
     weight = 0
     potential = { pf_c_active = yes }
 }
+
+# Granted directly when Anchor Stage I is commissioned.
+tech_pf_c_sacrificial_colossus = {
+    area = engineering
+    category = { voidcraft }
+    tier = 4
+    cost = 16000
+    icon = tech_mine_dark_matter
+    weight = 0
+    potential = { pf_c_active = yes }
+    is_reverse_engineerable = no
+    unlock = {
+        component_templates = { PLANET_KILLER_PF_C_SACRIFICE }
+    }
+}
