@@ -166,7 +166,7 @@ planet_event = {
         event_target:pf_c_ritual_victim = {
             add_opinion_modifier = {
                 who = event_target:pf_c_ritual_sponsor
-                modifier = opinion_sacrificed_my_world
+                modifier = opinion_swept_my_world
             }
         }
         every_country = {
@@ -176,7 +176,7 @@ planet_event = {
             }
             add_opinion_modifier = {
                 who = event_target:pf_c_ritual_sponsor
-                modifier = opinion_sacrificed_a_world
+                modifier = opinion_swept_a_world
             }
         }
     }
