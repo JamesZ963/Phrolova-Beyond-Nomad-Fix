@@ -1,6 +1,6 @@
 # Phrolova: Beyond Nomad Fix
 
-A Stellaris compatibility patch for nomadic empires using content from the Phrolova mod. The changes focus on archaeological-site access, moving Solaris content onto a nomadic empire's capital arkship, and replacing some within border checks with Waystation in system checks.
+A Stellaris nomadic empire compatibility patch for the ([Phrolova Beyond](https://steamcommunity.com/sharedfiles/filedetails/?id=3834610699)) mod. The changes focus on archaeological-site access, moving Solaris content onto a nomadic empire's capital arkship, and replacing some within border checks with Waystation in system checks.
 
 The current working branch is `main`. Mod version 0.9.
 
