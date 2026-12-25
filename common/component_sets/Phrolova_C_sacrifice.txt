@@ -1,0 +1,5 @@
+component_set = {
+    key = "PLANET_KILLER_PF_C_SACRIFICE"
+    icon = "GFX_ship_part_divine_enforcer"
+    icon_frame = 1
+}
